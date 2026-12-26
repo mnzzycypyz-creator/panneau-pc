@@ -1,0 +1,9 @@
+travail/
+__pycache__/
+reglages.json
+applis.json
+logos/
+*.log
+diagnostic.json
+*.jks
+mdp.txt

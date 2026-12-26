@@ -1,0 +1,16 @@
+#include <windows.h>
+#pragma code_page(65001)
+1 ICON "panneau.ico"
+1 RT_MANIFEST "hote.manifest"
+1 VERSIONINFO
+FILEVERSION V_NUM
+PRODUCTVERSION V_NUM
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN BLOCK "StringFileInfo" BEGIN BLOCK "040C04B0" BEGIN
+VALUE "FileDescription", "Panneau PC"
+VALUE "ProductName", "Panneau PC"
+VALUE "FileVersion", V_TXT
+VALUE "ProductVersion", V_TXT
+VALUE "OriginalFilename", "Panneau PC.exe"
+END END BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x040C, 1200 END END

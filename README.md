@@ -1,1 +1,60 @@
-# Le_J
+# Panneau PC
+
+Un vieux téléphone devient un panneau de contrôle pour ton PC : son, musique, applis, températures et tâches en cours. Gratuit, sans compte.
+
+![Le panneau dans quatre styles différents](docs/apercu.png)
+
+## Télécharger
+
+| Ton ordinateur | Fichier |
+|---|---|
+| Windows 10 ou 11 | [PanneauPC-Installation.exe](../../releases/latest/download/PanneauPC-Installation.exe) |
+| Mac ou Linux | [PanneauPC-Mac-Linux.zip](../../releases/latest/download/PanneauPC-Mac-Linux.zip) |
+
+Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le navigateur. Une [app Android](../../releases/latest/download/PanneauPC.apk) existe aussi, en essai.
+
+## Installer sur Windows
+
+1. Ouvre `PanneauPC-Installation.exe`. Si Windows affiche « Windows a protégé votre ordinateur », c'est parce que le programme est récent et n'a pas de signature payante. Le code est visible ici, et `empreintes.txt` permet de vérifier le fichier.
+2. Clique sur **Installer**, puis accepte la demande de Windows. Elle permet au téléphone de joindre le PC sur ton réseau.
+3. Vise le carré avec l'appareil photo du téléphone, puis tape le code affiché sur le PC.
+4. Ajoute la page à l'écran d'accueil pour l'ouvrir comme une app.
+
+![La fenêtre du PC avec le carré à viser et les réglages](docs/pc.png)
+
+## Ce qu'il fait
+
+- **Son** : volume, muet, et muet pour une seule appli.
+- **Musique et vidéos** : pause, suivant, avancer. Fait pour Spotify, Apple Music, Deezer, YouTube et Twitch.
+- **Applis** : lance tes applis et tes jeux depuis le téléphone.
+- **Températures** : carte graphique, et carte mère avec un logiciel en plus (LibreHardwareMonitor).
+- **Tâches** : ce qui utilise le processeur et la mémoire.
+- **Designs** : quatre styles, ou le tien, à partager avec un code.
+
+## Ce qui est testé
+
+| Appareil | État |
+|---|---|
+| Windows 11, carte NVIDIA, iPhone | Testé en vrai |
+| Linux | Testé sur un ordinateur virtuel |
+| Mac | Jamais testé sur un vrai Mac |
+| Windows avec carte AMD ou Intel | Jamais testé sur une vraie carte |
+| App Android | Jamais testée sur un vrai téléphone |
+
+Un problème ? Ouvre un ticket dans [Issues](../../issues) avec le nom de ton appareil.
+
+## Vie privée et sécurité
+
+- Le téléphone parle directement au PC, sur ton réseau. Rien ne passe par un serveur.
+- Un code à 6 chiffres protège l'accès. Tu peux le changer à tout moment.
+- Une fois par jour, le programme lit `annonce.json` sur cette page GitHub, pour savoir si une nouvelle version existe et quel texte afficher en bas de l'écran. Il n'envoie rien sur toi.
+- La bannière du bas est un simple texte avec un lien. Elle ne suit personne et se ferme avec la croix.
+- Utilise le panneau seulement sur un réseau de confiance, comme celui de ta maison.
+
+## Fabriquer le programme soi-même
+
+`bash windows/fabriquer.sh` fabrique l'installateur Windows sous Ubuntu, et `android/fabriquer.sh` l'app Android. Les outils nécessaires sont listés au début de chaque fichier.
+
+## Licence
+
+[MIT](LICENSE) : tu peux utiliser, modifier et partager ce projet. Panneau PC n'est lié ni à Microsoft, ni à Apple, ni aux applis citées.

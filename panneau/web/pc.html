@@ -1,0 +1,51 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Panneau PC</title><link rel="icon" href="/icone.png">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:grid;align-items:safe center;justify-items:center;background:#171a24;color:#eef0f6;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+main{width:min(880px,100%);padding:28px 32px;display:grid;gap:28px}
+.lier{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.qr svg{display:block;width:260px;height:260px;border-radius:18px}h1{font-size:28px;line-height:1.2;margin:0 0 14px}ol{padding-left:22px;margin:0 0 16px}li{margin:6px 0}
+.code{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.code b{font-size:44px;line-height:1.1;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:#ffc46b}
+.doux{color:#a4abc0;font-size:14px}p{margin:0}
+a{color:#7db4ff}
+button{font:inherit;font-weight:600;color:#eef0f6;background:#303749;border:0;border-radius:12px;padding:10px 18px;cursor:pointer;flex:none}button:hover{background:#3b4359}button:disabled{opacity:.55;cursor:default}
+:is(button,input):focus-visible{outline:3px solid #7db4ff;outline-offset:2px}
+.lignes{background:#222736;border-radius:20px;padding:4px 22px}.ligne{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0}.ligne+.ligne{border-top:1px solid #303749}.ligne>div{min-width:0}
+.deux{display:flex;gap:10px;flex:none}
+.bascule{appearance:none;flex:none;width:52px;height:30px;margin:0;border-radius:15px;background:#454e66;position:relative;cursor:pointer;transition:background .15s}
+.bascule::before{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}.bascule:checked{background:#2f9e6b}.bascule:checked::before{transform:translateX(22px)}
+dialog{background:#222736;color:inherit;border:0;border-radius:20px;padding:26px 28px;max-width:500px}dialog::backdrop{background:#0b0d13cc}dialog h2{margin:0 0 10px;font-size:21px}dialog ul{padding-left:20px;margin:12px 0 22px}dialog div{display:flex;gap:10px;justify-content:flex-end}.fort{background:#eef0f6;color:#171a24}.fort:hover{background:#fff}
+@media(max-width:700px){.lier{grid-template-columns:1fr;gap:22px}main{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><main><section class="lier"><div class="qr">{{QR}}</div><div><h1>Relie ton téléphone</h1><ol>
+<li>Mets le téléphone sur le même Wi-Fi que ce PC.</li>
+<li>Ouvre son appareil photo, vise le carré, puis touche le lien.</li>
+<li><b>iPhone, iPad</b> : touche Partager, puis « Sur l'écran d'accueil ».<br><b>Android</b> : touche le menu ⋮, puis « Ajouter à l'écran d'accueil ».</li>
+<li>Ouvre la nouvelle icône et tape ce code :</li></ol>
+<div class="code"><b id="code">{{CODE}}</b><button id="changer">Changer le code</button></div><p class="doux" style="margin-top:12px">Si le carré ne marche pas, tape cette adresse : <span id="url">{{URL}}</span></p></div></section>
+<section class="lignes" id="appli" hidden>
+<div class="ligne"><div><label for="auto">Démarrer avec Windows</label><p class="doux">Le panneau attend près de l'horloge, sans fenêtre.</p></div><input class="bascule" type="checkbox" role="switch" id="auto"></div>
+<div class="ligne"><div>Température de la carte mère<p class="doux" id="cm">Vérification…</p></div><div class="deux"><button id="retirer" hidden>Retirer</button><button id="capteurs">Installer</button></div></div>
+<div class="ligne"><div>Vérifier que tout marche<p class="doux" id="bilan" role="status">Essaie chaque fonction en une minute environ.</p></div><button id="essayer">Vérifier</button></div>
+</section><p class="doux">Panneau PC {{VERSION}}<span id="nouvelle" hidden>. La version <b></b> est sortie : <a target="_blank" rel="noopener noreferrer">la télécharger</a></span></p></main>
+<dialog id="dcode"><h2>Changer le code ?</h2><p>Tous les téléphones reliés seront déconnectés. Il faudra taper le nouveau code sur chacun.</p><div style="margin-top:22px"><button data-non>Annuler</button><button class="fort" data-oui>Changer le code</button></div></dialog>
+<dialog id="dcapteurs"><h2>Lire la carte mère</h2><p>Windows ne donne pas cette température. Le panneau installe LibreHardwareMonitor, un logiciel gratuit, avec son pilote PawnIO.</p>
+<ul><li>Windows demandera ton accord d'administrateur.</li><li>Le logiciel démarrera avec Windows.</li><li>L'anti-triche d'un jeu peut refuser ce pilote. Dans ce cas, reviens ici et clique sur Retirer.</li></ul><div><button data-non>Annuler</button><button class="fort" data-oui>Installer</button></div></dialog>
+<script>
+const $=i=>document.getElementById(i),CLE="{{CLE}}",APPLI={{APPLI}};
+const demander=async c=>{const r=await fetch(c?"/pc/action":"/pc/etat",{method:c?"POST":"GET",headers:{"X-Panneau":CLE},body:c?JSON.stringify(c):undefined});if(r.status===403)location.reload();if(!r.ok)throw Error(r.status);return r.json()};
+let ici="{{URL}}",enCours=false;
+function montrer(e){
+  $("code").textContent=e.code;if(e.url!==ici)return location.reload();      /* le PC a change de reseau : nouveau carre */
+  if(e.nouvelle){$("nouvelle").hidden=false;$("nouvelle").querySelector("b").textContent=e.nouvelle;$("nouvelle").querySelector("a").href=e.page}
+  if(!APPLI)return;
+  $("auto").checked=e.auto;
+  $("cm").textContent=e.capteurs.length?e.capteurs.map(c=>c.nom+" "+c.temp+" °C").join(", "):"Pas encore lue sur ce PC.";$("capteurs").textContent=e.capteurs.length?"Réinstaller":"Installer";$("retirer").hidden=!e.capteurs.length;
+  const s=e.essais;$("essayer").disabled=!!s&&s.encours;enCours=!!s&&s.encours;
+  if(s)$("bilan").textContent=s.encours?"Vérification en cours…":s.rates.length?"À revoir : "+s.rates.join(", ")+".":s.total+" vérifications, aucun problème.";
+}
+async function agir(c){try{montrer(await demander(c))}catch(e){$("bilan").textContent="Le panneau ne répond pas. Réessaie."}}
+$("appli").hidden=!APPLI;$("retirer").onclick=()=>agir({action:"capteurs",valeur:"retirer"});$("auto").onchange=e=>agir({action:"auto",valeur:e.target.checked});$("essayer").onclick=()=>agir({action:"essayer"});
+for(const[b,d,a]of[["changer","dcode","code"],["capteurs","dcapteurs","capteurs"]]){$(b).onclick=()=>$(d).showModal();$(d).querySelector("[data-non]").onclick=()=>$(d).close();$(d).querySelector("[data-oui]").onclick=()=>{$(d).close();agir({action:a})}}
+(async()=>{for(;;){if(!document.hidden)try{montrer(await demander())}catch(e){}await new Promise(r=>setTimeout(r,enCours?1500:4000))}})();
+</script></html>

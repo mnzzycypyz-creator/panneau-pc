@@ -46,6 +46,7 @@ Réglages, **Ajouter des widgets**, puis **Créer un widget**. Tu peux partir d'
 
 Exemple : un musicien dans sa cabine appuie sur **Enregistrer**, et FL Studio démarre l'enregistrement sur le PC.
 
+- Les exemples pour FL Studio, Discord et Shopify apparaissent seulement si l'appli ou le site sert déjà sur ce PC. Pour un site, le panneau regarde le titre de l'onglet affiché, jamais l'historique, et cette information reste sur le PC.
 - Les touches du clavier marchent seulement sur Windows, dans une appli déjà ouverte.
 - Un widget ne peut lancer aucune commande ni écrire dans un terminal. Avant d'ajouter celui de quelqu'un d'autre, regarde quand même ce que font ses boutons.
 

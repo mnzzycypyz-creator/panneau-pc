@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 log = logging.getLogger("panneau")
 WINDOWS = os.name == "nt"
-ICONES = ("etoile", "micro", "note", "manette", "camera", "film", "bulle", "maison", "eclair", "livre", "globe", "chrono", "son", "crayon", "coeur", "fusee")
+ICONES = ("etoile", "panier", "micro", "note", "manette", "camera", "film", "bulle", "maison", "eclair", "livre", "globe", "chrono", "son", "crayon", "coeur", "fusee")
 COULEURS = ("", "#c8372d", "#b4540a", "#8a6d00", "#23803c", "#0f7c80", "#2563c9", "#7a3fc4", "#b8327a")
 AFFICHES = ("rien", "heure", "chrono", "volume", "graphique", "carte_mere", "processeur", "memoire")
 MAX_WIDGETS, MAX_BOUTONS, MAX_ACTIONS, MAX_ATTENTE = 20, 6, 10, 30
@@ -31,6 +31,64 @@ INTERDITES = {("alt", "tab"), ("alt", "echap"), ("alt", "espace"), ("alt", "f4")
 REFUSEES = {"cmd.exe", "powershell.exe", "pwsh.exe", "powershell_ise.exe", "windowsterminal.exe", "wt.exe", "openconsole.exe", "conhost.exe", "explorer.exe", "regedit.exe", "mmc.exe", "taskmgr.exe", "wsl.exe",
             "bash.exe", "mintty.exe", "python.exe", "pythonw.exe", "wscript.exe", "cscript.exe", "mshta.exe", "putty.exe", "alacritty.exe", "wezterm-gui.exe", "systemsettings.exe", "applicationframehost.exe",
             "searchhost.exe", "startmenuexperiencehost.exe", "shellexperiencehost.exe", "code.exe", "panneau pc.exe"}
+
+
+# ---- exemples proposes seulement si l'appli ou le site sert deja sur ce PC : (motif du nom de l'appli, motif du titre d'un onglet)
+CONNUS = {"flstudio": (r"^fl studio\b", None), "discord": (r"^discord\b", None), "shopify": (r"\bshopify\b", r"\bshopify\b")}
+
+
+class Presences:
+    """Applis installees : menu Demarrer et Bureau. Sites : titre de l'onglet affiche en ce moment, jamais l'historique ni les favoris.
+    Un site vu une fois est retenu par son nom de liste ("shopify"), rien d'autre n'est garde."""
+
+    def __init__(self, chemin, ecrire, app, demo=False):
+        self.chemin, self.ecrire, self.app, self.demo, self.sites, self.lu, self.verrou = chemin, ecrire, app, demo, set(), 0, threading.Lock()
+        try:
+            with open(chemin, encoding="utf-8-sig") as f:
+                self.sites = {s for s in json.load(f)["sites"] if s in CONNUS}
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, TypeError, KeyError) as e:
+            log.warning("presences.json illisible : %s", e)
+        if WINDOWS and not demo:
+            threading.Thread(target=self._fil, daemon=True).start()
+
+    def _fil(self):
+        while any(site and k not in self.sites for k, (_, site) in CONNUS.items()):
+            time.sleep(20)
+            try:
+                self.regarder(self._onglets())
+            except Exception as e:
+                log.info("sites ouverts : %s", e)
+
+    def _onglets(self):
+        import psutil
+        from commun import nom_navigateur
+        out = []
+        for pid, titres in self.app.fenetres().items():
+            try:
+                if nom_navigateur(psutil.Process(pid).name()):
+                    out += titres
+            except psutil.Error:
+                pass
+        return out
+
+    def regarder(self, titres):
+        vus = {k for k, (_, site) in CONNUS.items() if site and any(re.search(site, t, re.I) for t in titres)} - self.sites
+        if vus:
+            self.sites |= vus
+            self.ecrire(self.chemin, {"sites": sorted(self.sites)})
+            log.info("site utilise sur ce PC : %s", ", ".join(vus))
+
+    def liste(self):
+        """La liste des applis est relue au plus une fois par minute : une appli installee entre-temps apparait donc toute seule."""
+        a = self.app.applis
+        with self.verrou:
+            if not a.trouvees or time.monotonic() - self.lu > 60:
+                a.catalogue()
+                self.lu = time.monotonic()
+        noms = [x["nom"] for x in a.trouvees.values()]
+        return sorted(self.sites | {k for k, (appli, _) in CONNUS.items() if any(re.search(appli, n, re.I) for n in noms)})
 
 
 class Refus(ValueError):
@@ -72,7 +130,7 @@ def verifier(d, trouver, touches=True):
     """Widget propre, ou Refus avec la raison. `trouver(id, nom)` rend une appli connue du PC, ou None."""
     if not isinstance(d, dict):
         raise Refus("Ce widget est illisible.")
-    w = {"nom": texte(d.get("nom"), 24, "le nom du widget"), "icone": d.get("icone") if d.get("icone") in ICONES else "etoile",
+    w = {"nom": texte(d.get("nom"), 30, "le nom du widget"), "icone": d.get("icone") if d.get("icone") in ICONES else "etoile",
          "couleur": d.get("couleur") if d.get("couleur") in COULEURS else "", "affiche": d.get("affiche") if d.get("affiche") in AFFICHES else "rien", "boutons": []}
     boutons = d.get("boutons")
     if not isinstance(boutons, list) or not boutons:

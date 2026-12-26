@@ -41,7 +41,7 @@ import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
 DONNEES = os.environ.get("PANNEAU_DONNEES") or ICI                      # reglages et journal ; a cote du programme dans la version "dossier"
@@ -1431,6 +1431,8 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, a.mesures.taches())
         if chemin == "/api/widgets":
             return self.repondre(200, a.widgets.liste())
+        if chemin == "/api/presences":
+            return self.repondre(200, a.presences.liste())
         if chemin == "/api/cibles":
             return self.repondre(200, a.widgets.cibles())
         self.repondre(404, {"erreur": "introuvable"})
@@ -1501,6 +1503,7 @@ class Panneau:
         self.capteurs, self.cle_pc, self.essais = Capteurs(r), secrets.token_hex(16), None
         self.annonces = Annonces()
         self.widgets = widgets.Widgets(os.path.join(DONNEES, "widgets.json"), ecrire_json, self, DEMO)
+        self.presences = widgets.Presences(os.path.join(DONNEES, "presences.json"), ecrire_json, self, DEMO)
         self.musique, self.applis, self.logos = (SYS or sys.modules[__name__]).Musique(self.son), Applis(), Logos()
 
     def page_pc(self):

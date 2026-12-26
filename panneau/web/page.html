@@ -712,8 +712,8 @@ async function lireWidgets(){try{installerW(await api("widgets"))}catch(e){if(e.
 const MODELES=[["Raccourci clavier en 1 clic","eclair","#b4540a","rien","Appuyer sur une touche dans l'appli de ton choix",()=>[["",[{t:"touche"}]]],"Donne un nom au bouton, choisis l'appli, puis la touche. L'appli doit être ouverte sur le PC."],
  ["Mode jeu","manette","#7a3fc4","graphique","Lancer un jeu, régler le son et couper la musique",()=>[["C'est parti",[{t:"musique",v:"pause"},{t:"son",v:40},{t:"appli"}]],["Fini de jouer",[{t:"son",v:25},{t:"musique",v:"lecture"}]]],"Il reste à choisir ton jeu."],
  ["FL Studio","micro","#c8372d","chrono","Enregistrer, écouter et sauvegarder à distance",()=>{const f=k=>({t:"touche",k,exe:"FL64.exe",nom:"FL Studio"});
-    return[["Enregistrer",[f("r"),{t:"attendre",s:.3},f("espace"),{t:"chrono",v:"demarrer"}]],["Lecture / Stop",[f("espace"),{t:"chrono",v:"arreter"}]],["Annuler la prise",[f("ctrl+z")]],["Métronome",[f("ctrl+m")]],["Sauvegarder",[f("ctrl+s")]]]},
-    "Dans FL Studio, une seule fois : clic droit sur le bouton Record, coche « Audio », « Countdown before recording » et « Disarm on stop ». Désactive aussi la question « What would you like to record? » et le clavier piano (Ctrl + T).","flstudio"],
+    return[["Enregistrer",[f("f12"),{t:"attendre",s:.2},f("f5"),{t:"attendre",s:.2},f("r"),{t:"attendre",s:.4},f("espace"),{t:"chrono",v:"demarrer"}]],["Lecture / Stop",[f("espace"),{t:"chrono",v:"arreter"}]],["Annuler la prise",[f("ctrl+z")]],["Métronome",[f("ctrl+m")]],["Sauvegarder",[f("ctrl+s")]],["Clavier piano",[f("ctrl+t")]]]},
+    "À préparer une seule fois dans FL Studio. 1. Si l'icône du petit clavier piano est allumée en haut, éteins-la (Ctrl + T, ou le bouton « Clavier piano » du widget). 2. Mets-toi en mode SONG. 3. Appuie sur Record : choisis « Audio, dans la playlist comme clip audio » et coche « Ne pas redemander ». 4. Clic droit sur Record : active « Disarm on stop ». « Enregistrer » ferme les fenêtres ouvertes de FL Studio, puis affiche la Playlist.","flstudio"],
  ["Discord","bulle","#2563c9","rien","Couper ton micro ou ton casque",()=>{const f=k=>({t:"touche",k,exe:"Discord.exe",nom:"Discord"});return[["Micro",[f("ctrl+shift+m")]],["Casque",[f("ctrl+shift+d")]]]},"Discord passera devant les autres fenêtres du PC au moment de l'appui.","discord"],
  ["Shopify","panier","#23803c","rien","Ouvrir les pages de ta boutique sur le PC",()=>[["Commandes","orders"],["Produits","products"],["Statistiques","analytics"],["Clients","customers"],["Réductions","discounts"],["Thème","themes"]].map(([n,p])=>[n,[{t:"site",url:"https://admin.shopify.com/"+p}]]),"Les pages s'ouvrent dans le navigateur du PC, où tu dois être connecté à Shopify. Si tu as plusieurs boutiques, choisis la bonne une première fois dans Shopify.","shopify"]];
 let presents=null;
@@ -792,7 +792,7 @@ $("editPlus").onclick=()=>{brouillon.boutons.push({nom:"",actions:[]});dessinerE
 $("editAnnuler").onclick=()=>montrerW(brouillon.id?"panneau":"ecranCreer");
 $("editGarder").onclick=async()=>{
   direW("Enregistrement…");
-  try{const d=await api("widgets",brouillon,30000);delete choix.caches[d.id];installerW(d);appliquer(true);montrerW("panneau");$(choix.demi[d.id]?"panneau":d.id).scrollIntoView({block:"center"});retourW(perso[d.id],"Widget enregistré")}
+  try{const d=await api("widgets",brouillon,30000);delete choix.caches[d.id];installerW(d);appliquer(true);montrerW("panneau");requestAnimationFrame(()=>(choix.demi[d.id]?tuiles[d.id].t:$(d.id)).scrollIntoView({block:"center"}));retourW(perso[d.id],"Widget enregistré")}
   catch(e){if(!e.code)direW(e.d&&e.d.erreur||"Le PC ne répond pas. Réessaie.")}
 };
 let supprJusqua=0;

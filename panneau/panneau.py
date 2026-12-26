@@ -41,7 +41,7 @@ import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.2.1"
+VERSION = "1.3.0"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
 DONNEES = os.environ.get("PANNEAU_DONNEES") or ICI                      # reglages et journal ; a cote du programme dans la version "dossier"
@@ -376,7 +376,7 @@ class Mesures:
                 g = groupes.setdefault(appli or i["name"], {"pid": i["pid"], "cpu": 0.0, "mem": 0, "appli": False})
                 g["cpu"] += i["cpu_percent"] or 0
                 g["mem"] += i["memory_info"].rss if i["memory_info"] else 0
-                g["appli"] = g["appli"] or bool(appli) or i["pid"] in fenetres
+                g["appli"] = g["appli"] or bool(appli) or i["pid"] in fenetres and (i["name"] or "").lower() != "applicationframehost.exe"
             n = psutil.cpu_count() or 1
             brut = sorted(groupes.items(), key=lambda x: (-x[1]["cpu"], -x[1]["mem"]))
             garder = [x for k, x in enumerate(brut) if k < 40 or x[1]["appli"]]

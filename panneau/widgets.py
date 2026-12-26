@@ -236,6 +236,18 @@ def _devant(exe):
         return False
 
 
+def question():
+    """Numero de la fenetre active si c'est une question qui bloque le reste de l'appli, sinon 0."""
+    import ctypes
+    from ctypes import wintypes
+    u = ctypes.WinDLL("user32")
+    u.GetForegroundWindow.restype = u.GetWindow.restype = wintypes.HWND
+    u.GetWindow.argtypes = [wintypes.HWND, wintypes.UINT]
+    h = u.GetForegroundWindow()
+    maitre = h and u.GetWindow(h, 4)
+    return h if maitre and not u.IsWindowEnabled(wintypes.HWND(maitre)) else 0
+
+
 def activer(exe, nom):
     import ctypes
     from ctypes import wintypes
@@ -247,9 +259,11 @@ def activer(exe, nom):
     u, k = ctypes.WinDLL("user32"), ctypes.WinDLL("kernel32")
     u.GetForegroundWindow.restype = wintypes.HWND
     h, moi = wintypes.HWND(l[0]), k.GetCurrentThreadId()
-    for essai in range(3):
+    for essai in range(5):
         if u.IsIconic(h):
             u.ShowWindow(h, 9)
+        # Windows n'accepte de changer de fenetre que pour le programme qui a envoye la derniere entree : un mouvement de souris nul suffit
+        u.mouse_event(1, 0, 0, 0, 0)
         # Windows n'autorise ce changement qu'au programme actif : on se rattache a lui un instant
         autre = u.GetWindowThreadProcessId(wintypes.HWND(u.GetForegroundWindow()), None)
         lie = bool(autre) and autre != moi and u.AttachThreadInput(moi, autre, True)
@@ -257,11 +271,14 @@ def activer(exe, nom):
         u.SetForegroundWindow(h)
         if lie:
             u.AttachThreadInput(moi, autre, False)
-        for _ in range(12):
+        for _ in range(10):
             if _devant(exe):
                 time.sleep(0.12)
                 return
             time.sleep(0.04)
+        if essai >= 2:
+            u.SwitchToThisWindow(h, True)
+            time.sleep(0.15)
     raise Refus("Windows n'a pas laissé %s passer devant. Clique une fois dessus, puis réessaie." % nom)
 
 
@@ -390,14 +407,16 @@ class Widgets:
         b, res, fini = w["boutons"][n], {}, threading.Event()
 
         def suite():
+            suivi = {}
             try:
                 for a in b["actions"]:
                     if self.arret.is_set():
                         res["arrete"] = True
                         break
-                    self._faire(a)
+                    self._faire(a, suivi)
                 res.setdefault("ok", True)
             except Refus as e:
+                log.info("widget %s, bouton %s : %s", w["nom"], b["nom"], e)
                 res["erreur"] = str(e)
             except Exception as e:
                 log.exception("widget %s, bouton %s", w["nom"], b["nom"])
@@ -411,7 +430,7 @@ class Widgets:
             return {"ok": True, "encours": True}
         return res
 
-    def _faire(self, a):
+    def _faire(self, a, suivi):
         t, p = a["t"], self.app
         if t == "attendre":
             self.arret.wait(a["s"])
@@ -421,8 +440,12 @@ class Widgets:
             mods, k = lire_touche(a["k"])
             verifier_exe(a["exe"])
             activer(a["exe"], a["nom"])
+            q = question()
+            if q and suivi and q != suivi.get(a["exe"], q):       # une question vient d'apparaitre : la touche suivante y repondrait au hasard
+                raise Refus("%s pose une question sur l'écran du PC. Réponds-y, puis réessaie." % a["nom"])
             taper(mods, k)
             time.sleep(0.08)
+            suivi[a["exe"]] = q
         elif t == "appli":
             app = p.applis.trouver(a["id"]) or self.applis.get(a["id"])
             if not app:

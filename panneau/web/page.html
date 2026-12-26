@@ -961,17 +961,18 @@ async function boucle(moi){
     await new Promise(r=>setTimeout(r,2000));
   }
 }
-/* banniere : fermee, elle revient apres une semaine ou quand le texte change */
-let annonce=null;
+/* banniere : fermee, elle revient apres une minute, ou tout de suite quand le texte change */
+const RETOUR=60000;let annonce=null,retourBanniere=0;
 function dessinerBanniere(){const a=annonce,v=!!a&&!$("panneau").hidden;$("banniere").hidden=!v;document.body.classList.toggle("avecBanniere",v)}
 async function lireBanniere(){
   let b;try{b=await api("banniere")}catch(e){return}
   let f=null;try{f=JSON.parse(localStorage.getItem("banniere"))}catch(e){}
-  annonce=b&&b.texte&&!(f&&f.t===b.texte&&Date.now()-f.q<6048e5)?b:null;
+  const reste=b&&b.texte&&f&&f.t===b.texte?Math.min(RETOUR,f.q+RETOUR-Date.now()):0;
+  annonce=b&&b.texte&&reste<=0?b:null;clearTimeout(retourBanniere);if(reste>0)retourBanniere=setTimeout(lireBanniere,reste);
   if(annonce){const[s,l]=$("banniere").children;s.textContent=b.texte;l.hidden=!(b.lien&&b.bouton);if(!l.hidden){l.textContent=b.bouton;l.href=b.lien}}
   dessinerBanniere();
 }
-$("banniere").querySelector("button").onclick=()=>{try{localStorage.setItem("banniere",JSON.stringify({t:annonce.texte,q:Date.now()}))}catch(e){}annonce=null;dessinerBanniere()};
+$("banniere").querySelector("button").onclick=()=>{try{localStorage.setItem("banniere",JSON.stringify({t:annonce.texte,q:Date.now()}))}catch(e){}annonce=null;dessinerBanniere();clearTimeout(retourBanniere);retourBanniere=setTimeout(lireBanniere,RETOUR)};
 new MutationObserver(dessinerBanniere).observe($("panneau"),{attributes:true,attributeFilter:["hidden"]});
 function ouvrir(){lireBanniere();$("verrou").hidden=$("reglages").hidden=$("ecranApplis").hidden=$("ecranWidgets").hidden=$("ecranCreer").hidden=$("ecranEditer").hidden=true;$("panneau").hidden=false;lireApplis();lireWidgets().catch(()=>{});boucle(++tour)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&jeton)boucle(++tour)});

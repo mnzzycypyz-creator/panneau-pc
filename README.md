@@ -76,7 +76,7 @@ Un problème ? Ouvre un ticket dans [Issues](../../issues) avec le nom de ton ap
 - Le téléphone parle directement au PC, sur ton réseau. Rien ne passe par un serveur.
 - Un code à 6 chiffres protège l'accès. Tu peux le changer à tout moment.
 - Une fois par jour, le programme lit `annonce.json` sur cette page GitHub, pour savoir si une nouvelle version existe et quel texte afficher en bas de l'écran. Il n'envoie rien sur toi.
-- La bannière du bas est un simple texte avec un lien. Elle ne suit personne et se ferme avec la croix.
+- La bannière du bas est un simple texte avec un lien. Elle ne suit personne. La croix la ferme pendant une minute.
 - Utilise le panneau seulement sur un réseau de confiance, comme celui de ta maison.
 
 ## Fabriquer le programme soi-même

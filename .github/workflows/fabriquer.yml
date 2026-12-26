@@ -1,24 +1,26 @@
-# Un numero de version pousse sous la forme v1.2.3 fabrique les programmes et prepare la page de telechargement (en brouillon).
+# Fabrique les programmes. Avec une version (tag v1.2.3, ou champ rempli a la main), prepare aussi la page de telechargement, en brouillon.
 name: Fabriquer
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      version: {description: "Version a preparer, par exemple v1.0.0 (vide : simple essai)", required: false}
 permissions:
   contents: write
 jobs:
   fabriquer:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis g++-mingw-w64-x86-64 python3.12 rsync unzip
       - run: python3 -m pip install --break-system-packages -q zstandard
       - run: bash windows/fabriquer.sh
       - run: |
           mkdir sortie && cp windows/travail/PanneauPC-Installation.exe sortie/
           cp -r panneau PanneauPC && zip -qr sortie/PanneauPC-Mac-Linux.zip PanneauPC && cd sortie && sha256sum * > empreintes.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with: {name: programmes, path: sortie}
-      - if: startsWith(github.ref, 'refs/tags/')
-        env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "$GITHUB_REF_NAME" sortie/* --draft --generate-notes --title "Panneau PC ${GITHUB_REF_NAME#v}"
+      - if: startsWith(github.ref, 'refs/tags/') || inputs.version
+        env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version || github.ref_name }}"}
+        run: gh release create "$V" sortie/* --draft --target "$GITHUB_SHA" --notes "Installe PanneauPC-Installation.exe sur Windows, ou PanneauPC-Mac-Linux.zip sur Mac et Linux." --title "Panneau PC ${V#v}"

@@ -2,7 +2,9 @@
 
 Un vieux téléphone devient un panneau de contrôle pour ton PC : son, musique, applis, températures et tâches en cours. Gratuit, sans compte.
 
-![Le panneau dans quatre styles différents](docs/apercu.png)
+![Un téléphone posé à côté d'un écran d'ordinateur, avec les températures, le son, les applis et la musique](docs/bureau.jpg)
+
+<p align="center"><img src="docs/demo.gif" width="320" alt="Démonstration : le doigt baisse le son, ouvre le widget de musique, puis le style change"></p>
 
 ## Télécharger
 
@@ -30,6 +32,12 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 - **Températures** : carte graphique, et carte mère avec un logiciel en plus (LibreHardwareMonitor).
 - **Tâches** : ce qui utilise le processeur et la mémoire.
 - **Designs** : quatre styles, ou le tien, à partager avec un code.
+
+![Les widgets en grand, en petit, et un petit widget ouvert](docs/widgets.jpg)
+
+![Cinq designs : Sobre, Clair, Néon, Rétro et un design personnel](docs/designs.jpg)
+
+Les applis, la musique et les chiffres de ces images sont inventés pour l'exemple.
 
 ## Ce qui est testé
 

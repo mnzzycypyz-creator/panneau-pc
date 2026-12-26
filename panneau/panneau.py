@@ -37,10 +37,11 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import psutil
 
+import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
 DONNEES = os.environ.get("PANNEAU_DONNEES") or ICI                      # reglages et journal ; a cote du programme dans la version "dossier"
@@ -1061,6 +1062,11 @@ class Applis:
         a = next((a for a in self.choisies if a["id"] == id_), None)
         if not a:
             return False
+        self.demarrer(a)
+        return True
+
+    @staticmethod
+    def demarrer(a):
         log.info("lancement : %s", a["nom"])
         if WINDOWS:
             if a["genre"] == "menu":
@@ -1069,7 +1075,6 @@ class Applis:
                 os.startfile(a["cible"])
         elif SYS:
             SYS.lancer(a["cible"])
-        return True
 
 
 # ------------------------------------------------------------------ monteur TikTok
@@ -1300,7 +1305,7 @@ def reprendre_ancienne():
     if not os.path.exists(os.path.join(DONNEES, "reglages.json")):
         for d in sources:
             if os.path.exists(os.path.join(d, "reglages.json")):
-                for f in ("applis.json", "reglages.json"):           # reglages en dernier : sa presence veut dire que tout est repris
+                for f in ("applis.json", "widgets.json", "reglages.json"):           # reglages en dernier : sa presence veut dire que tout est repris
                     if os.path.exists(os.path.join(d, f)):
                         shutil.copyfile(os.path.join(d, f), os.path.join(DONNEES, f))
                 log.info("reglages repris de %s", d)
@@ -1424,12 +1429,16 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, a.applis.catalogue())
         if chemin == "/api/taches":
             return self.repondre(200, a.mesures.taches())
+        if chemin == "/api/widgets":
+            return self.repondre(200, a.widgets.liste())
+        if chemin == "/api/cibles":
+            return self.repondre(200, a.widgets.cibles())
         self.repondre(404, {"erreur": "introuvable"})
 
     def post(self, chemin):
         a = self.app
         n = int(self.headers.get("Content-Length") or 0)
-        if n > 8000 or n < 0:
+        if n > 20000 or n < 0:
             self.close_connection = True
             return self.repondre(413, {"erreur": "trop long"})
         try:
@@ -1459,6 +1468,18 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, a.applis.choisir(d["ids"]))
         if chemin == "/api/lancer":
             return self.repondre(200, {"ok": True}) if a.applis.lancer(d.get("id")) else self.repondre(404, {"erreur": "appli inconnue"})
+        if chemin.startswith("/api/widget"):
+            try:
+                if chemin == "/api/widget":
+                    return self.repondre(200, a.widgets.appuyer(d.get("id"), d.get("bouton")))
+                if chemin == "/api/widgets/supprimer":
+                    a.widgets.supprimer(d.get("id"))
+                    return self.repondre(200, a.widgets.liste())
+                if chemin == "/api/widgets":
+                    w = a.widgets.enregistrer(d)
+                    return self.repondre(200, dict(a.widgets.liste(), id=w["id"]))
+            except widgets.Refus as e:
+                return self.repondre(400, {"erreur": str(e)})
         if chemin == "/api/monteur":
             if d.get("action") not in ("pause", "reprendre", "stop", "demarrer"):
                 return self.repondre(400, {"erreur": "action inconnue"})
@@ -1472,11 +1493,14 @@ class Serveur(ThreadingHTTPServer):
 
 
 class Panneau:
+    fenetres = staticmethod(fenetres_ouvertes)
+
     def __init__(self, r):
         self.r = r
         self.acces, self.son, self.mesures, self.monteur = Acces(r), (SYS or sys.modules[__name__]).Son(), Mesures(), Monteur(r["dossier_monteur"])
         self.capteurs, self.cle_pc, self.essais = Capteurs(r), secrets.token_hex(16), None
         self.annonces = Annonces()
+        self.widgets = widgets.Widgets(os.path.join(DONNEES, "widgets.json"), ecrire_json, self, DEMO)
         self.musique, self.applis, self.logos = (SYS or sys.modules[__name__]).Musique(self.son), Applis(), Logos()
 
     def page_pc(self):

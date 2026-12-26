@@ -31,11 +31,23 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 - **Applis** : lance tes applis et tes jeux depuis le téléphone.
 - **Températures** : carte graphique, et carte mère avec un logiciel en plus (LibreHardwareMonitor).
 - **Tâches** : ce qui utilise le processeur et la mémoire.
+- **Tes propres widgets** : des boutons qui enchaînent plusieurs actions, comme appuyer sur une touche, lancer une appli ou régler le son.
 - **Designs** : quatre styles, ou le tien, à partager avec un code.
 
 ![Les widgets en grand, en petit, et un petit widget ouvert](docs/widgets.jpg)
 
 ![Cinq designs : Sobre, Clair, Néon, Rétro et un design personnel](docs/designs.jpg)
+
+## Créer un widget
+
+![Créer un widget, programmer ses boutons, puis tout lancer en un appui](docs/creer.jpg)
+
+Réglages, **Ajouter des widgets**, puis **Créer un widget**. Tu peux partir d'un exemple, de zéro, coller le code d'un ami, ou décrire ton idée à Claude avec ton propre compte.
+
+Exemple : un musicien dans sa cabine appuie sur **Enregistrer**, et FL Studio démarre l'enregistrement sur le PC.
+
+- Les touches du clavier marchent seulement sur Windows, dans une appli déjà ouverte.
+- Un widget ne peut lancer aucune commande ni écrire dans un terminal. Avant d'ajouter celui de quelqu'un d'autre, regarde quand même ce que font ses boutons.
 
 Les applis, la musique et les chiffres de ces images sont inventés pour l'exemple.
 

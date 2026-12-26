@@ -236,6 +236,25 @@ body.fige{overflow:hidden}
 @media(prefers-reduced-motion:reduce){#panneau section.ouvert{animation:none}}
 html[data-style=retro] .tuile .rapide{border-radius:0;box-shadow:var(--haut),0 0 0 1px #221f18}html[data-style=retro] .tuile .gros{font-size:36px}html[data-style=retro] :is(.tuile .nom,.tuile .bas){font-size:13px}
 html[data-style=retro] #fermerBloc{border-radius:0;box-shadow:var(--haut),0 0 0 1px #221f18}
+/* widgets crees par l'utilisateur */
+.tuile .gros.valeur{font-size:32px}html[data-style=retro] .tuile .gros.valeur{font-size:25px}@media(max-width:374px){.tuile .gros.valeur{font-size:26px}html[data-style=retro] .tuile .gros.valeur{font-size:20px}.tuile .retour{padding:10px;font-size:14px}}
+.outil{display:grid;gap:12px}.outil h2{display:flex;align-items:center;gap:9px;min-width:0;overflow-wrap:anywhere}.outil h2 svg{flex:none}.teinte h2 svg,.tuile.teinte .nom svg{color:color-mix(in srgb,var(--teinte) 62%,var(--texte))}
+.mesure{font-size:min(var(--taille,56px),56px);line-height:1;font-weight:700;letter-spacing:-.03em;font-family:var(--chiffres,var(--police));font-variant-numeric:tabular-nums}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions button{min-height:58px;padding:8px 10px;border-radius:var(--rond2);background:var(--creux);font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.actions .fort{background:var(--accent);color:var(--sur)}.teinte .actions .fort{background:var(--teinte);color:#fff}.actions .seul{grid-column:1/-1}.actions button:active{opacity:.65}
+.retour{color:var(--doux);font-size:15px}.retour:empty{display:none}.retour.rate{color:var(--rouge)}
+html[data-style=retro] .actions button,html[data-effet=relief] .actions button{box-shadow:var(--haut,inset 2px 2px #fff6,inset -2px -2px #0005),0 0 0 1px #0006}
+.tuile .retour{position:absolute;z-index:3;inset:0;padding:14px;display:grid;align-content:center;background:var(--carte);color:var(--texte);font-weight:600;border-radius:inherit}.tuile .retour:empty{display:none}.tuile .retour.rate{color:var(--rouge)}
+#ecranCreer,#ecranEditer{max-width:520px;margin:auto;display:grid;gap:12px}#ecranCreer h1,#ecranEditer h1{font-size:22px;margin:0;color:var(--titre,var(--texte))}
+:is(#ecranCreer,#ecranEditer) section{display:grid;gap:12px;min-width:0}:is(#ecranCreer,#ecranEditer) .plein{margin:0}:is(#ecranCreer,#ecranEditer) p{margin:0}
+#ecranCreer textarea{width:100%;height:auto;padding:13px 14px;resize:none;line-height:1.35}
+#modeles{display:grid;gap:8px}.modele{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;text-align:left;padding:8px;border-radius:var(--rond2);background:var(--creux)}.modele i{width:52px;height:52px;border-radius:min(var(--rond2),14px);display:grid;place-items:center;color:#fff}.modele b,.modele small{display:block}.modele small{color:var(--doux);font-size:15px;line-height:1.3}
+#editIcones,#editCouleurs{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:8px}#editIcones button{height:48px;border-radius:var(--rond2);background:var(--creux);display:grid;place-items:center}
+#editIcones [aria-checked=true]{background:var(--accent);color:var(--sur)}#editCouleurs button{height:48px;border-radius:var(--rond2);background:var(--c);padding:0}#editCouleurs .auto{grid-column:span 2;background:var(--creux);font-size:15px}#editCouleurs [aria-checked=true]{box-shadow:0 0 0 3px var(--carte),0 0 0 6px var(--texte)}
+#editBoutons{display:grid;gap:12px}#editBoutons ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}#editBoutons li{display:grid;gap:8px;border-top:1px solid var(--creux);padding-top:12px}#editBoutons li b{font-size:15px;font-weight:600}
+.ordre{display:flex;gap:6px}.ordre button{width:44px;height:44px;border-radius:var(--rond2);background:var(--creux)}.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mods button{height:46px;border-radius:var(--rond2);background:var(--creux);font-weight:600}.mods [aria-pressed=true]{background:var(--accent);color:var(--sur)}
+.unite{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}.plus{border:2px dashed var(--doux);background:none;font-weight:600}#editNote{line-height:1.4}#editInfo{color:var(--texte);font-weight:600}#editInfo:empty,#importInfo:empty,#claudeInfo:empty{display:none}
+#lienClaude{display:grid;place-items:center;text-decoration:none}#lienClaude[hidden]{display:none}
 /* banniere du bas : un texte et un lien, choisis dans banniere.json */
 #banniere{position:fixed;z-index:8;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;background:var(--carte);border-top:1px solid var(--creux);
  padding:6px calc(env(safe-area-inset-right) + 6px) calc(env(safe-area-inset-bottom) + 6px) calc(env(safe-area-inset-left) + 18px);font-size:15px;line-height:1.25}
@@ -278,9 +297,20 @@ body.avecBanniere{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 <input class="saisie" id="monCode" readonly aria-label="Code de mon design"><button type="button" class="plein" id="copier">Copier mon design</button>
 <h2 style="margin:24px 0 12px">Utiliser le design d'un ami</h2><input class="saisie" id="codeAmi" placeholder="Colle son code ici" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code d'un ami">
 <button type="button" class="plein" id="utiliser">Utiliser ce design</button><button type="button" class="plein calme" id="annuler" hidden>Reprendre mon design d'avant</button><p id="partageInfo" class="doux" role="status"></p></section></div>
-<div id="ecranWidgets" hidden><div class="tete"><h1>Ajouter des widgets</h1><button class="rond" id="finWidgets" style="width:auto;padding:0 18px;font-weight:600">Terminé</button></div><div id="galerie"></div></div>
+<div id="ecranWidgets" hidden><div class="tete"><h1>Ajouter des widgets</h1><button class="rond" id="finWidgets" style="width:auto;padding:0 18px;font-weight:600">Terminé</button></div><button type="button" class="plein" id="creerW" style="margin:0">Créer un widget</button><div id="galerie"></div></div>
 <div id="ecranApplis" hidden><div class="tete"><h1>Choisir mes applis</h1><button class="rond" id="finApplis" style="width:auto;padding:0 18px;font-weight:600">Terminé</button></div>
 <section><input class="saisie" id="cherche" type="search" placeholder="Chercher une appli ou un jeu" autocomplete="off" aria-label="Chercher"><div id="catalogue" style="margin-top:10px"></div></section></div>
+<div id="ecranCreer" hidden><div class="tete"><h1>Créer un widget</h1><button class="rond" id="finCreer" style="width:auto;padding:0 18px;font-weight:600">Fermer</button></div>
+<section><h2>Partir d'un exemple</h2><div id="modeles"></div><button type="button" class="plein calme" id="deZero">Partir de zéro</button></section>
+<section><h2>Demander à Claude</h2><p class="doux">Décris ton idée. Claude écrit le widget, et tu le vérifies avant de l'ajouter. Il te faut un compte Claude, gratuit ou non.</p>
+<textarea class="saisie" id="souhait" rows="3" maxlength="600" placeholder="Exemple : dans FL Studio, un bouton pour lancer l'enregistrement et un pour arrêter" aria-label="Ce que le widget doit faire"></textarea>
+<button type="button" class="plein" id="versClaude">Copier la demande</button><textarea class="saisie" id="demande" rows="5" readonly hidden aria-label="Demande à copier"></textarea><p id="claudeInfo" class="doux" role="status"></p><a id="lienClaude" class="plein calme" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" hidden>Ouvrir Claude</a></section>
+<section><h2>Coller un widget</h2><p class="doux">La réponse de Claude, ou le code d'un ami.</p><textarea class="saisie" id="collerW" rows="3" placeholder="Colle ici" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Widget à coller"></textarea><button type="button" class="plein" id="importW">Voir ce widget</button><p id="importInfo" class="doux" role="status"></p></section></div>
+<div id="ecranEditer" hidden><div class="tete"><h1 id="editTitre"></h1><button class="rond" id="editAnnuler" style="width:auto;padding:0 18px;font-weight:600">Annuler</button></div>
+<section id="editNote"></section>
+<section><h2>Nom</h2><input class="saisie" id="editNom" maxlength="24" placeholder="Nom du widget" autocomplete="off" aria-label="Nom du widget"><h2>Icône</h2><div id="editIcones" role="radiogroup" aria-label="Icône"></div><h2>Couleur</h2><div id="editCouleurs" role="radiogroup" aria-label="Couleur"></div><h2>Afficher en grand</h2><div id="editAffiche"></div></section>
+<div id="editBoutons"></div><button type="button" class="plein calme" id="editPlus">Ajouter un bouton</button>
+<section><p id="editInfo" role="alert"></p><button type="button" class="plein" id="editGarder">Enregistrer</button><button type="button" class="plein calme" id="editPartage">Copier pour un ami</button><input class="saisie" id="codeW" readonly hidden aria-label="Code du widget"><button type="button" class="plein calme" id="editSuppr" style="color:var(--rouge)">Supprimer ce widget</button></section></div>
 <script>
 const $=i=>document.getElementById(i);
 let jeton=null;try{jeton=localStorage.getItem("jeton")}catch(e){}
@@ -316,8 +346,8 @@ const COULEURS={Bleu:["#2f6fed","#fff"],Vert:["#1f9d63","#fff"],Orange:["#ff9f1c
 function lireChoix(c){
   c=c&&typeof c==="object"?c:{};const r={style:"sobre",couleur:"",ordre:Object.keys(BLOCS),caches:{},demi:{},perso:lirePerso(c.perso)};
   if(Object.hasOwn(STYLES,c.style)||c.style==="perso"&&r.perso)r.style=c.style;if(Object.hasOwn(COULEURS,c.couleur))r.couleur=c.couleur;
-  for(const k of["caches","demi"])for(const b in BLOCS)if(c[k]&&c[k][b]===true)r[k][b]=true;
-  if(Array.isArray(c.ordre))r.ordre=[...new Set([...c.ordre.filter(b=>typeof b==="string"&&Object.hasOwn(BLOCS,b)),...r.ordre])];
+  for(const k of["caches","demi"])for(const b of[...Object.keys(BLOCS),...Object.keys(c[k]||{}).filter(b=>/^w[0-9a-f]{8}$/.test(b))])if(c[k]&&c[k][b]===true)r[k][b]=true;
+  if(Array.isArray(c.ordre))r.ordre=[...new Set([...c.ordre.filter(b=>typeof b==="string"&&(Object.hasOwn(BLOCS,b)||/^w[0-9a-f]{8}$/.test(b))),...r.ordre])];
   return r;
 }
 let choix=lireChoix(),sonOk=true,musOk=true,appOk=true;
@@ -328,9 +358,9 @@ function appliquer(garder){
   const c=COULEURS[choix.couleur],vars=choix.style==="perso"?varsPerso(choix.perso):c?{"--accent":c[0],"--sur":c[1]}:{};
   for(const v in vars)h.style.setProperty(v,vars[v]);
   document.querySelector("meta[name=theme-color]").content=getComputedStyle(h).getPropertyValue("--fond").trim();
-  choix.ordre.forEach((b,i)=>{$(b).style.order=i;$(b).classList.toggle("demi",!!choix.demi[b])});
+  choix.ordre.forEach((b,i)=>{const e=$(b);if(!e)return;e.style.order=i;e.classList.toggle("demi",!!choix.demi[b]);if(estPerso(b))e.hidden=!!choix.caches[b]});
   $("chaleur").hidden=!!choix.caches.chaleur;$("taches").hidden=!!choix.caches.taches;$("son").hidden=!sonOk||!!choix.caches.son;$("monteur").hidden=!dernier||!!choix.caches.monteur;
-  $("musique").hidden=!musOk||!!choix.caches.musique;$("applis").hidden=!appOk||!!choix.caches.applis;$("panneau").classList.toggle("seul",$("taches").hidden&&$("applis").hidden);
+  $("musique").hidden=!musOk||!!choix.caches.musique;$("applis").hidden=!appOk||!!choix.caches.applis;$("panneau").classList.toggle("seul",$("taches").hidden&&$("applis").hidden&&mesOutils.every(w=>choix.caches[w.id]));
   synchroniser();
   if(garder)try{localStorage.setItem("reglages",JSON.stringify(choix))}catch(e){}
 }
@@ -376,7 +406,7 @@ function dessinerReglages(){
   if(!l.length)$("blocs").textContent="Aucun widget pour l'instant.";
   dessinerDesigns();
 }
-const dispo=b=>b==="monteur"?!!dernier:b==="musique"?musOk:b==="applis"?appOk:true;
+const dispo=b=>!Object.hasOwn(BLOCS,b)?false:b==="monteur"?!!dernier:b==="musique"?musOk:b==="applis"?appOk:true;
 
 /* couleur selon la chaleur : normale, a surveiller, trop chaud */
 const chaleur=(t,tiede)=>t<tiede?"":t<tiede+15?"var(--ambre)":"var(--rouge)";
@@ -384,7 +414,10 @@ const chaleur=(t,tiede)=>t<tiede?"":t<tiede+15?"var(--ambre)":"var(--rouge)";
 let mesures=null,ouvert="";
 const tuiles={};
 function creerTuiles(){
-  for(const b in BLOCS){
+  for(const b in BLOCS)creerTuile(b);
+}
+function creerTuile(b){
+  {
     const t=document.createElement("section"),c=document.createElement("div");t.className="tuile";t.setAttribute("aria-label",BLOCS[b]);c.style.display="contents";
     t.append(c,bouton("","ouvrir",()=>ouvrirBloc(b),{"aria-label":"Ouvrir "+BLOCS[b]}));$(b).parentNode.append(t);tuiles[b]={t,c,cle:""};
   }
@@ -432,6 +465,10 @@ function dessinerTuiles(){
     const a=dernier.etat==="actif"||dernier.etat==="pause_jeu"?["pause","Pause","pause"]:dernier.etat==="pause"?["reprendre","Reprendre","lire"]:dernier.etat==="demarrage"?null:["demarrer","Démarrer","lire"];
     const l=[nom("monteur"),t,div("bas",dernier.clip?"Clip n° "+dernier.clip:dernier.attente?dernier.attente+" en attente":"Rien à monter")];
     if(a){const b=bouton("","rapide",()=>agir(a[0]),{"aria-label":a[1]+" le monteur"});b.disabled=occupe;b.append(icone(a[2],24));l.push(b)}return l});
+  for(const w of mesOutils)if(tuiles[w.id])poser(w.id,w,()=>{
+    const x=tuiles[w.id].t;x.classList.toggle("teinte",!!w.couleur);x.style.setProperty("--teinte",w.couleur||"transparent");
+    const v=div(w.affiche==="rien"?"moyen":"gros"),b=bouton("","rapide",()=>lancerW(w,0),{"aria-label":w.boutons[0].nom}),r=div("retour");if(w.affiche==="rien")v.textContent=w.boutons[0].nom;else{v.dataset.mesure=w.id;v.classList.add("valeur");v.textContent=mesure(w)}
+    r.dataset.retour=w.id;b.append(icone("lire",24));return[nom(w.id),v,div("bas",w.affiche==="rien"?(w.boutons.length>1?w.boutons.length+" boutons":"1 bouton"):w.boutons[0].nom),b,r]});
   const ap=(taches||[]).filter(t=>t.appli),haut=(taches||[]).reduce((a,t)=>!a||t.cpu>a.cpu?t:a,null);
   poser("taches",[ap.length,haut&&haut.nom,haut&&haut.cpu],()=>{const t=div("gros",taches?String(ap.length):"--");if(taches)t.append(petit(ap.length>1?" applis":" appli"));return[nom("taches"),t,div("bas",haut?haut.nom+" "+haut.cpu+" %":"")]});
 }
@@ -478,11 +515,11 @@ $("enregistrer").onclick=()=>{
   if(garderDesigns())$("designInfo").textContent="« "+nom+" » est enregistré.";else{designs=old;$("designInfo").textContent="L'enregistrement n'a pas marché sur ce téléphone."}
   $("nomDesign").value="";$("nomDesign").blur();dessinerDesigns()};
 /* remplace le design affiche, avec retour possible au precedent */
-function installer(c,ou,texte){if(!avant)avant=choix;if(!c.perso)c.perso=choix.perso;choix=c;appliquer(true);dessinerReglages();$(ou).textContent=texte;$(ou).before($("annuler"));$("annuler").hidden=false}
+function installer(c,ou,texte){if(!avant)avant=choix;if(!c.perso)c.perso=choix.perso;c.ordre=c.ordre.filter(b=>!estPerso(b));for(const w of mesOutils){c.ordre.push(w.id);for(const k of["caches","demi"])if(choix[k][w.id])c[k][w.id]=true}choix=c;appliquer(true);dessinerReglages();$(ou).textContent=texte;$(ou).before($("annuler"));$("annuler").hidden=false}
 
 /* ---- partage ---- */
 const PREFIXE="PANNEAU1-";
-function codeDesign(){const c={...choix};if(c.style!=="perso")delete c.perso;const o=new TextEncoder().encode(JSON.stringify(c));return PREFIXE+btoa(String.fromCharCode(...o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function codeDesign(){const c={...choix,ordre:choix.ordre.filter(b=>!estPerso(b))};for(const k of["caches","demi"])c[k]=Object.fromEntries(Object.entries(choix[k]).filter(([b])=>!estPerso(b)));if(c.style!=="perso")delete c.perso;const o=new TextEncoder().encode(JSON.stringify(c));return PREFIXE+btoa(String.fromCharCode(...o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function decoder(t){const m=t.replace(/\s/g,"").match(/PANNEAU1-([\w-]+)/);if(!m)return null;
   try{const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));return c&&c.style?lireChoix(c):null}catch(e){return null}}
 let avant=null;
@@ -493,7 +530,7 @@ $("utiliser").onclick=()=>{const c=decoder($("codeAmi").value);if(!c){$("partage
 $("annuler").onclick=()=>{choix=avant;avant=null;appliquer(true);dessinerReglages();$("annuler").hidden=true;$("partageInfo").textContent=$("designInfo").textContent="";$("annuler").nextElementSibling.textContent="Ton design est revenu."};
 
 /* ---- musique ---- */
-const TRACES={precedent:"M11.5 6v12L2.5 12zM21 6v12l-9-6z",suivant:"M12.5 6v12l9-6zM3 6v12l9-6z",aleatoire:"M3 7h3.5l9 10H21M3 17h3.5l2.5-2.8M13 9.8L15.500 7H21M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500",repeter:"M4 11V9.500A2.500 2.500 0 0 1 6.500 7H20M17 4l3 3-3 3M20 13v1.500a2.500 2.500 0 0 1-2.500 2.500H4M7 20l-3-3 3-3",muet:"M4 9v6h4l5 4V5L8 9zM17 9.500l5 5m0-5l-5 5",sonne:"M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19.300 5.700a9 9 0 0 1 0 12.600",lire:"M7 4.5v15L20 12z",pause:"M8 5v14M16 5v14",note:"M9 18V6l10-2v12",temp:"M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8",son:"M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6",applis:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",film:"M4 5h16v14H4zM10 9l5 3-5 3z",liste:"M4 6h16M4 12h16M4 18h10"};
+const TRACES={etoile:"M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1.100 5.900L12 16.800l-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.800z",micro:"M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7",manette:"M7 7h10a5 5 0 0 1 5 5.500c-.300 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM7.500 10v3M6 11.500h3M16 10.500h.010M17.500 12.500h.010",camera:"M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7",bulle:"M4 5h16v11h-8l-5 4v-4H4z",maison:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",eclair:"M13 3L5 14h6l-1 7 8-11h-6z",livre:"M12 6c-2-1.500-5-2-8-1.500V18c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13.500",globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.500 12h17M12 3c3 3 3 15 0 18-3-3-3-15 0-18",chrono:"M12 21a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15zM12 10v4M9.500 3h5M18 6l1.500 1.500",crayon:"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",coeur:"M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20z",fusee:"M12 15l-3-3c1-5 4-8 10.500-8.500C19 10 16 13 12 15zM9 12H5l3-4 2.500.500M12 15v4l4-3-.500-2.500M6 16c-1.500.500-2 2.500-2 4 1.500 0 3.500-.500 4-2",plus:"M12 5v14M5 12h14",precedent:"M11.5 6v12L2.5 12zM21 6v12l-9-6z",suivant:"M12.5 6v12l9-6zM3 6v12l9-6z",aleatoire:"M3 7h3.5l9 10H21M3 17h3.5l2.5-2.8M13 9.8L15.500 7H21M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500",repeter:"M4 11V9.500A2.500 2.500 0 0 1 6.500 7H20M17 4l3 3-3 3M20 13v1.500a2.500 2.500 0 0 1-2.500 2.500H4M7 20l-3-3 3-3",muet:"M4 9v6h4l5 4V5L8 9zM17 9.500l5 5m0-5l-5 5",sonne:"M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19.300 5.700a9 9 0 0 1 0 12.600",lire:"M7 4.5v15L20 12z",pause:"M8 5v14M16 5v14",note:"M9 18V6l10-2v12",temp:"M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8",son:"M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6",applis:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",film:"M4 5h16v14H4zM10 9l5 3-5 3z",liste:"M4 6h16M4 12h16M4 18h10"};
 function icone(n,t=26){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");for(const[k,v]of Object.entries({width:t,height:t,viewBox:"0 0 24 24",fill:/lire|precedent|suivant/.test(n)?"currentColor":"none",stroke:"currentColor","stroke-width":n==="pause"?5:2,"stroke-linejoin":"round","stroke-linecap":n==="pause"?"butt":"round","aria-hidden":"true"}))s.setAttribute(k,v);
   const p=document.createElementNS(s.namespaceURI,"path");p.setAttribute("d",TRACES[n]);s.append(p);return s}
 const images=new Map();
@@ -607,6 +644,170 @@ function dessinerCatalogue(){
 $("cherche").oninput=dessinerCatalogue;$("modifier").onclick=choisirApplis;
 $("finApplis").onclick=()=>{$("ecranApplis").hidden=true;$("panneau").hidden=false;afficherApplis();dessinerTuiles();scrollTo(0,0)};
 
+
+/* ---- widgets crees par l'utilisateur : gardes sur le PC, donc les memes sur tous les telephones ---- */
+let perso={},mesOutils=[],touchesOk=false;const estPerso=b=>/^w[0-9a-f]{8}$/.test(b);
+const ACTIONS_W={touche:"Appuyer sur une touche",appli:"Lancer une appli",son:"Régler le volume",muet:"Muet du PC",musique:"Commander la musique",site:"Ouvrir un site",attendre:"Attendre",chrono:"Chronomètre"};
+const AFFICHES={rien:"Rien",chrono:"Chronomètre",heure:"Heure",volume:"Volume du PC",graphique:"Carte graphique",carte_mere:"Carte mère",processeur:"Processeur",memoire:"Mémoire"};
+const VALEURS={muet:{inverse:"Changer",oui:"Couper le son",non:"Remettre le son"},musique:{pause:"Mettre en pause",lecture:"Reprendre",suivant:"Titre suivant",precedent:"Titre précédent"},chrono:{demarrer:"Démarrer à zéro",arreter:"Arrêter"}};
+const ICONES_W=["etoile","micro","note","manette","camera","film","bulle","maison","eclair","livre","globe","chrono","son","crayon","coeur","fusee"],COULEURS_W=["","#c8372d","#b4540a","#8a6d00","#23803c","#0f7c80","#2563c9","#7a3fc4","#b8327a"];
+const TOUCHES_W=["espace","entree","echap","tab","retour","suppr","debut","fin","pagehaut","pagebas","haut","bas","gauche","droite",..."abcdefghijklmnopqrstuvwxyz0123456789",...Array.from({length:12},(_,i)=>"f"+(i+1)),...Array.from({length:10},(_,i)=>"pave"+i),"pave*","pave+","pave-","pave/"];
+const NOMS_T={entree:"Entrée",echap:"Échap",retour:"Retour arrière",suppr:"Suppr",debut:"Début",pagehaut:"Page haut",pagebas:"Page bas"},nomTouche=k=>NOMS_T[k]||(/^pave/.test(k)?"Pavé "+k.slice(4):k[0].toUpperCase()+k.slice(1));
+const ecrireTouche=k=>{const m=k.split(/\+(?=.)/),t=m.pop();return[...m.map(x=>x[0].toUpperCase()+x.slice(1)),nomTouche(t)].join(" + ")};
+const phrase=a=>a.t==="touche"?ecrireTouche(a.k)+" dans "+a.nom:a.t==="appli"?"Lancer "+a.nom:a.t==="site"?"Ouvrir "+a.url:a.t==="son"?"Volume à "+a.v+" %":a.t==="attendre"?"Attendre "+String(a.s).replace(".",",")+" s":a.t==="muet"?VALEURS.muet[a.v]:a.t==="chrono"?"Chronomètre : "+VALEURS.chrono[a.v].toLowerCase():VALEURS.musique[a.v];
+const chronos={};try{Object.assign(chronos,JSON.parse(localStorage.getItem("chronos")||"{}"))}catch(e){}
+const dureeW=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600);return(h?h+":"+String(Math.floor(s%3600/60)).padStart(2,"0"):Math.floor(s/60))+":"+String(s%60).padStart(2,"0")};
+function mesure(w){
+  const c=(mesures&&mesures.capteurs)||[],t=n=>{const x=c.find(y=>y.nom===n);return x?x.temp+" °C":"--"},a=w.affiche;
+  if(a==="heure")return new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  if(a==="chrono"){const x=chronos[w.id];return x?dureeW((x.fin||Date.now())-x.debut):"0:00"}
+  if(a==="volume")return $("curseur").dataset.m?"Coupé":($("curseur").dataset.v||"--")+" %";
+  if(a==="graphique")return mesures&&mesures.gpu&&mesures.gpu.temp!=null?mesures.gpu.temp+" °C":"--";
+  if(a==="carte_mere")return t("Carte mère");if(a==="processeur")return t("Processeur")!=="--"?t("Processeur"):mesures?mesures.cpu+" %":"--";
+  return a==="memoire"&&mesures?mesures.ram+" %":"--";
+}
+function retourW(w,texte,erreur){for(const e of document.querySelectorAll('[data-retour="'+w.id+'"]')){e.textContent=texte;e.classList.toggle("rate",!!erreur)}
+  clearTimeout(retourW[w.id]);if(texte)retourW[w.id]=setTimeout(()=>retourW(w,""),erreur?9000:1800)}
+async function lancerW(w,n){
+  const b=w.boutons[n];retourW(w,b.nom+"…");
+  try{const r=await api("widget",{id:w.id,bouton:n});
+    if(r.erreur)return retourW(w,r.erreur,true);if(r.arrete)return retourW(w,"Arrêté");
+    for(const a of b.actions)if(a.t==="chrono"){if(a.v==="demarrer")chronos[w.id]={debut:Date.now()};else if(chronos[w.id]&&!chronos[w.id].fin)chronos[w.id].fin=Date.now()}
+    try{localStorage.setItem("chronos",JSON.stringify(chronos))}catch(e){}
+    retourW(w,b.nom+(r.encours?" : en cours, un appui l'arrête":" : fait"));sonJusqua=0;musiqueJusqua=0;rafraichirW()
+  }catch(e){if(!e.code)retourW(w,e.d&&e.d.erreur||"Le PC ne répond pas. Réessaie.",true)}
+}
+function monterW(w){
+  const s=document.createElement("section"),t=document.createElement("div"),h=document.createElement("h2"),m=document.createElement("button"),b=document.createElement("div"),r=document.createElement("div");
+  s.id=w.id;s.className="outil";if(w.couleur){s.style.setProperty("--teinte",w.couleur);s.classList.add("teinte")}
+  t.className="tete";h.append(icone(w.icone,22),w.nom);t.append(h,bouton("Modifier","petit",()=>editerW(w)));
+  b.className="actions";b.append(...w.boutons.map((x,n)=>bouton(x.nom,n?"":"fort",()=>lancerW(w,n))));if(w.boutons.length%2)b.firstChild.classList.add("seul");
+  r.className="retour";r.dataset.retour=w.id;r.setAttribute("role","status");m.remove();
+  const v=document.createElement("div");v.className="mesure";v.dataset.mesure=w.id;v.hidden=w.affiche==="rien";s.append(t,v,b,r);return s;
+}
+function rafraichirW(){for(const w of mesOutils)if(w.affiche!=="rien")for(const e of document.querySelectorAll('[data-mesure="'+w.id+'"]')){const x=mesure(w);if(e.textContent!==x)e.textContent=x}}
+setInterval(()=>{if(!document.hidden&&!$("panneau").hidden)rafraichirW()},500);
+function installerW(d){
+  touchesOk=d.touches;const cle=JSON.stringify(d.widgets);if(cle===installerW.cle)return;installerW.cle=cle;
+  if(estPerso(ouvert))fermerBloc();
+  for(const w of mesOutils){$(w.id).remove();if(tuiles[w.id])tuiles[w.id].t.remove();delete tuiles[w.id];delete BLOCS[w.id];delete INFOS[w.id];delete perso[w.id]}
+  mesOutils=d.widgets;
+  for(const w of mesOutils){perso[w.id]=w;BLOCS[w.id]=w.nom;INFOS[w.id]=["Créé par toi",w.icone];$("droite").append(monterW(w));if(tuiles.son)creerTuile(w.id);if(!choix.ordre.includes(w.id))choix.ordre.push(w.id)}
+  choix.ordre=choix.ordre.filter(b=>!estPerso(b)||perso[b]);for(const k of["caches","demi"])for(const b in choix[k])if(estPerso(b)&&!perso[b])delete choix[k][b];
+  appliquer(true);rafraichirW();
+}
+async function lireWidgets(){try{installerW(await api("widgets"))}catch(e){if(e.code)throw e}}
+
+/* ---- creer un widget ---- */
+const MODELES={cabine:["Cabine FL Studio","micro","#c8372d","chrono","Enregistrer sa voix sans sortir de la cabine",()=>{const f=k=>({t:"touche",k,exe:"FL64.exe",nom:"FL Studio"});
+    return[["Enregistrer",[f("r"),{t:"attendre",s:.3},f("espace"),{t:"chrono",v:"demarrer"}]],["Lecture / Stop",[f("espace"),{t:"chrono",v:"arreter"}]],["Annuler la prise",[f("ctrl+z")]],["Métronome",[f("ctrl+m")]],["Sauvegarder",[f("ctrl+s")]]]},
+    "Dans FL Studio, une seule fois : clic droit sur le bouton Record, coche « Audio », « Countdown before recording » et « Disarm on stop ». Désactive aussi la question « What would you like to record? » et le clavier piano (Ctrl + T)."],
+  jeu:["Mode jeu","manette","#7a3fc4","graphique","Lancer un jeu, régler le son et couper la musique",()=>[["C'est parti",[{t:"musique",v:"pause"},{t:"son",v:40},{t:"appli"}]],["Fini de jouer",[{t:"son",v:25},{t:"musique",v:"lecture"}]]],"Il reste à choisir ton jeu."],
+  discord:["Micro Discord","bulle","#2563c9","rien","Couper ton micro ou ton casque dans Discord",()=>{const f=k=>({t:"touche",k,exe:"Discord.exe",nom:"Discord"});return[["Micro",[f("ctrl+shift+m")]],["Casque",[f("ctrl+shift+d")]]]},"Discord passera devant les autres fenêtres du PC au moment de l'appui."]};
+let brouillon=null,cibles=[],conseil="";
+const vide=()=>({nom:"",icone:"etoile",couleur:"",affiche:"rien",boutons:[{nom:"",actions:[]}]});
+function montrerW(quoi){fermerBloc();for(const e of["panneau","reglages","ecranApplis","ecranWidgets","ecranCreer","ecranEditer"])$(e).hidden=e!==quoi;scrollTo(0,0)}
+function direW(t){$("editInfo").textContent=t||""}
+async function editerW(w,note){
+  brouillon=JSON.parse(JSON.stringify(w));conseil=note||"";direW("");montrerW("ecranEditer");$("editTitre").textContent=w.id?"Modifier le widget":"Nouveau widget";dessinerEdit();
+  try{cibles=await api("cibles")}catch(e){cibles=[]}if(!catalogue.length)try{catalogue=await api("catalogue",null,30000)}catch(e){}
+  if(!$("ecranEditer").hidden)dessinerEdit();
+}
+const selectW=(o,v,f,nom)=>{const e=document.createElement("select");e.className="saisie";e.setAttribute("aria-label",nom);for(const k in o)e.append(new Option(o[k],k));if(!(v in o))e.prepend(new Option("Choisir…",""));e.value=v in o?v:"";e.onchange=()=>f(e.value);return e};
+const champW=(v,f,a)=>{const e=document.createElement("input");e.className="saisie";e.autocomplete="off";for(const k in a)e.setAttribute(k,a[k]);e.value=v==null?"":v;e.oninput=()=>f(e.value);return e};
+function reglageAction(a){
+  if(a.t==="touche"){
+    const m=(a.k||"").split(/\+(?=.)/),t=m.pop()||"",poser=(mods,k)=>{a.k=[...["alt","ctrl","shift"].filter(x=>mods.includes(x)),k].join("+")},o={};TOUCHES_W.forEach(k=>o[k]=nomTouche(k));
+    const c={};for(const x of cibles)c[x.exe]=x.nom;if(a.exe&&!Object.keys(c).some(x=>x.toLowerCase()===a.exe.toLowerCase()))c[a.exe]=(a.nom||a.exe)+" (fermée)";const la=Object.keys(c).find(x=>a.exe&&x.toLowerCase()===a.exe.toLowerCase());
+    const r=document.createElement("div");r.className="mods";r.append(...["ctrl","shift","alt"].map(x=>{const b=bouton(x[0].toUpperCase()+x.slice(1),"",()=>{poser(m.includes(x)?m.filter(y=>y!==x):[...m,x],t);dessinerEdit()},{"aria-pressed":m.includes(x)});return b}));
+    return[selectW(c,la,v=>{a.exe=v;a.nom=(cibles.find(x=>x.exe===v)||{nom:v}).nom},"Appli qui reçoit la touche"),r,selectW(o,t,v=>poser(m,v),"Touche")];
+  }
+  if(a.t==="appli"){const o={};for(const x of catalogue)o[x.id]=x.nom;if(a.id&&!o[a.id])o[a.id]=a.nom;const x=!a.id&&a.nom&&catalogue.find(y=>y.nom.toLowerCase()===a.nom.toLowerCase());if(x){a.id=x.id;a.nom=x.nom}
+    if(!catalogue.length&&!a.id)o[""]="Recherche des applis…";return[selectW(o,a.id||"",v=>{a.id=v;a.nom=o[v]},"Appli à lancer")]}
+  if(a.t==="site")return[champW(a.url,v=>a.url=v,{placeholder:"youtube.com",inputmode:"url",autocapitalize:"off","aria-label":"Adresse du site"})];
+  if(a.t==="son"||a.t==="attendre"){const k=a.t==="son"?"v":"s",l=document.createElement("label"),u=document.createElement("span");l.className="unite";u.textContent=k==="v"?"%":"secondes";
+    l.append(champW(a[k]==null?"":String(a[k]).replace(".",","),v=>{const n=parseFloat(v.replace(",","."));a[k]=isNaN(n)?null:n},{inputmode:"decimal","aria-label":ACTIONS_W[a.t]}),u);return[l]}
+  return[selectW(VALEURS[a.t],a.v,v=>a.v=v,ACTIONS_W[a.t])];
+}
+function dessinerEdit(){
+  const w=brouillon;$("editNom").value=w.nom;$("editNote").textContent=conseil;$("editNote").hidden=!conseil;
+  $("editIcones").replaceChildren(...ICONES_W.map(i=>{const b=bouton("","",()=>{w.icone=i;dessinerEdit()},{role:"radio","aria-checked":i===w.icone,"aria-label":i});b.append(icone(i,24));return b}));
+  $("editCouleurs").replaceChildren(...COULEURS_W.map((c,i)=>bouton(c?"":"Aucune",c?"":"auto",()=>{w.couleur=c;dessinerEdit()},{role:"radio","aria-checked":c===w.couleur,"aria-label":c?"Couleur "+i:"Aucune couleur",style:"--c:"+(c||"transparent")})));
+  $("editAffiche").replaceChildren(selectW(AFFICHES,w.affiche,v=>w.affiche=v,"Ce que le widget montre"));
+  $("editBoutons").replaceChildren(...w.boutons.map((b,n)=>{
+    const s=document.createElement("section"),t=document.createElement("div"),h=document.createElement("h2");t.className="tete";h.textContent="Bouton "+(n+1);t.append(h);
+    if(w.boutons.length>1)t.append(bouton("Retirer","petit",()=>{w.boutons.splice(n,1);dessinerEdit()},{"aria-label":"Retirer le bouton "+(n+1)}));
+    s.append(t,champW(b.nom,v=>b.nom=v,{maxlength:20,placeholder:"Nom du bouton","aria-label":"Nom du bouton "+(n+1)}));
+    const l=document.createElement("ol");l.append(...b.actions.map((a,i)=>{const e=document.createElement("li"),k=document.createElement("div"),g=document.createElement("b");k.className="tete";g.textContent=ACTIONS_W[a.t];k.append(g);
+      const d=document.createElement("div");d.className="ordre";if(i)d.append(bouton("↑","",()=>{[b.actions[i-1],b.actions[i]]=[b.actions[i],b.actions[i-1]];dessinerEdit()},{"aria-label":"Monter cette action"}));
+      d.append(bouton("✕","",()=>{b.actions.splice(i,1);dessinerEdit()},{"aria-label":"Retirer cette action"}));k.append(d);e.append(k,...reglageAction(a));return e}));
+    const o={"":"Ajouter une action…"};for(const k in ACTIONS_W)if(k!=="touche"||touchesOk)o[k]=ACTIONS_W[k];
+    const plus=selectW(o,"",v=>{if(!v)return;b.actions.push({t:v,...(v==="attendre"?{s:1}:v==="son"?{v:50}:VALEURS[v]?{v:Object.keys(VALEURS[v])[0]}:{})});dessinerEdit()},"Ajouter une action au bouton "+(n+1));plus.classList.add("plus");
+    s.append(l,...(b.actions.length<10?[plus]:[]));return s}));
+  $("editPlus").hidden=w.boutons.length>=6;$("editSuppr").hidden=$("editPartage").hidden=!w.id;$("editSuppr").textContent="Supprimer ce widget";
+}
+$("editNom").oninput=e=>brouillon.nom=e.target.value;
+$("editPlus").onclick=()=>{brouillon.boutons.push({nom:"",actions:[]});dessinerEdit();$("editBoutons").lastChild.scrollIntoView({block:"center"})};
+$("editAnnuler").onclick=()=>montrerW(brouillon.id?"panneau":"ecranCreer");
+$("editGarder").onclick=async()=>{
+  direW("Enregistrement…");
+  try{const d=await api("widgets",brouillon,30000);delete choix.caches[d.id];installerW(d);appliquer(true);montrerW("panneau");$(choix.demi[d.id]?"panneau":d.id).scrollIntoView({block:"center"});retourW(perso[d.id],"Widget enregistré")}
+  catch(e){if(!e.code)direW(e.d&&e.d.erreur||"Le PC ne répond pas. Réessaie.")}
+};
+let supprJusqua=0;
+$("editSuppr").onclick=async()=>{
+  if(Date.now()>supprJusqua){supprJusqua=Date.now()+4000;$("editSuppr").textContent="Sûr ? Appuie encore pour supprimer";setTimeout(()=>$("editSuppr").textContent="Supprimer ce widget",4000);return}
+  supprJusqua=0;try{installerW(await api("widgets/supprimer",{id:brouillon.id}));montrerW("panneau")}catch(e){if(!e.code)direW("Le PC ne répond pas. Réessaie.")}
+};
+/* partage : le nom des applis voyage, pas leur emplacement */
+const PREFIXE_W="PANNEAUW1-";
+function codeW(w){const c={nom:w.nom,icone:w.icone,couleur:w.couleur,affiche:w.affiche,boutons:w.boutons.map(b=>({nom:b.nom,actions:b.actions.map(a=>{const x={...a};if(x.t==="appli")delete x.id;return x})}))};
+  return PREFIXE_W+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(c)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+/* accepte un code d'ami, ou la reponse de Claude meme entouree de texte ; rien n'est garde avant « Enregistrer » */
+function lireW(t){
+  let c=null;const m=t.replace(/\s/g,"").match(/PANNEAUW1-([\w-]+)/);
+  try{if(m)c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));
+    else{t=t.replace(/[\u201c\u201d]/g,'"').replace(/\u00a0/g," ");c=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}}catch(e){return null}
+  if(!c||typeof c!=="object"||!Array.isArray(c.boutons)||!c.boutons.length)return null;
+  const s=(v,n)=>typeof v==="string"?v.slice(0,n):"",r={nom:s(c.nom,24),icone:ICONES_W.includes(c.icone)?c.icone:"etoile",couleur:COULEURS_W.includes(c.couleur)?c.couleur:"",affiche:Object.hasOwn(AFFICHES,c.affiche)?c.affiche:"rien",boutons:[]};
+  for(const b of c.boutons.slice(0,6))r.boutons.push({nom:s(b&&b.nom,20),actions:(b&&Array.isArray(b.actions)?b.actions:[]).slice(0,10).filter(a=>a&&Object.hasOwn(ACTIONS_W,a.t)).map(a=>{const x={t:a.t};for(const k of["k","exe","nom","url"])if(typeof a[k]==="string")x[k]=a[k].slice(0,300);for(const k of["v","s"])if(["string","number"].includes(typeof a[k]))x[k]=a[k];return x})});
+  return r;
+}
+function copierW(champ,b,fait){champ.focus({preventScroll:true});champ.setSelectionRange(0,champ.value.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}const n=b.textContent;if(ok){champ.blur();b.textContent=fait;setTimeout(()=>b.textContent=n,2500)}return ok}
+$("editPartage").onclick=()=>{const c=$("codeW");c.value=codeW(perso[brouillon.id]);c.hidden=false;if(copierW(c,$("editPartage"),"Copié, envoie-le à tes amis"))c.hidden=true;else direW("Appuie longtemps sur le code, puis touche Copier.")};
+$("importW").onclick=()=>{const w=lireW($("collerW").value);if(!w){$("importInfo").textContent="Ce texte ne contient pas de widget complet. Copie-le à nouveau en entier.";return}
+  $("collerW").value="";$("importInfo").textContent="";editerW(w,"Vérifie ce que fait chaque bouton avant d'enregistrer, surtout si le widget vient de quelqu'un d'autre.")};
+/* Claude : l'utilisateur copie la demande dans son propre compte Claude, puis colle la reponse. Aucune cle, rien n'est envoye par le panneau. */
+function demandeClaude(){
+  const l=cibles.map(c=>c.nom+" = "+c.exe).join(", ");
+  return`Crée un widget pour l'application « Panneau PC », qui transforme un téléphone en panneau de contrôle d'un PC ${touchesOk?"Windows":""}.
+
+Ce que je veux : ${$("souhait").value.trim()}
+
+Réponds d'abord en une phrase simple, puis donne le widget dans un bloc de code JSON, et rien après. Respecte exactement ce format :
+{"nom":"24 caractères max","icone":"…","couleur":"…","affiche":"…","boutons":[{"nom":"20 caractères max","actions":[…]}]}
+
+icone : ${ICONES_W.join(", ")}
+couleur : "" (aucune), ${COULEURS_W.slice(1).join(", ")}
+affiche : ${Object.keys(AFFICHES).join(", ")}
+Entre 1 et 6 boutons, 10 actions maximum par bouton, exécutées dans l'ordre. Actions possibles, et aucune autre :
+${touchesOk?'{"t":"touche","k":"ctrl+shift+s","exe":"FL64.exe","nom":"FL Studio"} appuie sur un raccourci dans une appli déjà ouverte. Modificateurs : ctrl, shift, alt. Touches : '+TOUCHES_W.filter(k=>k.length>1&&!/^(f|pave)\d/.test(k)).join(", ")+", a à z, 0 à 9, f1 à f12, pave0 à pave9.\n":""}{"t":"appli","nom":"nom exact dans le menu Démarrer"} lance une appli
+{"t":"site","url":"https://…"} ouvre un site
+{"t":"son","v":40} volume du PC de 0 à 100
+{"t":"muet","v":"oui"} ou "non" ou "inverse"
+{"t":"musique","v":"pause"} ou "lecture" ou "suivant" ou "precedent"
+{"t":"attendre","s":0.5} de 0,1 à 20 secondes
+{"t":"chrono","v":"demarrer"} ou "arreter", avec "affiche":"chrono"
+${l&&touchesOk?"\nApplis ouvertes en ce moment sur mon PC : "+l+".":""}
+Utilise les raccourcis par défaut de l'appli. Si tu n'es pas sûr d'un raccourci, dis-le dans ta phrase. Si ma demande est impossible avec ces actions, explique pourquoi au lieu de donner un widget.`}
+$("versClaude").onclick=()=>{if(!$("souhait").value.trim()){$("claudeInfo").textContent="Écris d'abord ce que tu veux.";$("souhait").focus();return}
+  const c=$("demande");c.value=demandeClaude();c.hidden=false;const ok=copierW(c,$("versClaude"),"Demande copiée");c.hidden=ok;$("claudeInfo").textContent=ok?"Ouvre Claude, colle la demande et envoie-la. Copie ensuite sa réponse et colle-la ci-dessous.":"Appuie longtemps sur le texte, puis touche Copier.";$("lienClaude").hidden=false};
+$("creerW").onclick=async()=>{montrerW("ecranCreer");$("importInfo").textContent=$("claudeInfo").textContent="";$("lienClaude").hidden=true;
+  $("modeles").replaceChildren(...Object.values(MODELES).filter(m=>touchesOk||m[1]==="manette").map(([n,i,c,a,d,f,note])=>{const b=bouton("","modele",()=>editerW({nom:n,icone:i,couleur:c,affiche:a,boutons:f().map(([nom,actions])=>({nom,actions}))},note)),l=document.createElement("i"),t=document.createElement("span"),g=document.createElement("b"),s=document.createElement("small");
+    l.append(icone(i,26));l.style.background=c;g.textContent=n;s.textContent=d;t.append(g,s);b.append(l,t);return b}));
+  try{cibles=await api("cibles")}catch(e){}};
+$("deZero").onclick=()=>editerW(vide());$("finCreer").onclick=()=>montrerW("panneau");
+
 /* Android : un raccourci garde la barre du navigateur, ce bouton l'enleve. L'iPhone n'en a pas besoin. */
 $("plein").onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:"hide"});p.catch(()=>{})};
 const ecran=()=>{$("plein").hidden=!document.fullscreenEnabled||navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;$("plein").textContent=document.fullscreenElement?"Quitter le plein écran":"Passer en plein écran"};
@@ -625,7 +826,7 @@ async function api(chemin,corps,delai=8000){
   }finally{clearTimeout(t)}
 }
 function alerte(t){$("alerte").textContent=t||"";$("alerte").hidden=!t}
-function verrouiller(){fermerBloc();jeton=null;try{localStorage.removeItem("jeton")}catch(e){}$("panneau").hidden=$("reglages").hidden=$("ecranApplis").hidden=$("ecranWidgets").hidden=true;$("verrou").hidden=false;alerte("")}
+function verrouiller(){fermerBloc();jeton=null;try{localStorage.removeItem("jeton")}catch(e){}$("panneau").hidden=$("reglages").hidden=$("ecranApplis").hidden=$("ecranWidgets").hidden=$("ecranCreer").hidden=$("ecranEditer").hidden=true;$("verrou").hidden=false;alerte("")}
 
 $("code").oninput=async e=>{
   const v=e.target.value=e.target.value.replace(/\D/g,"");$("faux").textContent="";
@@ -732,7 +933,7 @@ async function lireBanniere(){
 }
 $("banniere").querySelector("button").onclick=()=>{try{localStorage.setItem("banniere",JSON.stringify({t:annonce.texte,q:Date.now()}))}catch(e){}annonce=null;dessinerBanniere()};
 new MutationObserver(dessinerBanniere).observe($("panneau"),{attributes:true,attributeFilter:["hidden"]});
-function ouvrir(){lireBanniere();$("verrou").hidden=$("reglages").hidden=$("ecranApplis").hidden=$("ecranWidgets").hidden=true;$("panneau").hidden=false;lireApplis();boucle(++tour)}
+function ouvrir(){lireBanniere();$("verrou").hidden=$("reglages").hidden=$("ecranApplis").hidden=$("ecranWidgets").hidden=$("ecranCreer").hidden=$("ecranEditer").hidden=true;$("panneau").hidden=false;lireApplis();lireWidgets().catch(()=>{});boucle(++tour)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&jeton)boucle(++tour)});
 appliquer();jeton?ouvrir():verrouiller();
 </script></body></html>

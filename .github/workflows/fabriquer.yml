@@ -17,10 +17,10 @@ jobs:
       - run: python3 -m pip install --break-system-packages -q zstandard
       - run: bash windows/fabriquer.sh
       - run: |
-          mkdir sortie && cp windows/travail/PanneauPC-Installation.exe sortie/
+          mkdir sortie && cp windows/travail/PanneauPC-Installation.exe android/PanneauPC.apk sortie/
           cp -r panneau PanneauPC && zip -qr sortie/PanneauPC-Mac-Linux.zip PanneauPC && cd sortie && sha256sum * > empreintes.txt
       - uses: actions/upload-artifact@v5
         with: {name: programmes, path: sortie}
       - if: startsWith(github.ref, 'refs/tags/') || inputs.version
         env: {GH_TOKEN: "${{ github.token }}", V: "${{ inputs.version || github.ref_name }}"}
-        run: gh release create "$V" sortie/* --draft --target "$GITHUB_SHA" --notes "Installe PanneauPC-Installation.exe sur Windows, ou PanneauPC-Mac-Linux.zip sur Mac et Linux." --title "Panneau PC ${V#v}"
+        run: gh release create "$V" sortie/* --draft --target "$GITHUB_SHA" --notes "Installe PanneauPC-Installation.exe sur Windows, ou PanneauPC-Mac-Linux.zip sur Mac et Linux. PanneauPC.apk est une app Android en essai." --title "Panneau PC ${V#v}"

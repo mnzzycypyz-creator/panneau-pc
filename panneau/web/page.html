@@ -126,6 +126,7 @@ section{background:var(--carte);border-radius:var(--rond);padding:18px}
 #catalogue button{display:grid;grid-template-columns:36px minmax(0,1fr) 28px;gap:12px;align-items:center;width:100%;min-height:50px;text-align:left;border-top:1px solid var(--creux);padding:6px 0}
 #catalogue button:first-child{border:0}#catalogue button::after{content:"";width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--doux)}
 #catalogue [aria-pressed=true]::after{content:"✓";display:grid;place-items:center;background:var(--vert);color:var(--carte);font-weight:700;box-shadow:none}
+#aide p{margin:0 0 12px}a.plein{display:grid;place-items:center;text-decoration:none}
 #partage p{margin:0 0 12px}#partage .saisie+.plein{margin-bottom:0}#partageInfo{min-height:22px;margin:10px 0 0!important}
 /* designs enregistres et galerie de widgets */
 .design{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center;margin-bottom:8px}
@@ -302,7 +303,9 @@ body.avecBanniere{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 <section id="partage"><h2>Partager</h2><p class="doux">Le code contient ton style, tes couleurs et ta disposition. Il ne contient ni ton code d'accès ni la liste de tes applis.</p>
 <input class="saisie" id="monCode" readonly aria-label="Code de mon design"><button type="button" class="plein" id="copier">Copier mon design</button>
 <h2 style="margin:24px 0 12px">Utiliser le design d'un ami</h2><input class="saisie" id="codeAmi" placeholder="Colle son code ici" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code d'un ami">
-<button type="button" class="plein" id="utiliser">Utiliser ce design</button><button type="button" class="plein calme" id="annuler" hidden>Reprendre mon design d'avant</button><p id="partageInfo" class="doux" role="status"></p></section></div>
+<button type="button" class="plein" id="utiliser">Utiliser ce design</button><button type="button" class="plein calme" id="annuler" hidden>Reprendre mon design d'avant</button><p id="partageInfo" class="doux" role="status"></p></section>
+<section id="aide" hidden><h2>Signaler un bug</h2><p class="doux">Quelque chose ne marche pas ? Dis-le sur le Discord de Panneau PC et suis la réparation. Copie d'abord ces infos, elles nous aident à trouver le problème.</p>
+<input class="saisie" id="infosBug" readonly aria-label="Infos à coller dans ton message"><button type="button" class="plein calme" id="copierInfos">Copier les infos</button><a class="plein" id="versDiscord" target="_blank" rel="noopener noreferrer">Ouvrir le Discord</a></section></div>
 <div id="ecranWidgets" hidden><div class="tete"><h1>Ajouter des widgets</h1><button class="rond" id="finWidgets" style="width:auto;padding:0 18px;font-weight:600">Terminé</button></div><button type="button" class="plein" id="creerW" style="margin:0">Créer un widget</button><div id="galerie"></div></div>
 <div id="ecranApplis" hidden><div class="tete"><h1>Choisir mes applis</h1><button class="rond" id="finApplis" style="width:auto;padding:0 18px;font-weight:600">Terminé</button></div>
 <section><input class="saisie" id="cherche" type="search" placeholder="Chercher une appli ou un jeu" autocomplete="off" aria-label="Chercher"><div id="catalogue" style="margin-top:10px"></div></section></div>
@@ -531,7 +534,12 @@ function codeDesign(){const c={...choix,ordre:choix.ordre.filter(b=>!estPerso(b)
 function decoder(t){const m=t.replace(/\s/g,"").match(/PANNEAU1-([\w-]+)/);if(!m)return null;
   try{const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));return c&&c.style?lireChoix(c):null}catch(e){return null}}
 let avant=null;
-$("copier").onclick=()=>{const e=$("monCode");e.focus({preventScroll:true});e.setSelectionRange(0,e.value.length);let ok=false;try{ok=document.execCommand("copy")}catch(x){}
+function copierChamp(e){e.focus({preventScroll:true});e.setSelectionRange(0,e.value.length);try{return document.execCommand("copy")}catch(x){return false}}
+/* signaler un bug : le lien vient du PC, et la section reste cachee sans lien */
+function telephone(){const u=navigator.userAgent,i=u.match(/(iPhone|iPad).*? OS (\d+)[._](\d+)/),a=u.match(/Android (\d+)/);return i?i[1]+" iOS "+i[2]+"."+i[3]:a?"Android "+a[1]:"navigateur"}
+async function lireAide(){let a;try{a=await api("aide")}catch(e){return}$("aide").hidden=!a.lien;if(a.lien){$("versDiscord").href=a.lien;$("infosBug").value=a.infos+", "+telephone()}}
+$("copierInfos").onclick=()=>{const ok=copierChamp($("infosBug"));if(ok)$("infosBug").blur();$("copierInfos").textContent=ok?"Infos copiées":"Appuie longtemps sur les infos, puis Copier";setTimeout(()=>$("copierInfos").textContent="Copier les infos",2500)};
+$("copier").onclick=()=>{const e=$("monCode"),ok=copierChamp(e);
   if(ok){e.blur();$("copier").textContent="Copié, envoie-le à tes amis";setTimeout(()=>$("copier").textContent="Copier mon design",2500)}else $("partageInfo").textContent="Appuie longtemps sur le code, puis touche Copier."};
 $("utiliser").onclick=()=>{const c=decoder($("codeAmi").value);if(!c){$("partageInfo").textContent="Ce code n'est pas complet. Demande à ton ami de le copier à nouveau.";return}
   $("codeAmi").value="";$("codeAmi").blur();installer(c,"partageInfo","Design installé. Tu peux l'enregistrer dans « Mes designs ».")};
@@ -852,7 +860,7 @@ $("deZero").onclick=()=>editerW(vide());$("finCreer").onclick=()=>montrerW("pann
 $("plein").onclick=()=>{const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen({navigationUI:"hide"});p.catch(()=>{})};
 const ecran=()=>{$("plein").hidden=!document.fullscreenEnabled||navigator.standalone===true||matchMedia("(display-mode:standalone)").matches;$("plein").textContent=document.fullscreenElement?"Quitter le plein écran":"Passer en plein écran"};
 document.addEventListener("fullscreenchange",ecran);ecran();
-$("regler").onclick=()=>{dessinerReglages();$("partageInfo").textContent=$("designInfo").textContent="";avant=null;$("annuler").hidden=true;$("panneau").hidden=true;$("reglages").hidden=false;scrollTo(0,0)};
+$("regler").onclick=()=>{dessinerReglages();lireAide();$("partageInfo").textContent=$("designInfo").textContent="";avant=null;$("annuler").hidden=true;$("panneau").hidden=true;$("reglages").hidden=false;scrollTo(0,0)};
 $("fermer").onclick=()=>{$("reglages").hidden=true;$("panneau").hidden=false;scrollTo(0,0)};
 
 async function api(chemin,corps,delai=8000){

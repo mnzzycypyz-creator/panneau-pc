@@ -41,9 +41,10 @@ import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.3.1"
+VERSION = "1.3.2"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
+DISCORD = "https://discord.gg/ZUhQXygQrT"                                                              # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
 DONNEES = os.environ.get("PANNEAU_DONNEES") or ICI                      # reglages et journal ; a cote du programme dans la version "dossier"
 WINDOWS = os.name == "nt"
 DEMO = bool(os.environ.get("PANNEAU_DEMO"))
@@ -1213,7 +1214,7 @@ class Annonces:
     """Une fois par jour, lit annonce.json sur la page GitHub du projet : {"version": "1.1.0", "banniere": {...}}. N'envoie rien sur l'utilisateur."""
 
     def __init__(self):
-        self.banniere, self.version = None, None
+        self.banniere, self.version, self.discord = None, None, DISCORD
         if DEPOT:
             threading.Thread(target=self._fil, daemon=True).start()
 
@@ -1226,6 +1227,7 @@ class Annonces:
         plus = re.fullmatch(r"\d+(\.\d+){1,3}", v) and [int(x) for x in v.split(".")] > [int(x) for x in VERSION.split(".")]
         self.version = v if plus else None
         self.banniere = trier_banniere(d.get("banniere"))
+        self.discord = trier_discord(d.get("discord")) or DISCORD
 
     def _fil(self):
         while True:
@@ -1236,6 +1238,23 @@ class Annonces:
                 log.info("annonces : %s", e)
                 attente = 3600
             time.sleep(attente)
+
+
+def trier_discord(l):
+    """Seulement une vraie invitation Discord : ce bouton ne doit jamais mener ailleurs."""
+    return l if isinstance(l, str) and re.fullmatch(r"https://discord\.gg/[A-Za-z0-9-]{2,40}", l) else ""
+
+
+def infos_bug():
+    """Ce que la personne peut coller dans son signalement : ni nom du PC, ni adresse, ni code, ni liste d'applis."""
+    import platform
+    nom = {"win32": "Windows", "darwin": "macOS"}.get(sys.platform, "Linux")
+    if WINDOWS:
+        b = sys.getwindowsversion().build
+        v = "%s (%d)" % ("11" if b >= 22000 else "10", b)
+    else:
+        v = platform.mac_ver()[0] if sys.platform == "darwin" else platform.release()
+    return "Panneau PC %s, %s %s" % (VERSION, nom, v)
 
 
 def trier_banniere(b):
@@ -1412,6 +1431,8 @@ class Requete(BaseHTTPRequestHandler):
                 monteur = None
             return self.repondre(200, {"son": a.son.lire(), "gpu": a.mesures.gpu(), "capteurs": a.capteurs.lire(), "cpu": round(psutil.cpu_percent(None)),
                                        "ram": round(psutil.virtual_memory().percent), "monteur": monteur})
+        if chemin == "/api/aide":
+            return self.repondre(200, {"lien": a.annonces.discord, "infos": infos_bug()})
         if chemin == "/api/banniere":
             return self.repondre(200, a.annonces.banniere or lire_banniere() or {})
         if chemin == "/api/musique":
@@ -1517,7 +1538,7 @@ class Panneau:
 
     def etat_pc(self):
         e = {"code": self.r["code"][:3] + " " + self.r["code"][3:], "url": "http://%s:%d/" % (adresse_locale(), self.r["port"]), "nouvelle": self.annonces.version,
-             "page": "https://github.com/%s/releases/latest" % DEPOT}
+             "page": "https://github.com/%s/releases/latest" % DEPOT, "discord": self.annonces.discord, "infos": infos_bug()}
         if APPLI and WINDOWS:
             e.update(auto=demarre_avec_windows(), capteurs=self.capteurs.lire() or [], essais=self.essais and self.essais())
         return e

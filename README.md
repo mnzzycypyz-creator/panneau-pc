@@ -114,7 +114,13 @@ Les applis, la musique et les chiffres de ces images sont inventés pour l'exemp
 | Windows avec carte AMD ou Intel | Jamais testé sur une vraie carte |
 | App Android | Jamais testée sur un vrai téléphone |
 
-Un problème ? Ouvre un ticket dans [Issues](../../issues) avec le nom de ton appareil.
+## Signaler un bug
+
+Rejoins le [Discord de Panneau PC](https://discord.gg/ZUhQXygQrT) et appuie sur **Signaler un bug**. Le bot donne un numéro à ton bug et te prévient quand il avance.
+
+Pour nous aider, ouvre les réglages du panneau, puis **Signaler un bug** et **Copier les infos**. Elles contiennent la version de l'app, celle de Windows, Mac ou Linux, et celle du téléphone. Ne montre jamais ton code à 6 chiffres.
+
+Tu n'as pas Discord ? Ouvre un ticket dans [Issues](../../issues).
 
 ## Vie privée et sécurité
 

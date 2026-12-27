@@ -27,7 +27,7 @@ dialog{background:#222736;color:inherit;border:0;border-radius:20px;padding:26px
 <div class="ligne"><div><label for="auto">Démarrer avec Windows</label><p class="doux">Le panneau attend près de l'horloge, sans fenêtre.</p></div><input class="bascule" type="checkbox" role="switch" id="auto"></div>
 <div class="ligne"><div>Température de la carte mère<p class="doux" id="cm">Vérification…</p></div><div class="deux"><button id="retirer" hidden>Retirer</button><button id="capteurs">Installer</button></div></div>
 <div class="ligne"><div>Vérifier que tout marche<p class="doux" id="bilan" role="status">Essaie chaque fonction en une minute environ.</p></div><button id="essayer">Vérifier</button></div>
-</section><p class="doux">Panneau PC {{VERSION}}<span id="nouvelle" hidden>. La version <b></b> est sortie : <a target="_blank" rel="noopener noreferrer">la télécharger</a></span></p></main>
+</section><p class="doux">Panneau PC {{VERSION}}<span id="nouvelle" hidden>. La version <b></b> est sortie : <a target="_blank" rel="noopener noreferrer">la télécharger</a></span></p><p class="doux" id="bug" hidden>Un problème ? <a id="discord" target="_blank" rel="noopener noreferrer">Signaler un bug sur Discord</a><button id="infos" style="margin-left:14px">Copier les infos</button></p></main>
 <dialog id="dcode"><h2>Changer le code ?</h2><p>Tous les téléphones reliés seront déconnectés. Il faudra taper le nouveau code sur chacun.</p><div style="margin-top:22px"><button data-non>Annuler</button><button class="fort" data-oui>Changer le code</button></div></dialog>
 <dialog id="dcapteurs"><h2>Lire la carte mère</h2><p>Windows ne donne pas cette température. Le panneau installe LibreHardwareMonitor, un logiciel gratuit, avec son pilote PawnIO.</p>
 <ul><li>Windows demandera ton accord d'administrateur.</li><li>Le logiciel démarrera avec Windows.</li><li>L'anti-triche d'un jeu peut refuser ce pilote. Dans ce cas, reviens ici et clique sur Retirer.</li></ul><div><button data-non>Annuler</button><button class="fort" data-oui>Installer</button></div></dialog>
@@ -38,6 +38,8 @@ let ici="{{URL}}",enCours=false;
 function montrer(e){
   $("code").textContent=e.code;if(e.url!==ici)return location.reload();      /* le PC a change de reseau : nouveau carre */
   if(e.nouvelle){$("nouvelle").hidden=false;$("nouvelle").querySelector("b").textContent=e.nouvelle;$("nouvelle").querySelector("a").href=e.page}
+  $("bug").hidden=!e.discord;if(e.discord)$("discord").href=e.discord;
+  $("infos").onclick=async()=>{try{await navigator.clipboard.writeText(e.infos);$("infos").textContent="Infos copiées"}catch(x){$("infos").textContent=e.infos}setTimeout(()=>$("infos").textContent="Copier les infos",4000)};
   if(!APPLI)return;
   $("auto").checked=e.auto;
   $("cm").textContent=e.capteurs.length?e.capteurs.map(c=>c.nom+" "+c.temp+" °C").join(", "):"Pas encore lue sur ce PC.";$("capteurs").textContent=e.capteurs.length?"Réinstaller":"Installer";$("retirer").hidden=!e.capteurs.length;

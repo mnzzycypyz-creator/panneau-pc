@@ -60,24 +60,47 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 
 ![Cinq designs : Sobre, Clair, Néon, Rétro et un design personnel](docs/designs.jpg)
 
-## Créer un widget
+## Créer ton widget : l'exemple « Soirée jeu »
 
-![Créer un widget, programmer ses boutons, puis tout lancer en un appui](docs/creer.jpg)
+Un seul appui coupe la musique, règle le son, ouvre Discord et lance ton jeu.
 
-Réglages, **Ajouter des widgets**, puis **Créer un widget**. Tu peux partir d'un exemple, de zéro, coller le code d'un ami, ou décrire ton idée à Claude avec ton propre compte.
+![Choisir le nom et la couleur, ajouter les actions, puis tout lancer en un appui](docs/creer.jpg)
 
-Exemple : un musicien dans sa cabine appuie sur **Enregistrer**, et FL Studio démarre l'enregistrement sur le PC.
+**1. Ouvre la création**
 
-FL Studio demande une petite préparation, une seule fois :
+Dans les réglages du panneau, touche **Ajouter des widgets**, **Créer un widget**, puis **Partir de zéro**.
 
-1. Éteins le clavier piano (Ctrl + T), sinon la touche R joue une note.
-2. Mets-toi en mode SONG.
-3. Appuie sur Record, choisis « Audio, dans la playlist comme clip audio » et coche « Ne pas redemander ».
-4. Clic droit sur Record, puis active « Disarm on stop ».
+**2. Choisis son look**
 
-- Les exemples pour FL Studio, Discord et Shopify apparaissent seulement si l'appli ou le site sert déjà sur ce PC. Pour un site, le panneau regarde le titre de l'onglet affiché, jamais l'historique, et cette information reste sur le PC.
-- Les touches du clavier marchent seulement sur Windows, dans une appli déjà ouverte.
-- Un widget ne peut lancer aucune commande ni écrire dans un terminal. Avant d'ajouter celui de quelqu'un d'autre, regarde quand même ce que font ses boutons.
+- Nom : `Soirée jeu`, avec l'icône manette et la couleur de ton choix.
+- Afficher en grand : **Carte graphique**, pour voir sa température pendant que tu joues.
+
+**3. Remplis le bouton 1, « C'est parti »**
+
+Touche **Ajouter une action…** pour chaque ligne. Les actions se suivent dans cet ordre :
+
+| Action | Réglage | À quoi ça sert |
+|---|---|---|
+| Commander la musique | Mettre en pause | Couper la musique |
+| Régler le volume | 40 % | Avoir le bon son pour jouer |
+| Lancer une appli | Discord | Retrouver tes amis |
+| Attendre | 3 secondes | Laisser Discord s'ouvrir |
+| Lancer une appli | Ton jeu | Jouer |
+
+**4. Ajoute le bouton 2, « Fini de jouer »**
+
+Touche **Ajouter un bouton**, puis mets **Régler le volume** à 25 % et **Commander la musique** sur Reprendre.
+
+**5. Touche Enregistrer**
+
+Ton widget apparaît sur le panneau. Pour le donner à un ami, touche **Modifier**, puis **Copier pour un ami**. Il colle le code dans **Coller un widget** et choisit son propre jeu s'il n'a pas le tien.
+
+### Aller plus loin
+
+- **Raccourci clavier en 1 clic** : un bouton qui appuie sur une touche dans l'appli de ton choix, par exemple Ctrl + S. Seulement sur Windows, avec l'appli déjà ouverte.
+- **Demander à Claude** : décris ton idée, et Claude écrit le widget. Il faut un compte Claude, gratuit ou non.
+- **Exemples déjà prêts** : FL Studio, Discord et Shopify apparaissent seulement si l'appli ou le site sert déjà sur ce PC. Pour un site, le panneau regarde le titre de l'onglet affiché, jamais l'historique, et cette information reste sur le PC.
+- **Sécurité** : un widget ne peut lancer aucune commande ni écrire dans un terminal. Avant d'ajouter celui de quelqu'un d'autre, regarde quand même ce que font ses boutons.
 
 Les applis, la musique et les chiffres de ces images sont inventés pour l'exemple.
 

@@ -59,6 +59,7 @@ def lire_windows():
 
 def espaces():
     out = []
+    vus = set()
     for p in psutil.disk_partitions(all=False):
         if WINDOWS and "fixed" not in p.opts or not WINDOWS and (p.fstype in ("squashfs", "vfat", "") or p.mountpoint.startswith(("/boot", "/snap", "/System/Volumes/"))):
             continue
@@ -66,6 +67,9 @@ def espaces():
             u = psutil.disk_usage(p.mountpoint)
         except OSError:
             continue
+        if not WINDOWS and (p.device in vus or u.total < 20e9 or not os.path.isdir(p.mountpoint)):
+            continue
+        vus.add(p.device)
         out.append({"lettre": p.mountpoint.rstrip("\\") if WINDOWS else p.mountpoint, "racine": p.mountpoint, "total": u.total, "libre": u.free})
     return out
 
@@ -487,7 +491,7 @@ def fiche_processeur(f, m, t):
         c.mesure("Calculs vérifiés", "{:,}".format(x["calculs"]).replace(",", " "))
         c.mesure("Vitesse tenue", "oui" if x.get("baisse", 0) < 20 else "non, -%d %%" % x["baisse"])
     c.note("bon", "Aucune erreur, %s au plus chaud" % degres(haut) if haut else "Test réussi, aucune erreur" if x else "Rien d'anormal")
-    if WINDOWS or f.get("proc"):
+    if f.get("disques"):                                                   # Windows : la page des applis au demarrage existe
         c.conseil("Moins d'applis au démarrage, c'est un PC prêt plus vite.", "demarrage", "Choisir les applis sur le PC")
     return c.d
 
@@ -882,6 +886,8 @@ class Sante:
     # ---- reglages sans danger
     def ouvrir(self, quoi):
         """Ouvre une page de Windows ou le site d'une marque sur le PC. Rien n'est change sans la personne."""
+        if not isinstance(quoi, str):
+            return False
         if self.demo and (quoi in PAGES or quoi == "memoire"):
             return True
         if not WINDOWS or quoi not in PAGES and quoi != "memoire":

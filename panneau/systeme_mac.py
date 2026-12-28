@@ -57,6 +57,24 @@ class Son:
             osa("set volume output muted %s" % ("true" if muet else "false"))
         return self.lire()
 
+    def sorties(self):                                       # macOS ne laisse pas changer de sortie sans logiciel en plus
+        return []
+
+    def choisir_sortie(self, id_):
+        return None
+
+    def micro(self, muet=None):
+        try:
+            v = int(osa("input volume of (get volume settings)"))
+            if muet is not None and muet != (v == 0):
+                self.avant = v or getattr(self, "avant", 0) or 75
+                osa("set volume input volume %d" % (0 if muet else self.avant))
+                v = 0 if muet else self.avant
+            return {"muet": v == 0, "nombre": 1}
+        except Exception as e:
+            log.info("micro : %s", e)
+            return None
+
 
 # ------------------------------------------------------------------ musique et videos
 CHAMPS = {

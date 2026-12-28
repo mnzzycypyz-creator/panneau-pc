@@ -1,5 +1,7 @@
 # Panneau PC
 
+[English version](README.en.md)
+
 Un vieux téléphone devient un panneau de contrôle pour ton PC : son, musique, applis, températures et tâches en cours. Gratuit, sans compte.
 
 ![Un téléphone posé à côté d'un écran d'ordinateur, avec les températures, le son, les applis et la musique](docs/bureau.jpg)
@@ -48,15 +50,24 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 
 ## Ce qu'il fait
 
-- **Son** : volume, muet, et muet pour une seule appli.
+- **Son** : volume, muet, muet pour une seule appli, et choix de la sortie audio (casque, enceintes, écran).
+- **Micro** : un bouton coupe tous les micros du PC, dans toutes les applis.
 - **Musique et vidéos** : pause, suivant, avancer. Fait pour Spotify, Apple Music, Deezer, YouTube et Twitch.
 - **Applis** : lance tes applis et tes jeux depuis le téléphone.
 - **Températures** : carte graphique, et carte mère avec un logiciel en plus (LibreHardwareMonitor).
 - **Tâches** : ce qui utilise le processeur et la mémoire.
+- **Santé du PC** : un test de moins d'une minute de la carte graphique, du processeur, de la mémoire et des disques, avec des conseils.
+- **Mes parties** : la durée, les températures et l'utilisation de la carte graphique pendant tes jeux (Windows).
+- **Envoyer au PC** : photos, vidéos, fichiers, liens et textes.
+- **Souris et clavier** : le téléphone devient un pavé tactile (Windows, à activer sur le PC).
+- **Mise à jour en un clic** : l'app télécharge la nouvelle version, vérifie son empreinte et l'installe (Windows, à partir de la 1.5.0).
+- **Français et anglais** : l'app suit la langue du téléphone.
 - **Tes propres widgets** : des boutons qui enchaînent plusieurs actions, comme appuyer sur une touche, lancer une appli ou régler le son.
 - **Designs** : quatre styles, ou le tien, à partager avec un code.
 
 ![Les widgets en grand, en petit, et un petit widget ouvert](docs/widgets.jpg)
+
+![Santé du PC dans trois styles : l'état de chaque composant et le bouton pour refaire le test](docs/sante.jpg)
 
 ![Cinq designs : Sobre, Clair, Néon, Rétro et un design personnel](docs/designs.jpg)
 
@@ -109,6 +120,7 @@ Les applis, la musique et les chiffres de ces images sont inventés pour l'exemp
 | Appareil | État |
 |---|---|
 | Windows 11, carte NVIDIA, iPhone | Testé en vrai |
+| Changement de sortie audio, micro et résumé de partie | Nouveaux, encore peu testés |
 | Linux | Testé sur un ordinateur virtuel |
 | Mac | Jamais testé sur un vrai Mac |
 | Windows avec carte AMD ou Intel | Jamais testé sur une vraie carte |
@@ -127,6 +139,10 @@ Tu n'as pas Discord ? Ouvre un ticket dans [Issues](../../issues).
 - Le téléphone parle directement au PC, sur ton réseau. Rien ne passe par un serveur.
 - Un code à 6 chiffres protège l'accès. Tu peux le changer à tout moment.
 - Une fois par jour, le programme lit `annonce.json` sur cette page GitHub, pour savoir si une nouvelle version existe et quel texte afficher en bas de l'écran. Il n'envoie rien sur toi.
+- La mise à jour se télécharge depuis cette page GitHub, seulement quand tu appuies sur le bouton.
+- Les températures de tes parties restent sur le PC. Le panneau reconnaît un jeu à son dossier ou à la liste de la barre de jeu de Windows, et ne lit rien dans le jeu.
+- Les fichiers envoyés depuis le téléphone vont dans Téléchargements, dossier Panneau PC. Les programmes sont refusés.
+- La souris et le clavier sont éteints au départ. Active-les seulement si tu fais confiance aux téléphones reliés : ils pourront tout faire sur le PC. N'y tape pas de mot de passe, car le texte circule sur le Wi-Fi sans être chiffré.
 - La bannière du bas est un simple texte avec un lien. Elle ne suit personne. La croix la ferme pendant une minute.
 - Utilise le panneau seulement sur un réseau de confiance, comme celui de ta maison.
 

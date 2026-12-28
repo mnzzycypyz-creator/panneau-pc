@@ -17,8 +17,9 @@
 typedef std::wstring W;
 static const wchar_t *CLASSE = L"PanneauPCHote", *NOM = L"Panneau PC", *CLE = L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 enum { WM_ICONE = WM_APP + 1, WM_MONTRER, WM_QUITTER, T_PORT = 1, T_FILS = 2, M_OUVRIR = 100, M_AUTO, M_QUITTER };
+static const wchar_t *L2(const wchar_t *fr, const wchar_t *en) { static bool f = PRIMARYLANGID(GetUserDefaultUILanguage()) == LANG_FRENCH; return f ? fr : en; }
 static HINSTANCE inst; static HWND fen; static W ici, exe, donnees; static HANDLE fils, job; static int chutes; static ULONGLONG ne; static UINT barreCreee;
-static bool pret, veut, webAbsent, prevenu; static wchar_t etat[200] = L"D\u00e9marrage\u2026"; static NOTIFYICONDATAW ico;
+static bool pret, veut, webAbsent, prevenu; static wchar_t etat[200] = L"\u2026"; static NOTIFYICONDATAW ico;
 
 // ---------------------------------------------------------------- WebView2, juste ce qu'il faut
 struct Obj { void **v; };
@@ -117,8 +118,8 @@ static void montrer() {
 }
 static void icone(DWORD quoi) { Shell_NotifyIconW(quoi, &ico); }
 static void menu() {
-  HMENU m = CreatePopupMenu(); AppendMenuW(m, MF_STRING, M_OUVRIR, L"Ouvrir le panneau"); SetMenuDefaultItem(m, M_OUVRIR, FALSE);
-  AppendMenuW(m, MF_STRING | (autoOn() ? MF_CHECKED : 0), M_AUTO, L"D\u00e9marrer avec Windows"); AppendMenuW(m, MF_SEPARATOR, 0, 0); AppendMenuW(m, MF_STRING, M_QUITTER, L"Quitter");
+  HMENU m = CreatePopupMenu(); AppendMenuW(m, MF_STRING, M_OUVRIR, L2(L"Ouvrir le panneau", L"Open the panel")); SetMenuDefaultItem(m, M_OUVRIR, FALSE);
+  AppendMenuW(m, MF_STRING | (autoOn() ? MF_CHECKED : 0), M_AUTO, L2(L"D\u00e9marrer avec Windows", L"Start with Windows")); AppendMenuW(m, MF_SEPARATOR, 0, 0); AppendMenuW(m, MF_STRING, M_QUITTER, L2(L"Quitter", L"Quit"));
   POINT p; GetCursorPos(&p); SetForegroundWindow(fen); TrackPopupMenu(m, TPM_RIGHTBUTTON, p.x, p.y, 0, fen, 0); PostMessageW(fen, WM_NULL, 0, 0); DestroyMenu(m);
 }
 static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
@@ -130,7 +131,7 @@ static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
       DWORD c = 0; GetExitCodeProcess(fils, &c); pret = false; if (GetTickCount64() - ne > 60000) chutes = 0;
       if (++chutes > 4 || c == 3) {
         CloseHandle(fils); fils = 0;
-        lstrcpyW(etat, c == 3 ? L"Un autre programme utilise d\u00e9j\u00e0 la place du panneau.\nRed\u00e9marre le PC, puis r\u00e9essaie." : L"Le panneau n'arrive pas \u00e0 d\u00e9marrer.\nR\u00e9installe Panneau PC.");
+        lstrcpyW(etat, c == 3 ? L2(L"Un autre programme utilise d\u00e9j\u00e0 la place du panneau.\nRed\u00e9marre le PC, puis r\u00e9essaie.", L"Another program is already using the panel's place.\nRestart the PC, then try again.") : L2(L"Le panneau n'arrive pas \u00e0 d\u00e9marrer.\nR\u00e9installe Panneau PC.", L"The panel can't start.\nReinstall Panneau PC."));
         visible(false); InvalidateRect(h, 0, TRUE);
       } else { lancerFils(); SetTimer(h, T_PORT, 300, 0); }
     }
@@ -150,7 +151,7 @@ static LRESULT CALLBACK proc(HWND h, UINT m, WPARAM w, LPARAM l) {
     RECT c = r; int ht = DrawTextW(d, etat, -1, &c, DT_CENTER | DT_CALCRECT); r.top = (r.bottom - ht) / 2; DrawTextW(d, etat, -1, &r, DT_CENTER); SelectObject(d, o); DeleteObject(f); EndPaint(h, &p); return 0; }
   case WM_CLOSE:                                                  // la croix range le programme pres de l'horloge
     veut = false; visible(false); ShowWindow(h, SW_HIDE);
-    if (!prevenu) { prevenu = true; NOTIFYICONDATAW i = ico; i.uFlags = NIF_INFO; lstrcpyW(i.szInfoTitle, L"Panneau PC marche toujours"); lstrcpyW(i.szInfo, L"Ton t\u00e9l\u00e9phone reste reli\u00e9. L'ic\u00f4ne est pr\u00e8s de l'horloge."); i.dwInfoFlags = NIIF_USER; Shell_NotifyIconW(NIM_MODIFY, &i); }
+    if (!prevenu) { prevenu = true; NOTIFYICONDATAW i = ico; i.uFlags = NIF_INFO; lstrcpyW(i.szInfoTitle, L2(L"Panneau PC marche toujours", L"Panneau PC is still running")); lstrcpyW(i.szInfo, L2(L"Ton t\u00e9l\u00e9phone reste reli\u00e9. L'ic\u00f4ne est pr\u00e8s de l'horloge.", L"Your phone stays connected. The icon is near the clock.")); i.dwInfoFlags = NIIF_USER; Shell_NotifyIconW(NIM_MODIFY, &i); }
     return 0;
   case WM_QUITTER: DestroyWindow(h); return 0;
   case WM_ENDSESSION: if (w) icone(NIM_DELETE); return 0;

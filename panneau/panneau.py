@@ -32,19 +32,21 @@ import urllib.error
 import urllib.request
 import webbrowser
 import zlib
-from urllib.parse import parse_qs, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import psutil
 
+import plus
+import sante
 import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.3.2"
+VERSION = "1.5.0"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
-DISCORD = "https://discord.gg/ZUhQXygQrT"                                                              # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
+DISCORD = "https://discord.gg/ZUhQXygQrT"                            # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
 DONNEES = os.environ.get("PANNEAU_DONNEES") or ICI                      # reglages et journal ; a cote du programme dans la version "dossier"
 WINDOWS = os.name == "nt"
 DEMO = bool(os.environ.get("PANNEAU_DEMO"))
@@ -117,6 +119,7 @@ class Son:
 
     def __init__(self):
         self.demo = {"volume": 42, "muet": False}
+        self.demo_micro, self.demo_sortie, self.micros_muets, self.nom_sortie = False, "casque", set(), (-1e9, None)
         self.fil = concurrent.futures.ThreadPoolExecutor(1, initializer=self._init)
 
     @staticmethod
@@ -140,9 +143,15 @@ class Son:
 
     def _lire(self):
         if DEMO:
-            return dict(self.demo)
+            return dict(self.demo, sortie=next(x["nom"] for x in self._sorties() if x["actuelle"]))
         s = self._sortie()
-        return {"volume": round(s.GetMasterVolumeLevelScalar() * 100), "muet": bool(s.GetMute())}
+        if time.monotonic() - self.nom_sortie[0] > 6:
+            try:
+                self.nom_sortie = time.monotonic(), next((x["nom"] for x in self._sorties() if x["actuelle"]), None)
+            except Exception as e:                                         # le volume marche quand meme
+                log.warning("sorties audio illisibles : %r", e)
+                self.nom_sortie = time.monotonic() + 60, None
+        return {"volume": round(s.GetMasterVolumeLevelScalar() * 100), "muet": bool(s.GetMute()), "sortie": self.nom_sortie[1]}
 
     def _regler(self, volume, muet):
         if DEMO:
@@ -167,6 +176,79 @@ class Son:
 
     def regler(self, volume=None, muet=None):
         return self.fil.submit(self._regler, volume, muet).result(5)
+
+    # ---- sorties audio et micros
+    @staticmethod
+    def _appareils(sens):
+        """[(numero, nom, appareil)] des appareils branches : 0 = sorties, 1 = micros ; et le numero de celui par defaut."""
+        import comtypes
+        from pycaw.api.mmdeviceapi import IMMDeviceEnumerator
+        from pycaw.constants import CLSID_MMDeviceEnumerator
+        from pycaw.utils import AudioUtilities
+        enum = comtypes.CoCreateInstance(CLSID_MMDeviceEnumerator, IMMDeviceEnumerator, comtypes.CLSCTX_INPROC_SERVER)
+        liste, out = enum.EnumAudioEndpoints(sens, 1), []
+        for i in range(liste.GetCount()):
+            d = liste.Item(i)
+            out.append((d.GetId(), AudioUtilities.CreateDevice(d).FriendlyName or "Appareil %d" % (i + 1), d))
+        try:
+            defaut = enum.GetDefaultAudioEndpoint(sens, 1).GetId()
+        except comtypes.COMError:                                          # aucun appareil
+            defaut = None
+        return out, defaut
+
+    def _sorties(self):
+        if DEMO:
+            return [{"id": i, "nom": n, "actuelle": i == self.demo_sortie} for i, n in (("casque", "Casque (Audio USB)"), ("enceintes", "Haut-parleurs (Audio intégré)"), ("ecran", "Écran (Audio HDMI)"))]
+        l, d = self._appareils(0)
+        return [{"id": i, "nom": n, "actuelle": i == d} for i, n, _ in l]
+
+    def sorties(self):
+        return self.fil.submit(self._sorties).result(6)
+
+    def _choisir_sortie(self, id_):
+        if id_ not in [x["id"] for x in self._sorties()]:
+            return None
+        if DEMO:
+            self.demo_sortie = id_
+        else:
+            from pycaw.constants import ERole
+            from pycaw.utils import AudioUtilities
+            AudioUtilities.SetDefaultDevice(id_, list(ERole)[:3])          # sons, musique et appels
+            self.nom_sortie = -1e9, None
+        return self._sorties()
+
+    def choisir_sortie(self, id_):
+        """La nouvelle liste, ou None si cet appareil n'est plus branche."""
+        return self.fil.submit(self._choisir_sortie, id_).result(8)
+
+    def _micro(self, muet):
+        if DEMO:
+            self.demo_micro = self.demo_micro if muet is None else muet
+            return {"muet": self.demo_micro, "nombre": 2}
+        import comtypes
+        from pycaw.api.endpointvolume import IAudioEndpointVolume
+        l = [(i, d.Activate(IAudioEndpointVolume._iid_, comtypes.CLSCTX_ALL, None).QueryInterface(IAudioEndpointVolume)) for i, _, d in self._appareils(1)[0]]
+        if not l:
+            return None
+        etats = {i: bool(v.GetMute()) for i, v in l}
+        if muet is not None:
+            if muet and not all(etats.values()):
+                self.micros_muets = {i for i, m in etats.items() if m}      # deja coupes avant nous : ils le resteront
+            garder = self.micros_muets if not muet and len(self.micros_muets) < len(l) else set()
+            for i, v in l:
+                if muet or i not in garder:
+                    v.SetMute(1 if muet else 0, None)
+            return {"muet": muet, "nombre": len(l)}
+        reste = [m for i, m in etats.items() if i not in self.micros_muets] or list(etats.values())
+        return {"muet": all(reste), "nombre": len(l)}
+
+    def micro(self, muet=None):
+        """Coupe ou remet TOUS les micros du PC : l'appli qui ecoute n'a pas d'importance. None s'il n'y en a pas."""
+        try:
+            return self.fil.submit(self._micro, muet).result(6)
+        except Exception as e:
+            log.warning("micro : %r", e)
+            return None
 
     # ---- son d'une seule appli (comme le melangeur de volume de Windows)
     @staticmethod
@@ -1218,7 +1300,7 @@ class Annonces:
         if DEPOT:
             threading.Thread(target=self._fil, daemon=True).start()
 
-    def lire(self, adresse):
+    def lire(self, adresse="https://raw.githubusercontent.com/%s/main/annonce.json" % DEPOT):
         with urllib.request.urlopen(urllib.request.Request(adresse, headers={"User-Agent": "PanneauPC/" + VERSION}), timeout=10) as f:
             d = json.loads(f.read(20000))
         if not isinstance(d, dict):
@@ -1232,7 +1314,7 @@ class Annonces:
     def _fil(self):
         while True:
             try:
-                self.lire("https://raw.githubusercontent.com/%s/main/annonce.json" % DEPOT)
+                self.lire()
                 attente = 86400
             except Exception as e:
                 log.info("annonces : %s", e)
@@ -1342,7 +1424,7 @@ def reprendre_ancienne():
 
 
 # ------------------------------------------------------------------ serveur
-FICHIERS = {"/": ("page.html", "text/html; charset=utf-8"), "/icone.png": ("icone.png", "image/png"),
+FICHIERS = {"/": ("page.html", "text/html; charset=utf-8"), "/langue.js": ("langue.js", "text/javascript; charset=utf-8"), "/icone.png": ("icone.png", "image/png"),
             "/icone-192.png": ("icone-192.png", "image/png"), "/icone-512.png": ("icone-512.png", "image/png"), "/icone-masque.png": ("icone-masque.png", "image/png"),
             "/manifest.json": ("manifest.json", "application/manifest+json")}
 
@@ -1430,7 +1512,7 @@ class Requete(BaseHTTPRequestHandler):
                 log.warning("%s", e)
                 monteur = None
             return self.repondre(200, {"son": a.son.lire(), "gpu": a.mesures.gpu(), "capteurs": a.capteurs.lire(), "cpu": round(psutil.cpu_percent(None)),
-                                       "ram": round(psutil.virtual_memory().percent), "monteur": monteur})
+                                       "ram": round(psutil.virtual_memory().percent), "monteur": monteur, "version": VERSION, "nouvelle": a.maj.etat()["nouvelle"]})
         if chemin == "/api/aide":
             return self.repondre(200, {"lien": a.annonces.discord, "infos": infos_bug()})
         if chemin == "/api/banniere":
@@ -1448,6 +1530,14 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, a.applis.liste())
         if chemin == "/api/catalogue":
             return self.repondre(200, a.applis.catalogue())
+        if chemin == "/api/plus":
+            return self.repondre(200, {"micro": a.son.micro(), "envois": a.envois.etat(), "parties": a.parties.etat(), "pointeur": a.pointeur.etat()})
+        if chemin == "/api/maj":
+            return self.repondre(200, a.maj.etat())
+        if chemin == "/api/sorties":
+            return self.repondre(200, a.son.sorties())
+        if chemin == "/api/sante":
+            return self.repondre(200, a.sante.etat())
         if chemin == "/api/taches":
             return self.repondre(200, a.mesures.taches())
         if chemin == "/api/widgets":
@@ -1461,6 +1551,10 @@ class Requete(BaseHTTPRequestHandler):
     def post(self, chemin):
         a = self.app
         n = int(self.headers.get("Content-Length") or 0)
+        if chemin == "/api/envoi" and a.acces.valide(self.headers.get("Authorization")):
+            code, rep = a.envois.recevoir(unquote(self.headers.get("X-Nom") or ""), n, self.rfile)
+            self.close_connection = code != 200                             # le fichier refuse n'a pas ete lu
+            return self.repondre(code, rep)
         if n > 20000 or n < 0:
             self.close_connection = True
             return self.repondre(413, {"erreur": "trop long"})
@@ -1481,6 +1575,29 @@ class Requete(BaseHTTPRequestHandler):
             if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 100) or m not in (None, True, False):
                 return self.repondre(400, {"erreur": "volume invalide"})
             return self.repondre(200, a.son.regler(v, m))
+        if chemin == "/api/sorties":
+            l = a.son.choisir_sortie(d.get("id"))
+            return self.repondre(200, l) if l else self.repondre(404, {"erreur": "Cet appareil n'est plus branché."})
+        if chemin == "/api/micro":
+            if d.get("muet") not in (True, False):
+                return self.repondre(400, {"erreur": "action inconnue"})
+            m = a.son.micro(d["muet"])
+            return self.repondre(200, m) if m else self.repondre(404, {"erreur": "Aucun micro trouvé sur le PC."})
+        if chemin == "/api/pointeur":
+            if not a.pointeur.ouvert:
+                return self.repondre(403, {"erreur": "Active d'abord la souris dans la fenêtre du PC."})
+            return self.repondre(200, {"ok": True}) if a.pointeur.agir(d) else self.repondre(400, {"erreur": "demande illisible"})
+        if chemin == "/api/texte":
+            return self.repondre(*a.envois.texte(d.get("texte"), d.get("ouvrir") is True))
+        if chemin == "/api/dossier":
+            return self.repondre(*a.envois.montrer())
+        if chemin == "/api/parties":
+            return self.repondre(200, a.parties.regler(d.get("actif") if isinstance(d.get("actif"), bool) else None, d.get("effacer") is True))
+        if chemin == "/api/maj":
+            if d.get("action") == "chercher":
+                return self.repondre(200, a.maj.chercher())
+            ok = a.maj.lancer()
+            return self.repondre(200, dict(a.maj.etat(), ok=ok))
         if chemin == "/api/musique":
             if not valide(d):
                 return self.repondre(400, {"erreur": "action inconnue"})
@@ -1503,6 +1620,20 @@ class Requete(BaseHTTPRequestHandler):
                     return self.repondre(200, dict(a.widgets.liste(), id=w["id"]))
             except widgets.Refus as e:
                 return self.repondre(400, {"erreur": str(e)})
+        if chemin == "/api/sante":
+            q, ok = d.get("action"), True
+            if q == "tester":
+                ok = a.sante.tester()
+            elif q == "arreter":
+                a.sante.arreter()
+            elif q == "nettoyer":
+                libere = a.sante.nettoyer()
+                return self.repondre(200, dict(a.sante.etat(), libere=libere))
+            elif q == "ouvrir":
+                ok = a.sante.ouvrir(d.get("quoi"))
+            else:
+                return self.repondre(400, {"erreur": "action inconnue"})
+            return self.repondre(200, dict(a.sante.etat(), ok=ok))
         if chemin == "/api/monteur":
             if d.get("action") not in ("pause", "reprendre", "stop", "demarrer"):
                 return self.repondre(400, {"erreur": "action inconnue"})
@@ -1525,6 +1656,12 @@ class Panneau:
         self.annonces = Annonces()
         self.widgets = widgets.Widgets(os.path.join(DONNEES, "widgets.json"), ecrire_json, self, DEMO)
         self.presences = widgets.Presences(os.path.join(DONNEES, "presences.json"), ecrire_json, self, DEMO)
+        self.sante = sante.Sante(self, os.path.join(DONNEES, "sante.json"), ecrire_json,
+                                 [APPLI, "--serveur"] if APPLI else [sys.executable, os.path.join(ICI, "panneau.py")], DEMO)
+        self.maj = plus.Maj(self, VERSION, DEPOT, DONNEES, APPLI and WINDOWS, DEMO)
+        self.envois = plus.Envois(os.path.join(tempfile.gettempdir(), "panneau-envois") if DEMO else None, DEMO)
+        self.parties = plus.Parties(self, os.path.join(DONNEES, "parties.json"), ecrire_json, DEMO)
+        self.pointeur = plus.Pointeur(r, lambda: ecrire_json(os.path.join(DONNEES, "reglages.json"), r), DEMO)
         self.musique, self.applis, self.logos = (SYS or sys.modules[__name__]).Musique(self.son), Applis(), Logos()
 
     def page_pc(self):
@@ -1538,7 +1675,7 @@ class Panneau:
 
     def etat_pc(self):
         e = {"code": self.r["code"][:3] + " " + self.r["code"][3:], "url": "http://%s:%d/" % (adresse_locale(), self.r["port"]), "nouvelle": self.annonces.version,
-             "page": "https://github.com/%s/releases/latest" % DEPOT, "discord": self.annonces.discord, "infos": infos_bug()}
+             "page": "https://github.com/%s/releases/latest" % DEPOT, "discord": self.annonces.discord, "infos": infos_bug(), "pointeur": self.pointeur.etat(), "maj": self.maj.etat()}
         if APPLI and WINDOWS:
             e.update(auto=demarre_avec_windows(), capteurs=self.capteurs.lire() or [], essais=self.essais and self.essais())
         return e
@@ -1548,6 +1685,12 @@ class Panneau:
             self.r.update(code="%06d" % secrets.randbelow(10 ** 6), secret=secrets.token_hex(32))
             ecrire_json(os.path.join(DONNEES, "reglages.json"), self.r)
             self.acces = Acces(self.r)
+        elif action == "pointeur":
+            self.pointeur.regler(valeur is True)
+        elif action == "maj":
+            self.maj.lancer(fenetre=True)
+        elif action == "chercher_maj":
+            self.maj.chercher()
         elif APPLI and WINDOWS and action == "auto":
             demarre_avec_windows(bool(valeur))
         elif APPLI and WINDOWS and action == "capteurs":
@@ -1687,6 +1830,8 @@ def main():
         if option in sys.argv and SYS:
             SYS.demarrage_auto(option == "--auto-oui", sys.executable, os.path.join(ICI, "panneau.py"))
             return print("OK : le panneau demarrera tout seul." if option == "--auto-oui" else "OK : demarrage automatique retire.")
+    if "--test-carte" in sys.argv:                    # a part : si le pilote graphique plante, le panneau continue
+        return sante.essai_carte(sys.argv[-1])
     h = logging.handlers.RotatingFileHandler(os.path.join(DONNEES, "panneau.log"), maxBytes=300000, backupCount=1, encoding="utf-8")
     h.addFilter(SansRepetition())
     logging.getLogger("comtypes").setLevel(logging.WARNING)

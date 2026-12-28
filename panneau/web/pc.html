@@ -1,5 +1,5 @@
 <!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Panneau PC</title><link rel="icon" href="/icone.png">
-<style>
+<script src="/langue.js"></script><style>
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;min-height:100vh;display:grid;align-items:safe center;justify-items:center;background:#171a24;color:#eef0f6;font:16px/1.5 "Segoe UI",system-ui,sans-serif}
 main{width:min(880px,100%);padding:28px 32px;display:grid;gap:28px}
@@ -26,6 +26,9 @@ dialog{background:#222736;color:inherit;border:0;border-radius:20px;padding:26px
 <section class="lignes" id="appli" hidden>
 <div class="ligne"><div><label for="auto">Démarrer avec Windows</label><p class="doux">Le panneau attend près de l'horloge, sans fenêtre.</p></div><input class="bascule" type="checkbox" role="switch" id="auto"></div>
 <div class="ligne"><div>Température de la carte mère<p class="doux" id="cm">Vérification…</p></div><div class="deux"><button id="retirer" hidden>Retirer</button><button id="capteurs">Installer</button></div></div>
+<div class="ligne"><div><label for="pointeur">Souris et clavier depuis le téléphone</label><p class="doux">Les téléphones reliés pourront tout faire sur ce PC. Active-le seulement si tu leur fais confiance.</p></div><input class="bascule" type="checkbox" role="switch" id="pointeur"></div>
+<div class="ligne"><div>Mise à jour<p class="doux" id="majT" role="status">Version {{VERSION}}</p></div><button id="majB">Chercher</button></div>
+<div class="ligne"><div>Langue</div><div class="deux"><button id="fr">Français</button><button id="en">English</button></div></div>
 <div class="ligne"><div>Vérifier que tout marche<p class="doux" id="bilan" role="status">Essaie chaque fonction en une minute environ.</p></div><button id="essayer">Vérifier</button></div>
 </section><p class="doux">Panneau PC {{VERSION}}<span id="nouvelle" hidden>. La version <b></b> est sortie : <a target="_blank" rel="noopener noreferrer">la télécharger</a></span></p><p class="doux" id="bug" hidden>Un problème ? <a id="discord" target="_blank" rel="noopener noreferrer">Signaler un bug sur Discord</a><button id="infos" style="margin-left:14px">Copier les infos</button></p></main>
 <dialog id="dcode"><h2>Changer le code ?</h2><p>Tous les téléphones reliés seront déconnectés. Il faudra taper le nouveau code sur chacun.</p><div style="margin-top:22px"><button data-non>Annuler</button><button class="fort" data-oui>Changer le code</button></div></dialog>
@@ -34,20 +37,21 @@ dialog{background:#222736;color:inherit;border:0;border-radius:20px;padding:26px
 <script>
 const $=i=>document.getElementById(i),CLE="{{CLE}}",APPLI={{APPLI}};
 const demander=async c=>{const r=await fetch(c?"/pc/action":"/pc/etat",{method:c?"POST":"GET",headers:{"X-Panneau":CLE},body:c?JSON.stringify(c):undefined});if(r.status===403)location.reload();if(!r.ok)throw Error(r.status);return r.json()};
-let ici="{{URL}}",enCours=false;
+let ici="{{URL}}",enCours=false,enMaj=false;
 function montrer(e){
   $("code").textContent=e.code;if(e.url!==ici)return location.reload();      /* le PC a change de reseau : nouveau carre */
   if(e.nouvelle){$("nouvelle").hidden=false;$("nouvelle").querySelector("b").textContent=e.nouvelle;$("nouvelle").querySelector("a").href=e.page}
   $("bug").hidden=!e.discord;if(e.discord)$("discord").href=e.discord;
   $("infos").onclick=async()=>{try{await navigator.clipboard.writeText(e.infos);$("infos").textContent="Infos copiées"}catch(x){$("infos").textContent=e.infos}setTimeout(()=>$("infos").textContent="Copier les infos",4000)};
   if(!APPLI)return;
-  $("auto").checked=e.auto;
+  $("auto").checked=e.auto;$("pointeur").checked=e.pointeur.ouvert;const m=e.maj;enMaj=!!m.cours;$("majB").disabled=enMaj;$("majB").textContent=m.nouvelle?"Mettre à jour":"Chercher";$("majB").dataset.a=m.nouvelle?"maj":"chercher_maj";
+  $("majT").textContent=m.cours==="installe"?"Installation. Cette fenêtre va se fermer, puis se rouvrir.":m.cours?"Téléchargement : "+m.fait+" %":m.message||(m.nouvelle?"La version "+m.nouvelle+" est sortie. Tes réglages sont gardés.":"Version "+m.version);
   $("cm").textContent=e.capteurs.length?e.capteurs.map(c=>c.nom+" "+c.temp+" °C").join(", "):"Pas encore lue sur ce PC.";$("capteurs").textContent=e.capteurs.length?"Réinstaller":"Installer";$("retirer").hidden=!e.capteurs.length;
   const s=e.essais;$("essayer").disabled=!!s&&s.encours;enCours=!!s&&s.encours;
   if(s)$("bilan").textContent=s.encours?"Vérification en cours…":s.rates.length?"À revoir : "+s.rates.join(", ")+".":s.total+" vérifications, aucun problème.";
 }
 async function agir(c){try{montrer(await demander(c))}catch(e){$("bilan").textContent="Le panneau ne répond pas. Réessaie."}}
-$("appli").hidden=!APPLI;$("retirer").onclick=()=>agir({action:"capteurs",valeur:"retirer"});$("auto").onchange=e=>agir({action:"auto",valeur:e.target.checked});$("essayer").onclick=()=>agir({action:"essayer"});
+$("appli").hidden=!APPLI;$("retirer").onclick=()=>agir({action:"capteurs",valeur:"retirer"});$("auto").onchange=e=>agir({action:"auto",valeur:e.target.checked});$("essayer").onclick=()=>agir({action:"essayer"});for(const k of["fr","en"]){$(k).onclick=()=>changerLangue(k);if(LANGUE===k)$(k).className="fort"}$("pointeur").onchange=e=>agir({action:"pointeur",valeur:e.target.checked});$("majB").onclick=()=>agir({action:$("majB").dataset.a||"chercher_maj"});
 for(const[b,d,a]of[["changer","dcode","code"],["capteurs","dcapteurs","capteurs"]]){$(b).onclick=()=>$(d).showModal();$(d).querySelector("[data-non]").onclick=()=>$(d).close();$(d).querySelector("[data-oui]").onclick=()=>{$(d).close();agir({action:a})}}
-(async()=>{for(;;){if(!document.hidden)try{montrer(await demander())}catch(e){}await new Promise(r=>setTimeout(r,enCours?1500:4000))}})();
+(async()=>{for(;;){if(!document.hidden)try{montrer(await demander())}catch(e){}await new Promise(r=>setTimeout(r,enMaj?700:enCours?1500:4000))}})();
 </script></html>

@@ -380,7 +380,7 @@ void main(){ vec3 p=vec3(gl_FragCoord.xy*0.0137,0.5); float s=0.0;
 
 
 # ------------------------------------------------------------------ jugement
-RANG = {"bon": 0, "inconnu": 0, "moyen": 1, "mauvais": 2}
+RANG = {"bon": 0, "inconnu": 0.5, "moyen": 1, "mauvais": 2}
 
 
 class Fiche:
@@ -404,7 +404,7 @@ class Fiche:
 
 
 def taille(o):
-    return "%.1f To" % (o / 1e12) if o >= 1e12 else "%d Go" % round(o / 1e9)
+    return ("%.1f To" % (o / 1e12)).replace(".", ",").replace(",0", "") if o >= 1e12 else "%d Go" % round(o / 1e9)
 
 
 def nombre_evenements(f, source, *ids, disque=None):
@@ -445,8 +445,9 @@ def fiche_carte_graphique(f, m, t):
     v = x and x.get("voies")
     if v and v[0] < v[1]:
         c.conseil("La carte utilise %d voies sur %d. Vérifie qu'elle est bien enfoncée, dans l'emplacement le plus proche du processeur." % tuple(v))
-    marque = " ".join(str(d.get("nom")) for d in f.get("video") or []).lower() + str((x or {}).get("nom", "")).lower()
-    fiche = next((d for d in f.get("video") or [] if g.get("nom") and g["nom"].lower() in str(d.get("nom")).lower()), None) or next(iter(f.get("video") or []), None)
+    cartes = [d for d in f.get("video") or [] if not str(d.get("nom")).startswith("Microsoft")]      # pilote de base ou bureau a distance
+    fiche = next((d for d in cartes if g.get("nom") and g["nom"].lower() in str(d.get("nom")).lower()), None) or next(iter(cartes), None)
+    marque = str((fiche or {}).get("nom", "")).lower()
     age = jours_depuis(fiche and fiche.get("date"))
     if age is not None:
         c.mesure("Âge du pilote", "%d mois" % (age // 30) if age >= 60 else "%d jours" % age)
@@ -525,7 +526,7 @@ def fiche_memoire(f, m, t):
     c.mesure("Barrettes", len(b) or None)
     c.mesure("Vitesse", "%d MT/s" % actuelle if actuelle else None)
     if x:
-        c.mesure("Testé", "%.1f Go, sans erreur" % (x["teste"] / Go) if not x["erreurs"] else "erreurs")
+        c.mesure("Testé", ("%.1f Go, sans erreur" % (x["teste"] / Go)).replace(".", ",").replace(",0", "") if not x["erreurs"] else "erreurs")
     c.note("bon", "Aucune erreur" if x else "Rien d'anormal")
     return c.d
 
@@ -545,6 +546,7 @@ def fiches_disques(f, m, t):
     out, essais, esp = [], t.get("disques") or {}, f.get("espaces") or []
     disques = [d for d in f.get("disques") or [] if "usb" not in str(d.get("bus")).lower()]
     systeme = os.environ.get("SystemDrive", "C:").upper()
+    disques.sort(key=lambda d: min([l["lettre"] for l in f.get("lettres") or [] if l.get("disque") == d["id"]], default="~"))
     if not disques:
         disques = [{"id": e["lettre"], "nom": e["lettre"], "taille": e["total"], "lettres": [e["lettre"]]} for e in esp]
     for d in disques:
@@ -608,7 +610,7 @@ def fiche_carte_mere(f, m, t):
         c.note("inconnu", "Pas lisible sur ce PC")
     pile, etages, coupures = m.get("pile"), x.get("etages"), nombre_evenements(f, "kernel-power", 41)
     if pile and pile < 2.7:
-        c.note("moyen", "La petite pile est faible : %.1f V" % pile)
+        c.note("moyen", "La petite pile est faible : %s V" % ("%.1f" % pile).replace(".", ","))
         c.conseil("Change la pile ronde CR2032 de la carte mère, PC débranché. Sinon le PC peut oublier l'heure et les réglages du BIOS.")
     if m.get("carte", 0) >= 70 or etages and etages >= 105:
         c.note("moyen", "Chaude : %s" % degres(max(m.get("carte", 0), etages or 0)))
@@ -621,7 +623,7 @@ def fiche_carte_mere(f, m, t):
         c.conseil("Le BIOS a plus de deux ans. Mets-le à jour seulement si tu as un problème, avec le fichier du site de la marque, et ne coupe jamais le courant pendant l'opération.")
     c.mesure("Température", degres(m.get("carte")))
     c.mesure("Étages d'alimentation pendant le test", degres(etages))
-    c.mesure("Pile", "%.2f V" % pile if pile else None)
+    c.mesure("Pile", ("%.2f V" % pile).replace(".", ",") if pile else None)
     c.mesure("BIOS", "%s, %s" % (bios["version"], "/".join(reversed(bios["date"].split("-")))) if bios.get("version") and bios.get("date") else None)
     c.mesure("Arrêts brutaux en 30 jours", coupures if f.get("evenements") is not None else None)
     c.note("bon", "Température normale" if m.get("carte") else "Rien d'anormal")

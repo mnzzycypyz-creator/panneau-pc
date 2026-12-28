@@ -6,6 +6,7 @@ print("== temp", s.dossier_temp(), sum(x for _, x in s.vieux_fichiers(tempfile.g
 print("== carte"); o = os.path.join(d, "c.json"); t = time.time()
 p = subprocess.run([sys.executable, "panneau/panneau.py", "--test-carte", o], capture_output=True, text=True); print(p.returncode, p.stderr[-800:], round(time.time() - t, 1), open(o).read() if os.path.exists(o) else None)
 print("== disque", s.essai_disque(d, lambda p: None))
+import ctypes
 import panneau
 a = panneau.Panneau(panneau.charger_reglages()); w = a.sante
 w.tester(); vus = []

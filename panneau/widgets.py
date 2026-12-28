@@ -168,6 +168,8 @@ def verifier(d, trouver, touches=True):
                 actions.append({"t": t, "v": round(v)})
             elif t == "muet" and a.get("v") in ("oui", "non", "inverse"):
                 actions.append({"t": t, "v": a["v"]})
+            elif t == "micro" and a.get("v") in ("oui", "non", "inverse"):
+                actions.append({"t": t, "v": a["v"]})
             elif t == "musique" and a.get("v") in ("pause", "lecture", "suivant", "precedent"):
                 actions.append({"t": t, "v": a["v"]})
             elif t == "chrono" and a.get("v") in ("demarrer", "arreter"):
@@ -462,6 +464,10 @@ class Widgets:
             p.son.regler(a["v"], False)
         elif t == "muet":
             p.son.regler(muet=not p.son.lire()["muet"] if a["v"] == "inverse" else a["v"] == "oui")
+        elif t == "micro":
+            m = p.son.micro()
+            if not m or not p.son.micro(not m["muet"] if a["v"] == "inverse" else a["v"] == "oui"):
+                raise Refus("Aucun micro trouvé sur le PC.")
         elif t == "musique":
             l = p.musique.lire()
             if a["v"] in ("pause", "lecture"):

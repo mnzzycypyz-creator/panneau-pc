@@ -2,7 +2,16 @@ name: Essai Windows
 on: {push: {branches: ["essai-*"]}}
 permissions: {contents: read}
 jobs:
-  essai:
+  fabriquer:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis g++-mingw-w64-x86-64 python3.12 rsync unzip
+      - run: python3 -m pip install --break-system-packages -q zstandard
+      - run: bash windows/fabriquer.sh
+      - uses: actions/upload-artifact@v5
+        with: {name: essai, path: windows/travail/PanneauPC-Installation.exe}
+  modules:
     runs-on: windows-latest
     timeout-minutes: 15
     steps:
@@ -10,9 +19,24 @@ jobs:
       - uses: actions/setup-python@v6
         with: {python-version: "3.12"}
       - run: pip install -q -r panneau/bibliotheques.txt
-      - shell: bash
-        run: |
-          curl -sL -o m.7z https://github.com/pal1000/mesa-dist-win/releases/download/24.3.4/mesa3d-24.3.4-release-msvc.7z && 7z x -y -omesa m.7z x64 > /dev/null
-          P=$(python -c "import sys,os;print(os.path.dirname(sys.executable))"); ls mesa/x64/*.dll; cp mesa/x64/*.dll "$(cygpath "$P")/"
       - run: python panneau/essai_windows.py
-        env: {GALLIUM_DRIVER: llvmpipe, PYTHONIOENCODING: utf-8}
+        env: {PYTHONIOENCODING: utf-8}
+  installer:
+    needs: fabriquer
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v6
+        with: {name: essai}
+      - shell: pwsh
+        run: |
+          $d="$env:LOCALAPPDATA\Panneau PC"; $p="$env:LOCALAPPDATA\Programs\Panneau PC\Panneau PC.exe"
+          function version { try { (Invoke-WebRequest "http://localhost:8765/pc" -UseBasicParsing).Content -match 'Panneau PC (\d+\.\d+\.\d+)' | Out-Null; $Matches[1] } catch { "pas de reponse : $_" } }
+          Invoke-WebRequest https://github.com/mnzzycypyz-creator/panneau-pc/releases/download/v1.3.2/PanneauPC-Installation.exe -OutFile vieux.exe
+          Start-Process .\vieux.exe /S -Wait; Start-Process $p --silencieux; Start-Sleep 12
+          "avant : $(version)"; $code=(Get-Content "$d\reglages.json" | ConvertFrom-Json).code
+          Start-Process .\PanneauPC-Installation.exe "/S /RELANCER" -Wait; Start-Sleep 14
+          "apres : $(version)"; "code garde : $($code -eq (Get-Content "$d\reglages.json" | ConvertFrom-Json).code)"
+          Get-Process "Panneau PC" | Select-Object Id,StartTime | Format-Table
+          (Invoke-WebRequest http://localhost:8765/langue.js -UseBasicParsing).StatusCode
+          Get-Content "$d\panneau.log" | Select-Object -Last 14

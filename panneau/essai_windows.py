@@ -1,23 +1,26 @@
-import json, os, subprocess, sys, time, tempfile
+import ctypes, io, json, os, sys, tempfile, time
 d = tempfile.mkdtemp(); os.environ["PANNEAU_DONNEES"] = d
-import sante as s
-print("== lecture"); t = time.time(); f = s.lire_windows(); f["espaces"] = s.espaces(); print(round(time.time() - t, 1), json.dumps(f, ensure_ascii=False)[:3500])
-print("== temp", s.dossier_temp(), sum(x for _, x in s.vieux_fichiers(tempfile.gettempdir())) // s.Mo)
-print("== carte"); o = os.path.join(d, "c.json"); t = time.time()
-p = subprocess.run([sys.executable, "panneau/panneau.py", "--test-carte", o], capture_output=True, text=True); print(p.returncode, p.stderr[-800:], round(time.time() - t, 1), open(o).read() if os.path.exists(o) else None)
-print("== disque", s.essai_disque(d, lambda p: None))
-import ctypes
-import panneau
-a = panneau.Panneau(panneau.charger_reglages()); w = a.sante
-w.tester(); vus = []
-while w.cours:
-    c = dict(w.cours); vus.append((c["etape"], c["fait"])) if not vus or vus[-1] != (c["etape"], c["fait"]) else None; time.sleep(0.5)
-print("== parcours", vus); e = w.etat(); print(e["message"], json.dumps(w.test, ensure_ascii=False))
-for c in e["composants"]: print(c["titre"], "|", c["nom"], "|", c["etat"], "|", c["phrase"], "|", c["mesures"], "|", [k["texte"][:60] for k in c["conseils"]])
-print("== arret"); w.tester(); time.sleep(3); w.arreter()
-while w.cours: time.sleep(0.2)
-print(w.etat()["message"], [x for x in os.listdir(d)])
-b = os.path.join(tempfile.gettempdir(), "vieux-panneau"); os.makedirs(b, exist_ok=True)
-for n, j in (("a", 9), ("b", 1)):
-    q = os.path.join(b, n); open(q, "wb").write(b"x" * 5000); k = time.time() - j * 86400; os.utime(q, (k, k))
-print("== vieux (creation recente : rien a effacer)", [x for x, _ in s.vieux_fichiers(b)])
+import plus, panneau, widgets
+from ctypes import wintypes as w
+print("== dossier", plus.telechargements())
+e = plus.Envois(); b = os.urandom(3000000); print(e.recevoir("../../Photo d'été?.jpg", len(b), io.BytesIO(b)), e.recevoir("Photo d'été?.jpg", 5, io.BytesIO(b"abcde"))[1]["recus"])
+p = os.path.join(e.dossier, e.recus[1]); print(open(p, "rb").read() == b, open(p + ":Zone.Identifier").read().split(), e.recevoir("a.LNK", 5, io.BytesIO(b"abcde"))[0], e.recevoir("con.txt", 5, io.BytesIO(b"abcde"))[1]["nom"], e.recevoir("x.jpg", 9, io.BytesIO(b"abc")) if 0 else "")
+try: e.recevoir("coupe.jpg", 9, io.BytesIO(b"abc"))
+except ConnectionError as x: print("coupe :", x, sorted(os.listdir(e.dossier)))
+print("== presse-papiers", plus.presse_papiers("héllo 🎮\nligne 2"))
+import subprocess; print(subprocess.run(["powershell", "-NoProfile", "-Command", "[Console]::OutputEncoding=[Text.Encoding]::UTF8;Get-Clipboard"], capture_output=True).stdout.decode())
+print("== jeux", plus.Parties.connus_de_windows(), [plus.Parties.est_un_jeu(x) for x in (r"C:\Program Files (x86)\Steam\steamapps\common\Phasmophobia\Phasmophobia.exe", r"D:\Epic Games\rocketleague\Binaries\Win64\RocketLeague.exe", r"C:\Program Files (x86)\Steam\steam.exe", r"C:\Program Files (x86)\Steam\steamapps\common\wallpaper_engine\wallpaper64.exe", r"C:\Program Files\Google\Chrome\Application\chrome.exe")])
+a = panneau.Panneau(panneau.charger_reglages())
+pa = a.parties; print("devant", pa._devant()); c = {"jeu": "Essai", "t0": time.time() - 400, "fin": 0, "m": [], "p": None}
+for _ in range(3): pa.noter(c); time.sleep(0.3)
+pa._finir(c); print(json.dumps(pa.etat()["parties"], ensure_ascii=False))
+print("== audio"); 
+try: print(a.son.sorties(), a.son.micro(), a.son.lire(), a.son.choisir_sortie("x"))
+except Exception as x: print("audio :", repr(x))
+print("== souris"); q = a.pointeur; print(q.etat()); q.regler(True); print(q.etat(), json.load(open(os.path.join(d, "reglages.json")))["pointeur"])
+u = ctypes.windll.user32; pt = w.POINT(); u.GetCursorPos(ctypes.byref(pt)); av = (pt.x, pt.y)
+try: print(q.agir({"dx": 40, "dy": 25})); time.sleep(0.2); u.GetCursorPos(ctypes.byref(pt)); print(av, "->", (pt.x, pt.y)); print(q.agir({"molette": -120, "clic": "gauche"}), q.agir({"texte": "é🎮a", "effacer": 2, "touche": "ctrl+a"}), q.agir({"touche": "alt+f4"}), q.agir({"texte": 5}))
+except Exception as x: print("souris :", repr(x))
+print("== maj"); t = time.time(); m = plus.Maj(a, "1.3.1", panneau.DEPOT, d, True); f = m._telecharger("1.3.2"); print(f, os.path.getsize(f), m.fait, round(time.time() - t, 1)); a.annonces.version = None; print(m.chercher())
+try: m._telecharger("0.0.1")
+except Exception as x: print("absente :", repr(x))

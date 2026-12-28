@@ -67,6 +67,35 @@ class Son:
                       "amixer": ("amixer", "sset", "Master", "mute" if muet else "unmute")}[self.outil])
             return self._lire()
 
+    # ---- sorties et micro
+    def sorties(self):
+        if not shutil.which("pactl"):
+            return []
+        with self.verrou:
+            d = cmd("pactl", "get-default-sink").strip()
+            return [{"id": x["name"], "nom": x.get("description") or x["name"], "actuelle": x["name"] == d} for x in json.loads(cmd("pactl", "-f", "json", "list", "sinks") or "[]")]
+
+    def choisir_sortie(self, id_):
+        if id_ not in [x["id"] for x in self.sorties()]:
+            return None
+        cmd("pactl", "set-default-sink", id_)
+        return self.sorties()
+
+    def micro(self, muet=None):
+        try:
+            with self.verrou:
+                if self.outil == "wpctl":
+                    if muet is not None:
+                        cmd("wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", str(int(muet)))
+                    return {"muet": "MUTED" in cmd("wpctl", "get-volume", "@DEFAULT_AUDIO_SOURCE@"), "nombre": 1}
+                if self.outil == "pactl":
+                    if muet is not None:
+                        cmd("pactl", "set-source-mute", "@DEFAULT_SOURCE@", str(int(muet)))
+                    return {"muet": "yes" in cmd("pactl", "get-source-mute", "@DEFAULT_SOURCE@"), "nombre": 1}
+        except (OSError, subprocess.SubprocessError) as e:
+            log.info("micro : %s", e)
+        return None
+
     # ---- une seule appli
     @staticmethod
     def flux():

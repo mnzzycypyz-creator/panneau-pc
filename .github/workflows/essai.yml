@@ -35,8 +35,9 @@ jobs:
           Invoke-WebRequest https://github.com/mnzzycypyz-creator/panneau-pc/releases/download/v1.3.2/PanneauPC-Installation.exe -OutFile vieux.exe
           Start-Process .\vieux.exe /S -Wait; Start-Process $p --silencieux; Start-Sleep 12
           "avant : $(version)"; $code=(Get-Content "$d\reglages.json" | ConvertFrom-Json).code
-          Start-Process .\PanneauPC-Installation.exe "/S /RELANCER" -Wait; Start-Sleep 14
+          $t=Get-Date; $q=Start-Process .\PanneauPC-Installation.exe "/S /RELANCER" -PassThru; $q.WaitForExit(90000); "installation : $([int]((Get-Date)-$t).TotalSeconds) s"; Start-Sleep 14
           "apres : $(version)"; "code garde : $($code -eq (Get-Content "$d\reglages.json" | ConvertFrom-Json).code)"
           Get-Process "Panneau PC" | Select-Object Id,StartTime | Format-Table
           (Invoke-WebRequest http://localhost:8765/langue.js -UseBasicParsing).StatusCode
           Get-Content "$d\panneau.log" | Select-Object -Last 14
+          Stop-Process -Name "Panneau PC" -Force

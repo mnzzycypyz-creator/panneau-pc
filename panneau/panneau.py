@@ -37,14 +37,15 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import psutil
 
+import sante
 import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.3.2"
+VERSION = "1.4.0"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
-DISCORD = "https://discord.gg/ZUhQXygQrT"                                                              # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
+DISCORD = "https://discord.gg/ZUhQXygQrT"                            # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
 DONNEES = os.environ.get("PANNEAU_DONNEES") or ICI                      # reglages et journal ; a cote du programme dans la version "dossier"
 WINDOWS = os.name == "nt"
 DEMO = bool(os.environ.get("PANNEAU_DEMO"))
@@ -1448,6 +1449,8 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, a.applis.liste())
         if chemin == "/api/catalogue":
             return self.repondre(200, a.applis.catalogue())
+        if chemin == "/api/sante":
+            return self.repondre(200, a.sante.etat())
         if chemin == "/api/taches":
             return self.repondre(200, a.mesures.taches())
         if chemin == "/api/widgets":
@@ -1503,6 +1506,20 @@ class Requete(BaseHTTPRequestHandler):
                     return self.repondre(200, dict(a.widgets.liste(), id=w["id"]))
             except widgets.Refus as e:
                 return self.repondre(400, {"erreur": str(e)})
+        if chemin == "/api/sante":
+            q, ok = d.get("action"), True
+            if q == "tester":
+                ok = a.sante.tester()
+            elif q == "arreter":
+                a.sante.arreter()
+            elif q == "nettoyer":
+                libere = a.sante.nettoyer()
+                return self.repondre(200, dict(a.sante.etat(), libere=libere))
+            elif q == "ouvrir":
+                ok = a.sante.ouvrir(d.get("quoi"))
+            else:
+                return self.repondre(400, {"erreur": "action inconnue"})
+            return self.repondre(200, dict(a.sante.etat(), ok=ok))
         if chemin == "/api/monteur":
             if d.get("action") not in ("pause", "reprendre", "stop", "demarrer"):
                 return self.repondre(400, {"erreur": "action inconnue"})
@@ -1525,6 +1542,8 @@ class Panneau:
         self.annonces = Annonces()
         self.widgets = widgets.Widgets(os.path.join(DONNEES, "widgets.json"), ecrire_json, self, DEMO)
         self.presences = widgets.Presences(os.path.join(DONNEES, "presences.json"), ecrire_json, self, DEMO)
+        self.sante = sante.Sante(self, os.path.join(DONNEES, "sante.json"), ecrire_json,
+                                 [APPLI, "--serveur"] if APPLI else [sys.executable, os.path.join(ICI, "panneau.py")], DEMO)
         self.musique, self.applis, self.logos = (SYS or sys.modules[__name__]).Musique(self.son), Applis(), Logos()
 
     def page_pc(self):
@@ -1687,6 +1706,8 @@ def main():
         if option in sys.argv and SYS:
             SYS.demarrage_auto(option == "--auto-oui", sys.executable, os.path.join(ICI, "panneau.py"))
             return print("OK : le panneau demarrera tout seul." if option == "--auto-oui" else "OK : demarrage automatique retire.")
+    if "--test-carte" in sys.argv:                    # a part : si le pilote graphique plante, le panneau continue
+        return sante.essai_carte(sys.argv[-1])
     h = logging.handlers.RotatingFileHandler(os.path.join(DONNEES, "panneau.log"), maxBytes=300000, backupCount=1, encoding="utf-8")
     h.addFilter(SansRepetition())
     logging.getLogger("comtypes").setLevel(logging.WARNING)

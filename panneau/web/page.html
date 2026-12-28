@@ -636,7 +636,7 @@ function afficherPointeur(){
   pave.onpointermove=e=>{const d=doigts.get(e.pointerId);if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];doigts.set(e.pointerId,[e.clientX,e.clientY]);parcouru+=Math.abs(x)+Math.abs(y);
     if(doigts.size>1)agirP({molette:y*3});else if(max===1){const g=1.3+Math.min(2.2,Math.hypot(x,y)/9);agirP({dx:x*g,dy:y*g})}};
   pave.onpointerup=pave.onpointercancel=e=>{if(!doigts.delete(e.pointerId)||doigts.size)return;const court=e.type==="pointerup"&&Date.now()-debut<260&&parcouru<10;
-    if(tenu){tenu=false;pave.classList.remove("tenu");agirP({clic:"lacher"});if(court)agirP({clic:"gauche"});dernierTap=0}else if(court){agirP({clic:max>1?"droit":"gauche"});dernierTap=max>1?0:Date.now()}};
+    if(tenu){tenu=false;pave.classList.remove("tenu");agirP({clic:"lacher"});dernierTap=0}else if(court){agirP({clic:max>1?"droit":"gauche"});dernierTap=max>1?0:Date.now()}};
   const b=elt("div",null,"deuxB");b.append(bouton("Clic gauche","",()=>agirP({clic:"gauche"})),bouton("Clic droit","",()=>agirP({clic:"droit"})));
   const i=elt("input",null,"saisie");i.id="clavierP";i.placeholder="Écrire sur le PC";for(const[k,v]of Object.entries({autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",enterkeyhint:"enter","aria-label":"Écrire sur le PC"}))i.setAttribute(k,v);let avant="";
   i.oninput=()=>{const a=[...avant],n=[...i.value];let k=0;while(k<a.length&&k<n.length&&a[k]===n[k])k++;avant=i.value;const d={};if(a.length>k)d.effacer=a.length-k;if(n.length>k)d.texte=n.slice(k).join("");if(d.effacer||d.texte)agirP(d)};

@@ -662,6 +662,130 @@ Vérification en cours…¦Check in progress…
 À revoir : {0}.¦Needs attention: {0}.
 {0} vérifications, aucun problème.¦{0} checks, no problems.
 Le panneau ne répond pas. Réessaie.¦The panel isn't responding. Try again.
+Volume par appli¦Volume per app
+Aucune appli n'a de son en ce moment. Lance une musique, un jeu ou une vidéo sur le PC.¦No app is playing sound right now. Start some music, a game or a video on the PC.
+Le son du PC règle tout ; ici, tu règles une seule appli.¦The PC volume changes everything; here you change a single app.
+Cette appli n'a plus de son.¦This app no longer has any sound.
+Copié sur le PC¦Copied on the PC
+Copier sur le téléphone¦Copy to the phone
+Texte copié sur le PC¦Text copied on the PC
+Ouvrir¦Open
+Appuie longtemps sur l'image pour la garder dans tes photos.¦Press and hold the image to keep it in your photos.
+Le lien reste valable dix minutes.¦The link works for ten minutes.
+Récupérer ce qui est copié sur le PC¦Get what's copied on the PC
+Ce texte est protégé : il vient sans doute d'un gestionnaire de mots de passe.¦This text is protected: it probably comes from a password manager.
+Un dossier ne peut pas partir. Copie plutôt des fichiers.¦A folder can't be sent. Copy files instead.
+Rien n'est copié sur le PC. Fais d'abord Ctrl + C sur un texte, une image ou un fichier.¦Nothing is copied on the PC. First press Ctrl + C on some text, a picture or a file.
+Sûr ? Appuie encore¦Sure? Tap again
+OBS n'est pas encore relié. Sur le PC, ouvre la fenêtre Panneau PC et active « Piloter OBS ».¦OBS isn't linked yet. On the PC, open the Panneau PC window and turn on "Control OBS".
+Connexion à OBS…¦Connecting to OBS…
+Arrêter l'enregistrement¦Stop recording
+Lancer l'enregistrement¦Start recording
+Arrêter le direct¦Stop the stream
+Lancer le direct¦Start the stream
+Changer de scène¦Change scene
+Scène¦Scene
+Nom exact de la scène dans OBS¦Exact name of the scene in OBS
+En direct depuis {0}. Enregistre depuis {1}.¦Live for {0}. Recording for {1}.
+En direct depuis {0}.¦Live for {0}.
+Enregistre depuis {0}.¦Recording for {0}.
+Scènes, enregistrement et direct¦Scenes, recording and streaming
+Dans OBS, ouvre Outils, puis Paramètres du serveur WebSocket, et coche Activer le serveur WebSocket.¦In OBS, open Tools, then WebSocket Server Settings, and check Enable WebSocket server.
+Ouvre OBS sur le PC.¦Open OBS on the PC.
+OBS a refusé la connexion. Ferme OBS, rouvre-le, puis réessaie.¦OBS refused the connection. Close OBS, open it again, then retry.
+Relie d'abord OBS dans la fenêtre du PC.¦First link OBS in the PC window.
+Cette scène n'existe plus dans OBS.¦This scene no longer exists in OBS.
+OBS n'a pas lancé le direct. Vérifie tes réglages de stream dans OBS.¦OBS didn't start the stream. Check your stream settings in OBS.
+OBS n'a pas lancé l'enregistrement. Il tourne peut-être déjà.¦OBS didn't start recording. It may already be running.
+OBS n'a pas arrêté : rien ne tournait.¦OBS had nothing to stop.
+OBS ne répond plus. Réessaie dans un instant.¦OBS stopped responding. Try again in a moment.
+À relier¦Not linked
+Fermé¦Closed
+Enregistre¦Recording
+Prêt¦Ready
+Piloter OBS¦Control OBS
+Piloter OBS depuis le téléphone¦Control OBS from the phone
+Change de scène, lance un enregistrement ou un direct.¦Change scenes, start a recording or a stream.
+OBS est relié.¦OBS is linked.
+Éteindre le PC¦Turn off the PC
+Le PC¦The PC
+Allumé¦On
+Verrouiller¦Lock
+Mettre en veille¦Sleep
+Redémarrer¦Restart
+Éteindre¦Shut down
+Éteindre plus tard¦Shut down later
+Verrouiller, veille, redémarrer, éteindre¦Lock, sleep, restart, shut down
+Le PC est verrouillé.¦The PC is locked.
+Mise en veille¦Sleep
+Redémarrage¦Restart
+Arrêt¦Shutdown
+Mise en veille dans {0}¦Sleep in {0}
+Redémarrage dans {0}¦Restart in {0}
+Arrêt dans {0}¦Shutdown in {0}
+Dans 15 minutes¦In 15 minutes
+Dans 30 minutes¦In 30 minutes
+Dans 1 heure¦In 1 hour
+Dans 1 heure 30¦In 1 hour 30
+Dans 2 heures¦In 2 hours
+Dans 3 heures¦In 3 hours
+Tu peux annuler jusqu'au dernier moment. Si un travail n'est pas enregistré, Windows attend ta réponse.¦You can cancel until the last moment. If some work isn't saved, Windows waits for your answer.
+Verrouiller ou éteindre le PC¦Lock or shut down the PC
+Pendant un jeu¦During a game
+Choisis ce qui passe en haut tout seul quand tu lances un jeu. Tout reprend sa place quand tu le fermes.¦Choose what moves to the top by itself when you start a game. Everything goes back when you close it.
+Passer en haut tout seul¦Move to the top by itself
+Jamais¦Never
+Quand une appli est devant¦When an app is in front
+Pour quelle appli ?¦For which app?
+Commande vocale¦Voice command
+Lance un bouton avec « Dis Siri », sans ouvrir le panneau.¦Run a button with "Hey Siri", without opening the panel.
+Créer ›¦Create ›
+Activée ›¦On ›
+Création…¦Creating…
+Adresse secrète¦Secret address
+Copier l'adresse¦Copy the address
+Adresse copiée¦Address copied
+Appuie longtemps sur l'adresse, puis touche Copier.¦Press and hold the address, then tap Copy.
+Copie l'adresse ci-dessus.¦Copy the address above.
+Ouvre l'app Raccourcis de l'iPhone et touche le +.¦Open the iPhone's Shortcuts app and tap +.
+Cherche « Obtenir le contenu de l'URL », ajoute-la, puis colle l'adresse à la place de URL.¦Search for "Get Contents of URL", add it, then paste the address in place of URL.
+Touche le nom du raccourci en haut et écris ta phrase, par exemple « soirée jeu ».¦Tap the shortcut's name at the top and write your phrase, for example "game night".
+Touche OK, puis dis « Dis Siri, soirée jeu ». La première fois, touche Autoriser.¦Tap Done, then say "Hey Siri, game night". The first time, tap Allow.
+Cette adresse lance seulement ce bouton, et seulement sur ton Wi-Fi. Ne la partage pas. Si tu changes le nom du bouton, crée-la à nouveau.¦This address only runs this button, and only on your Wi-Fi. Don't share it. If you rename the button, create it again.
+Ce bouton a déjà une commande vocale. Pour ta sécurité, son adresse n'est plus affichée.¦This button already has a voice command. For your safety, its address is no longer shown.
+Créer une nouvelle adresse¦Create a new address
+Supprimer la commande¦Delete the command
+Bibliothèque¦Library
+Des widgets tout faits. Tu vois ce qu'ils font avant de les ajouter.¦Ready-made widgets. You see what they do before adding them.
+Voir ceux des autres sur Discord¦See other people's on Discord
+Lancer¦Start
+Je reviens¦Be right back
+Pause, micro coupé et PC verrouillé¦Pause, mic off and PC locked
+Je m'absente¦I'm leaving
+Je suis là¦I'm back
+Bonne nuit¦Good night
+Arrête la musique, puis éteint le PC¦Stops the music, then shuts down the PC
+Juste en veille¦Just sleep
+Je suis au téléphone¦On the phone
+Coupe le son et la musique le temps d'un appel¦Mutes sound and music during a call
+J'appelle¦I'm calling
+J'ai fini¦I'm done
+Concentration¦Focus
+Son bas et chronomètre pour travailler¦Low volume and a stopwatch for working
+Au travail¦Start work
+Enregistrer avec OBS¦Record with OBS
+Lancer et arrêter l'enregistrement OBS¦Start and stop OBS recording
+Pause, vidéo suivante, plein écran¦Pause, next video, full screen
+Suivante¦Next
+Précédente¦Previous
+Plein écran¦Full screen
+Présentation¦Presentation
+Avancer tes diapos PowerPoint¦Move through your PowerPoint slides
+Commencer¦Start
+Quitter¦Quit
+Caméra¦Camera
+Micro et caméra pendant une réunion Zoom¦Mic and camera during a Zoom meeting
+Micro et caméra pendant une réunion Teams¦Mic and camera during a Teams meeting
 `;
 const E=new Map(),P=[],faits=new Set(),memoire=new Map(),MOIS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const net=s=>s.replace(/[\u00a0\u202f]/g," ").replace(/’/g,"'");

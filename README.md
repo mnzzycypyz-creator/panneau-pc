@@ -60,6 +60,13 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 - **Mes parties** : la durée, les températures et l'utilisation de la carte graphique pendant tes jeux (Windows).
 - **Envoyer au PC** : photos, vidéos, fichiers, liens et textes.
 - **Souris et clavier** : le téléphone devient un pavé tactile (Windows, à activer sur le PC).
+- **Volume par appli** : baisse le jeu sans baisser Discord ou la musique (Windows et Linux).
+- **Du PC vers le téléphone** : récupère le texte, l'image ou les fichiers copiés sur le PC.
+- **OBS** : change de scène, lance un enregistrement ou un direct (à activer sur le PC).
+- **Éteindre le PC** : verrouiller, mettre en veille, redémarrer ou éteindre, tout de suite ou plus tard.
+- **Un panneau qui s'adapte** : pendant un jeu, ou devant l'appli de ton choix, les bons widgets passent en haut (Windows).
+- **Commande vocale** : lance un bouton avec « Dis Siri » grâce à l'app Raccourcis de l'iPhone.
+- **Bibliothèque** : des widgets tout faits à ajouter, et ceux des autres sur le Discord.
 - **Mise à jour en un clic** : l'app télécharge la nouvelle version, vérifie son empreinte et l'installe (Windows, à partir de la 1.5.0).
 - **Français et anglais** : l'app suit la langue du téléphone.
 - **Tes propres widgets** : des boutons qui enchaînent plusieurs actions, comme appuyer sur une touche, lancer une appli ou régler le son.
@@ -140,6 +147,9 @@ Tu n'as pas Discord ? Ouvre un ticket dans [Issues](../../issues).
 - Un code à 6 chiffres protège l'accès. Tu peux le changer à tout moment.
 - Une fois par jour, le programme lit `annonce.json` sur cette page GitHub, pour savoir si une nouvelle version existe et quel texte afficher en bas de l'écran. Il n'envoie rien sur toi.
 - La mise à jour se télécharge depuis cette page GitHub, seulement quand tu appuies sur le bouton.
+- Le panneau lit ce qui est copié sur le PC seulement quand tu le demandes. Un texte protégé par un gestionnaire de mots de passe n'est pas envoyé, et le lien d'un fichier expire après dix minutes.
+- Chaque commande vocale a une adresse secrète qui lance un seul bouton. Tu peux la supprimer dans le widget, et changer le code du panneau les supprime toutes.
+- Le mot de passe d'OBS est lu dans les réglages d'OBS au moment de la connexion. Le panneau ne le garde pas.
 - Les températures de tes parties restent sur le PC. Le panneau reconnaît un jeu à son dossier ou à la liste de la barre de jeu de Windows, et ne lit rien dans le jeu.
 - Les fichiers envoyés depuis le téléphone vont dans Téléchargements, dossier Panneau PC. Les programmes sont refusés.
 - La souris et le clavier sont éteints au départ. Active-les seulement si tu fais confiance aux téléphones reliés : ils pourront tout faire sur le PC. N'y tape pas de mot de passe, car le texte circule sur le Wi-Fi sans être chiffré.

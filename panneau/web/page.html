@@ -90,12 +90,16 @@ section{background:var(--carte);border-radius:var(--rond);padding:18px}
 .fiche dl{margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto}.fiche :is(dt,dd){margin:0;padding:10px 0;border-top:1px solid var(--creux)}.fiche dl>:nth-child(-n+2){border-top:0}.fiche dt{color:var(--doux)}.fiche dd{text-align:right;font-weight:600;padding-left:12px;font-variant-numeric:tabular-nums}
 #feuilleCorps .fiche .plein.calme{background:var(--creux)}
 /* sortie audio, micro, envois, parties, souris */
-#sortie{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin-top:10px;padding:0 14px;border-radius:var(--rond2);background:var(--creux);text-align:left;font-size:15px}#sortie span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#sortie svg{flex:none;color:var(--doux)}
+:is(#sortie,#melange){display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin-top:10px;padding:0 14px;border-radius:var(--rond2);background:var(--creux);text-align:left;font-size:15px}:is(#sortie,#melange) span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(#sortie,#melange) svg{flex:none;color:var(--doux)}
 .choixListe2{display:grid;gap:10px}.choixListe2 button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:58px;padding:10px 16px;border-radius:var(--rond2);background:var(--carte);color:var(--texte);text-align:left}.choixListe2 [aria-checked=true]{outline:2px solid var(--bleu);outline-offset:-2px}.choixListe2 small{color:var(--bleu);font-weight:600;font-size:14px;flex:none}
 #microB{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;height:96px;margin-top:12px;border-radius:var(--rond2);background:var(--creux);font-weight:700;font-size:20px}#microB[aria-pressed=true]{background:var(--rouge);color:var(--carte)}#micro p,#envoi p,#parties p,#pointeur p{margin:10px 0 0;font-size:14px;line-height:1.35}
 #envoi .deuxB,#pointeur .deuxB{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}#envoi .plein,#parties .plein{margin:0;font-size:16px;padding:0 8px}#texteE{height:auto;min-height:76px;margin-top:12px;padding:12px 14px;resize:none;line-height:1.35;display:block}#envoi .barre{height:8px;margin-top:12px}#envoi .barre i{background:var(--bleu);transition:none}#envoi>button.plein{margin-top:10px}
 .partie{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;min-height:66px;padding:9px 0;border-top:1px solid var(--creux);border-radius:0;text-align:left}.partie b{font-weight:600;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.partie small{color:var(--doux);font-size:14px}.partie i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;font-size:20px;font-family:var(--chiffres,var(--police));font-variant-numeric:tabular-nums}#listeP{margin-top:10px}
 .courbe{width:100%;height:110px;display:block;overflow:visible}
+.appliS .tete{align-items:center}.ligneV{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center}.ligneV .petit{width:48px;height:48px;padding:0;display:grid;place-items:center;background:var(--creux);border-radius:var(--rond2)}.ligneV [aria-pressed=true]{color:var(--rouge)}
+.ligneV input{width:100%;height:48px;margin:0;accent-color:var(--bleu);background:none;touch-action:pan-y}.recue{max-width:100%;max-height:46vh;border-radius:12px;justify-self:center;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}#texteR{height:auto;padding:14px;line-height:1.4}#feuilleCorps a.plein{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;min-width:0;overflow:hidden}#feuilleCorps a.plein span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#feuilleCorps a.plein span:first-child{flex:none}
+#biblio .modeles{margin-top:12px}#editAvec h2{margin:18px 0 10px}#biblioD{display:grid;place-items:center;text-decoration:none}#biblioD[hidden]{display:none}.deuxL{display:grid;gap:10px}#editVoix .deuxL,#jeuBlocs{margin-top:12px}#jeuBlocs button{background:var(--creux)}#jeuBlocs [aria-pressed=true]{background:var(--accent)}.etapes{margin:0;padding-left:22px;display:grid;gap:10px;color:var(--texte)}
+:is(#obs,#arret) p{margin:10px 0 0;font-size:15px;line-height:1.35}:is(#obs,#arret) .deuxB,.scenes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}:is(#obs,#arret) :is(.deuxB,.scenes) button{min-height:58px;padding:6px 10px;border-radius:var(--rond2);background:var(--creux);font-weight:600;overflow-wrap:anywhere}#obs .scenes button[aria-pressed=true]{background:var(--accent);color:var(--sur)}:is(#obs,#arret) .deuxB :is(.sur,.actifO){background:var(--rouge);color:var(--carte)}#arret .plein{margin:12px 0 0}#envoi #prendreB{margin-top:12px}
 #pave{height:240px;margin-top:12px;border-radius:var(--rond2);background:var(--creux);touch-action:none;display:grid;place-items:center;text-align:center;color:var(--doux);font-size:14px;line-height:1.5;padding:16px;-webkit-user-select:none;user-select:none}#pave.tenu{box-shadow:inset 0 0 0 2px var(--bleu)}
 #pointeur .deuxB button,#touchesP button{height:54px;border-radius:var(--rond2);background:var(--creux);font-weight:600}#pointeur button:active{background:var(--accent);color:var(--sur)}#touchesP{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}#touchesP button{height:46px;font-size:15px;padding:0}#clavierP{margin-top:12px}
 #maj{display:grid;gap:12px}#maj p{margin:0}#maj .deuxB{display:grid;grid-template-columns:2fr 1fr;gap:10px}#maj .plein{margin:0}#maj .barre{height:8px}#maj .barre i{background:var(--bleu)}#versionR p{margin:0 0 12px}
@@ -304,12 +308,14 @@ body.avecBanniere{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 <div class="charge"><span class="doux">Mémoire</span><b id="ramv"></b><div class="barre"><i id="ramb"></i></div></div></div><div id="capteurs" hidden></div></section>
 <section id="son"><div id="curseur" role="slider" tabindex="0" aria-label="Volume du PC" aria-valuemin="0" aria-valuemax="100">
 <span><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7"/></svg><b class="v"></b></span><div id="rempli"></div><span class="clair" id="clair"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7"/></svg><b class="v"></b></span></div>
-<div class="reglette"><button type="button" data-pas="-10" aria-label="Baisser le son de 10"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v12L4 11zM22 5v12l-8-6z"/></svg><small aria-hidden="true">−10</small></button><button type="button" data-pas="-1" aria-label="Baisser le son de 1"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M17 5v12L9 11z"/></svg><small aria-hidden="true">−1</small></button><button type="button" id="muet" aria-label="Couper le son" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondes" d="M16.500 8.500a5 5 0 0 1 0 7M19.300 5.700a9 9 0 0 1 0 12.600"/><path class="croix" d="M17 9.500l5 5m0-5l-5 5"/></svg></button><button type="button" data-pas="1" aria-label="Augmenter le son de 1"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v12l8-6z"/></svg><small aria-hidden="true">+1</small></button><button type="button" data-pas="10" aria-label="Augmenter le son de 10"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v12l8-6zM14 5v12l8-6z"/></svg><small aria-hidden="true">+10</small></button></div><button type="button" id="sortie" hidden></button></section>
+<div class="reglette"><button type="button" data-pas="-10" aria-label="Baisser le son de 10"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v12L4 11zM22 5v12l-8-6z"/></svg><small aria-hidden="true">−10</small></button><button type="button" data-pas="-1" aria-label="Baisser le son de 1"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M17 5v12L9 11z"/></svg><small aria-hidden="true">−1</small></button><button type="button" id="muet" aria-label="Couper le son" aria-pressed="false"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="ondes" d="M16.500 8.500a5 5 0 0 1 0 7M19.300 5.700a9 9 0 0 1 0 12.600"/><path class="croix" d="M17 9.500l5 5m0-5l-5 5"/></svg></button><button type="button" data-pas="1" aria-label="Augmenter le son de 1"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v12l8-6z"/></svg><small aria-hidden="true">+1</small></button><button type="button" data-pas="10" aria-label="Augmenter le son de 10"><svg width="26" height="22" viewBox="0 0 26 22" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 5v12l8-6zM14 5v12l8-6z"/></svg><small aria-hidden="true">+10</small></button></div><button type="button" id="sortie" hidden></button><button type="button" id="melange" hidden><span>Volume par appli</span></button></section>
 <section id="musique"><h2>Musique et vidéos</h2><div id="lecteurs"></div></section>
 <section id="monteur"><div class="tete"><h2>Monteur TikTok</h2><div id="voyant"></div></div><div class="doux" id="detail"></div><div class="boutons" id="boutons"></div></section>
 <section id="micro" hidden><h2>Micro</h2><button type="button" id="microB"></button><p class="doux">Coupe tous les micros du PC, dans toutes les applis.</p></section>
 <section id="envoi" hidden><h2>Envoyer au PC</h2><div class="deuxB"><button type="button" class="plein" id="photoB">Photos, vidéos</button><button type="button" class="plein calme" id="fichierB">Autre fichier</button></div><input type="file" id="photoF" accept="image/*,video/*" multiple hidden><input type="file" id="fichierF" multiple hidden>
-<div class="barre" id="barreE" hidden><i></i></div><textarea class="saisie" id="texteE" rows="2" maxlength="10000" placeholder="Colle un lien ou écris un texte" aria-label="Lien ou texte à envoyer"></textarea><div class="deuxB"><button type="button" class="plein calme" id="lienB">Ouvrir le lien</button><button type="button" class="plein calme" id="copieB">Copier sur le PC</button></div><p id="envoiInfo" role="status"></p><button type="button" class="plein calme" id="dossierB" hidden>Montrer le dossier sur le PC</button></section>
+<div class="barre" id="barreE" hidden><i></i></div><textarea class="saisie" id="texteE" rows="2" maxlength="10000" placeholder="Colle un lien ou écris un texte" aria-label="Lien ou texte à envoyer"></textarea><div class="deuxB"><button type="button" class="plein calme" id="lienB">Ouvrir le lien</button><button type="button" class="plein calme" id="copieB">Copier sur le PC</button></div><p id="envoiInfo" role="status"></p><button type="button" class="plein calme" id="dossierB" hidden>Montrer le dossier sur le PC</button>
+<button type="button" class="plein" id="prendreB">Récupérer ce qui est copié sur le PC</button></section>
+<section id="obs" hidden><h2>OBS</h2><div id="obsCorps"></div></section><section id="arret" hidden><h2>Éteindre le PC</h2><div id="arretCorps"></div></section>
 </div>
 <div id="droite"><section id="sante"><div class="tete"><h2>Santé du PC</h2><div id="verdict" role="status"></div></div><div id="fiches"></div><div id="santeBas"></div></section><section id="parties" hidden><div class="tete"><h2>Mes parties</h2></div><div id="listeP"></div></section>
 <section id="pointeur" hidden><h2>Souris et clavier</h2><div id="pointeurCorps"></div></section><section id="applis"><div class="tete"><h2>Applis</h2><button class="petit" id="modifier">Modifier</button></div><div id="grille"></div></section><section id="taches"><div class="tete"><h2>Tâches en cours</h2><div class="choix"><button data-v="applis" aria-pressed="true">Applis</button><button data-v="tout" aria-pressed="false">Tout</button></div></div>
@@ -325,6 +331,7 @@ body.avecBanniere{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 <section id="perso" hidden><h2>Mon design</h2><div id="editeur"></div><p id="lisible" role="status" hidden></p><button type="button" id="effacer">Effacer mon design</button></section>
 <section id="blocCouleur"><h2>Couleur</h2><div id="couleurs" role="radiogroup" aria-label="Couleur"></div></section>
 <section><h2>Mes widgets</h2><div id="blocs"></div><button type="button" class="plein" id="ajouter">Ajouter des widgets</button></section>
+<section id="jeuR" hidden><h2>Pendant un jeu</h2><p class="doux">Choisis ce qui passe en haut tout seul quand tu lances un jeu. Tout reprend sa place quand tu le fermes.</p><div class="choixListe" id="jeuBlocs"></div></section>
 <section id="partage"><h2>Partager</h2><p class="doux">Le code contient ton style, tes couleurs et ta disposition. Il ne contient ni ton code d'accès ni la liste de tes applis.</p>
 <input class="saisie" id="monCode" readonly aria-label="Code de mon design"><button type="button" class="plein" id="copier">Copier mon design</button>
 <h2 style="margin:24px 0 12px">Utiliser le design d'un ami</h2><input class="saisie" id="codeAmi" placeholder="Colle son code ici" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Code d'un ami">
@@ -339,14 +346,16 @@ body.avecBanniere{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 <div id="ecranCreer" hidden><div class="tete"><h1>Créer un widget</h1><button class="rond" id="finCreer" style="width:auto;padding:0 18px;font-weight:600">Fermer</button></div>
 <section id="prets" hidden><h2>Déjà prêts pour tes applis</h2><p class="doux">Les boutons sont déjà remplis. D'autres apparaissent quand leur appli ou leur site sert sur ce PC.</p><div class="modeles" id="modeles"></div></section>
 <section><h2>À remplir toi-même</h2><div class="modeles" id="aRemplir"></div><button type="button" class="plein calme" id="deZero">Partir de zéro</button></section>
+<section id="biblio" hidden><h2>Bibliothèque</h2><p class="doux">Des widgets tout faits. Tu vois ce qu'ils font avant de les ajouter.</p><div class="modeles" id="biblioL"></div><a class="plein calme" id="biblioD" target="_blank" rel="noopener noreferrer" hidden>Voir ceux des autres sur Discord</a></section>
 <section><h2>Demander à Claude</h2><p class="doux">Décris ton idée. Claude écrit le widget, et tu le vérifies avant de l'ajouter. Il te faut un compte Claude, gratuit ou non.</p>
 <textarea class="saisie" id="souhait" rows="3" maxlength="600" placeholder="Exemple : dans FL Studio, un bouton pour lancer l'enregistrement et un pour arrêter" aria-label="Ce que le widget doit faire"></textarea>
 <button type="button" class="plein" id="versClaude">Copier la demande</button><textarea class="saisie" id="demande" rows="5" readonly hidden aria-label="Demande à copier"></textarea><p id="claudeInfo" class="doux" role="status"></p><a id="lienClaude" class="plein calme" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer" hidden>Ouvrir Claude</a></section>
 <section><h2>Coller un widget</h2><p class="doux">La réponse de Claude, ou le code d'un ami.</p><textarea class="saisie" id="collerW" rows="3" placeholder="Colle ici" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Widget à coller"></textarea><button type="button" class="plein" id="importW">Voir ce widget</button><p id="importInfo" class="doux" role="status"></p></section></div>
 <div id="ecranEditer" hidden><div class="tete"><h1 id="editTitre"></h1><button class="rond" id="editAnnuler" style="width:auto;padding:0 18px;font-weight:600">Annuler</button></div>
 <section id="editNote"></section>
-<section><h2>Nom</h2><input class="saisie" id="editNom" maxlength="30" placeholder="Nom du widget" autocomplete="off" aria-label="Nom du widget"><h2>Icône</h2><div id="editIcones" role="radiogroup" aria-label="Icône"></div><h2>Couleur</h2><div id="editCouleurs" role="radiogroup" aria-label="Couleur"></div><h2>Afficher en grand</h2><div id="editAffiche"></div></section>
+<section><h2>Nom</h2><input class="saisie" id="editNom" maxlength="30" placeholder="Nom du widget" autocomplete="off" aria-label="Nom du widget"><h2>Icône</h2><div id="editIcones" role="radiogroup" aria-label="Icône"></div><h2>Couleur</h2><div id="editCouleurs" role="radiogroup" aria-label="Couleur"></div><h2>Afficher en grand</h2><div id="editAffiche"></div><div id="editAvec"><h2>Passer en haut tout seul</h2><div class="deuxL" id="avecL"></div></div></section>
 <div id="editBoutons"></div><button type="button" class="plein calme" id="editPlus">Ajouter un bouton</button>
+<section id="editVoix" hidden><h2>Commande vocale</h2><p class="doux">Lance un bouton avec « Dis Siri », sans ouvrir le panneau.</p><div class="deuxL" id="voixListe"></div></section>
 <section><p id="editInfo" role="alert"></p><button type="button" class="plein" id="editGarder">Enregistrer</button><button type="button" class="plein calme" id="editPartage">Copier pour un ami</button><input class="saisie" id="codeW" readonly hidden aria-label="Code du widget"><button type="button" class="plein calme" id="editSuppr" style="color:var(--rouge)">Supprimer ce widget</button></section></div>
 <div id="feuille" role="dialog" aria-modal="true" aria-labelledby="feuilleTitre" hidden><div class="tete"><h1 id="feuilleTitre"></h1><button class="rond" id="feuilleFermer" style="width:auto;padding:0 18px;font-weight:600">Fermer</button></div><div id="feuilleCorps"></div></div>
 <script>
@@ -355,7 +364,7 @@ let jeton=null;try{jeton=localStorage.getItem("jeton")}catch(e){}
 let vue="applis",taches=null,glisse=false,sonJusqua=0,echecs=0,confirmer=0,occupe=false,dernier=null;
 
 /* ---- reglages, gardes sur ce telephone ---- */
-const STYLES={sobre:"Sobre",clair:"Clair",neon:"Néon",retro:"Rétro"},BLOCS={chaleur:"Température",son:"Son",musique:"Musique",applis:"Applis",monteur:"Monteur TikTok",taches:"Tâches en cours",sante:"Santé du PC",micro:"Micro",envoi:"Envoyer au PC",parties:"Mes parties",pointeur:"Souris et clavier"},RECENTS=["micro","envoi","parties","pointeur"];
+const STYLES={sobre:"Sobre",clair:"Clair",neon:"Néon",retro:"Rétro"},BLOCS={chaleur:"Température",son:"Son",musique:"Musique",applis:"Applis",monteur:"Monteur TikTok",taches:"Tâches en cours",sante:"Santé du PC",micro:"Micro",envoi:"Envoyer au PC",parties:"Mes parties",pointeur:"Souris et clavier",obs:"OBS",arret:"Éteindre le PC"},RECENTS=["micro","envoi","parties","pointeur","obs","arret"];
 /* polices deja presentes sur l'iPhone ; ailleurs, la police la plus proche prend le relais */
 const POLICES={systeme:["Simple",'-apple-system,system-ui,"Segoe UI",sans-serif'],ronde:["Arrondie",'ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif'],avenir:["Élégante",'"Avenir Next",Avenir,"Century Gothic",sans-serif'],
  futura:["Géométrique",'Futura,"Century Gothic",sans-serif'],etroite:["Étroite",'"DIN Condensed","Avenir Next Condensed","Arial Narrow",sans-serif'],livre:["Livre",'Georgia,serif'],didot:["Magazine",'Didot,"Bodoni 72",Georgia,serif'],
@@ -382,10 +391,11 @@ function lirePerso(c){
 const COULEURS={Bleu:["#2f6fed","#fff"],Vert:["#1f9d63","#fff"],Orange:["#ff9f1c","#231500"],Rose:["#ff5fa2","#2b0416"],Violet:["#8b5cf6","#fff"],Rouge:["#d93a34","#fff"]};
 /* meme verification pour les reglages gardes ici et pour le code d'un ami : tout ce qui n'est pas connu est ignore */
 function lireChoix(c){
-  c=c&&typeof c==="object"?c:{};const r={style:"sobre",couleur:"",ordre:Object.keys(BLOCS),caches:{},demi:{},perso:lirePerso(c.perso)};
+  c=c&&typeof c==="object"?c:{};const r={style:"sobre",couleur:"",ordre:Object.keys(BLOCS),caches:{},demi:{},perso:lirePerso(c.perso),jeu:[]};
   if(Object.hasOwn(STYLES,c.style)||c.style==="perso"&&r.perso)r.style=c.style;if(Object.hasOwn(COULEURS,c.couleur))r.couleur=c.couleur;
   for(const k of["caches","demi"])for(const b of[...Object.keys(BLOCS),...Object.keys(c[k]||{}).filter(b=>/^w[0-9a-f]{8}$/.test(b))])if(c[k]&&c[k][b]===true)r[k][b]=true;
   if(Array.isArray(c.ordre))r.ordre=[...new Set([...c.ordre.filter(b=>typeof b==="string"&&(Object.hasOwn(BLOCS,b)||/^w[0-9a-f]{8}$/.test(b))),...r.ordre])];
+  if(Array.isArray(c.jeu))r.jeu=[...new Set(c.jeu.filter(b=>r.ordre.includes(b)))];
   for(const b of RECENTS)if(!r.ordre.includes(b)||!Array.isArray(c.ordre)||!c.ordre.includes(b))r.demi[b]=true;      /* un widget nouveau arrive en petit */
   return r;
 }
@@ -397,7 +407,8 @@ function appliquer(garder){
   const c=COULEURS[choix.couleur],vars=choix.style==="perso"?varsPerso(choix.perso):c?{"--accent":c[0],"--sur":c[1]}:{};
   for(const v in vars)h.style.setProperty(v,vars[v]);
   document.querySelector("meta[name=theme-color]").content=getComputedStyle(h).getPropertyValue("--fond").trim();
-  choix.ordre.forEach((b,i)=>{const e=$(b);if(!e)return;e.style.order=i;e.classList.toggle("demi",!!choix.demi[b]);if(estPerso(b))e.hidden=!!choix.caches[b]});
+  const haut=enHaut();
+  choix.ordre.forEach((b,i)=>{const e=$(b);if(!e)return;const h=haut.indexOf(b);e.style.order=h<0?i:h-100;e.classList.toggle("demi",!!choix.demi[b]);if(estPerso(b))e.hidden=!!choix.caches[b]});
   $("chaleur").hidden=!!choix.caches.chaleur;$("taches").hidden=!!choix.caches.taches;$("sante").hidden=!!choix.caches.sante;for(const b of RECENTS)$(b).hidden=!dispo(b)||!!choix.caches[b];$("son").hidden=!sonOk||!!choix.caches.son;$("monteur").hidden=!dernier||!!choix.caches.monteur;
   $("musique").hidden=!musOk||!!choix.caches.musique;$("applis").hidden=!appOk||!!choix.caches.applis;$("panneau").classList.toggle("seul",$("taches").hidden&&$("applis").hidden&&$("sante").hidden&&$("parties").hidden&&$("pointeur").hidden&&mesOutils.every(w=>choix.caches[w.id]));
   synchroniser();
@@ -443,9 +454,9 @@ function dessinerReglages(){
     const h=bouton("↑","",bouger(-1),{"aria-label":"Monter "+BLOCS[b]}),v=bouton("↓","",bouger(1),{"aria-label":"Descendre "+BLOCS[b]});h.disabled=!i;v.disabled=i===l.length-1;
     d.append(t,h,v,bouton(choix.demi[b]?"Petit":"Grand","taille",()=>{choix.demi[b]=!choix.demi[b];fait()},{"aria-label":"Format de "+BLOCS[b]+" : "+(choix.demi[b]?"petit":"grand")}),bouton("✕","retirer",()=>{choix.caches[b]=true;fait()},{"aria-label":"Retirer "+BLOCS[b]}));return d}));
   if(!l.length)$("blocs").textContent="Aucun widget pour l'instant.";
-  dessinerDesigns();
+  dessinerDesigns();dessinerJeu();
 }
-const dispo=b=>!Object.hasOwn(BLOCS,b)?false:b==="monteur"?!!dernier:b==="musique"?musOk:b==="applis"?appOk:b==="micro"?!!(plus&&plus.micro):b==="envoi"?!!plus:b==="parties"?!!(plus&&plus.parties.possible):b==="pointeur"?!!(plus&&plus.pointeur.possible):true;
+const dispo=b=>!Object.hasOwn(BLOCS,b)?false:b==="monteur"?!!dernier:b==="musique"?musOk:b==="applis"?appOk:b==="micro"?!!(plus&&plus.micro):b==="envoi"?!!plus:b==="parties"?!!(plus&&plus.parties.possible):b==="pointeur"?!!(plus&&plus.pointeur.possible):b==="obs"?!!(plus&&plus.obs.possible):b==="arret"?!!plus:true;
 
 /* couleur selon la chaleur : normale, a surveiller, trop chaud */
 const chaleur=(t,tiede)=>t<tiede?"":t<tiede+15?"var(--ambre)":"var(--rouge)";
@@ -513,7 +524,10 @@ function dessinerTuiles(){
   if(plus){poser("envoi",plus.envois.recus[0],()=>{const e=div("bas",plus.envois.recus[0]||"Photo, lien, texte");if(plus.envois.recus[0])e.dataset.brut="";return[nom("envoi"),div("moyen",plus.envois.recus[0]?"Reçu":"Vers le PC"),e]});
     const p=plus.parties,q=p.cours||p.parties[0],mt=q&&(q.gpu_max??q.proc_max);poser("parties",[p.cours&&[p.cours.jeu,dureeP(p.cours.duree)],q&&q.id,p.actif],()=>{const n=div("bas",q?q.jeu:p.actif?"Lance un jeu":"Suivi arrêté");if(q)n.dataset.brut="";
       const t=p.cours?div("moyen","En jeu"):mt!=null?div("gros",String(mt),petit("°C")):div("moyen","Aucune");if(!p.cours)t.style.color=couleurP(mt);return[nom("parties"),t,n]});
-    poser("pointeur",plus.pointeur.ouvert,()=>[nom("pointeur","Souris"),div("moyen",plus.pointeur.ouvert?"Prête":"À activer"),div("bas",plus.pointeur.ouvert?"Et clavier":"Sur le PC")])}
+    poser("pointeur",plus.pointeur.ouvert,()=>[nom("pointeur","Souris"),div("moyen",plus.pointeur.ouvert?"Prête":"À activer"),div("bas",plus.pointeur.ouvert?"Et clavier":"Sur le PC")]);
+    const o=plus.obs,ov=o.vu;poser("obs",[o.relie,o.message,ov&&[ov.scene,ov.direct!=null,ov.enregistre!=null]],()=>{const t=div("moyen",!o.relie?"À relier":!ov?"Fermé":ov.direct!=null?"En direct":ov.enregistre!=null?"Enregistre":"Prêt"),e=div("bas",ov?ov.scene||"":"Sur le PC");if(ov){e.dataset.brut="";if(ov.direct!=null||ov.enregistre!=null)t.style.color="var(--rouge)"}return[nom("obs"),t,e]});
+    const ar=plus.arret.prevu,rs=resteA();poser("arret",ar&&[ar.quoi,rs>=60?Math.ceil(rs/60):Math.ceil(rs)-100],()=>{const b=bouton("","rapide",()=>agirArret(ar?"annuler":"verrouiller"),{"aria-label":ar?"Annuler":"Verrouiller"});b.append(icone(ar?"annuler":"verrou",24));
+      return[nom("arret","Le PC"),div("moyen",ar?(rs>=60?Math.ceil(rs/60)+" min":Math.ceil(rs)+" s"):"Allumé"),div("bas",ar?NOMS_A[ar.quoi]:"Verrouiller"),b]})}
   const[sv,sc]=verdict();
   poser("sante",[sv,sante&&sante.cours,sante&&sante.date],()=>{const k=sante&&sante.cours,t=div("moyen",sv);t.style.color="var("+sc+")";
     const l=[nom("sante"),t,div("bas",k?k.fait+" %":sante&&sante.date?"Testé le "+sante.date.slice(8,10)+"/"+sante.date.slice(5,7):"Pas encore testé")];
@@ -564,6 +578,93 @@ function ouvrirFiche(id){const f=sante.composants.find(c=>c.id===id);santeMsg=""
 let santeTour=0;
 async function lireSante(){if(choix.caches.sante||santeOcc)return;if(!sante||sante.lecture||sante.cours||santeTour++%5===0){const r=await api("sante");if(!santeOcc)sante=r}afficherSante()}
 
+/* ---- volume par appli ---- */
+$("melange").onclick=()=>ouvrirFeuille("Volume par appli",async(c,moi)=>{
+  let vues="",tenu=0;const faits={};
+  const dessiner=l=>{
+    if(!l.length){c.replaceChildren(noteF("Aucune appli n'a de son en ce moment. Lance une musique, un jeu ou une vidéo sur le PC."));return}
+    c.replaceChildren(...l.map(x=>{const f=fiche(),t=elt("div",null,"tete"),n=elt("h2",x.nom),r=elt("input"),v=elt("b",x.volume+" %");n.dataset.brut="";f.classList.add("appliS");f.dataset.id=x.id;
+      const m=bouton("","petit",()=>{x.muet=!x.muet;dire();envoyer({muet:x.muet})}),dire=()=>{m.replaceChildren(icone(x.muet?"muet":"sonne",22));m.setAttribute("aria-pressed",x.muet);m.setAttribute("aria-label",x.muet?"Remettre le son":"Couper le son");v.textContent=x.muet?"Coupé":r.value+" %"};
+      for(const[k,z]of Object.entries({type:"range",min:0,max:100,value:x.volume,"aria-label":"Volume"}))r.setAttribute(k,z);
+      let suite=null,part=false;const envoyer=async d=>{tenu=Date.now()+2500;suite={...(suite||{}),...d};if(part)return;part=true;while(suite){const e=suite;suite=null;try{await api("volumes",{id:x.id,...e})}catch(q){if(q.code)return;info.textContent=q.recu?q.message:"Le PC ne répond pas. Réessaie."}}part=false};
+      r.oninput=()=>{const d={volume:+r.value};if(x.muet){x.muet=false;d.muet=false}dire();envoyer(d)};faits[x.id]=y=>{Object.assign(x,y);r.value=y.volume;dire()};dire();t.append(n,v);const g=elt("div",null,"ligneV");g.append(m,r);f.append(t,g);return f}),info)};
+  const info=noteF("Le son du PC règle tout ; ici, tu règles une seule appli.");c.append(noteF("Lecture…"));
+  while(moi===feuilleTour){
+    try{const l=await api("volumes");if(moi!==feuilleTour)return;const k=l.map(x=>x.id).sort().join();if(Date.now()>tenu){if(k!==vues||!l.length){vues=k;dessiner(l)}else for(const x of l)faits[x.id](x)}}catch(e){if(e.code)return;if(!vues)c.replaceChildren(noteF("Le PC ne répond pas. Réessaie."))}
+    await new Promise(r=>setTimeout(r,2000))}});
+
+/* ---- copier du PC vers le telephone ---- */
+$("prendreB").onclick=()=>ouvrirFeuille("Copié sur le PC",async(c,moi)=>{
+  c.append(noteF("Lecture…"));let d;try{d=await api("copie",{},30000)}catch(e){if(moi===feuilleTour&&!e.code)c.replaceChildren(fiche(elt("p",e.recu?e.message:"Le PC ne répond pas. Réessaie.")));return}
+  if(moi!==feuilleTour)return;
+  if(d.texte!=null){const t=elt("textarea",null,"saisie"),b=bouton("Copier sur le téléphone","plein",()=>{if(!copierW(t,b,"Copié"))info.textContent="Appuie longtemps sur le texte, puis touche Copier."}),info=noteF("");t.id="texteR";t.readOnly=true;t.rows=8;t.value=d.texte;t.dataset.brut="";t.setAttribute("aria-label","Texte copié sur le PC");
+    const l=[...new Set(d.texte.match(/https?:\/\/[^\s<>"]+/g)||[])].slice(0,3).map(u=>{const a=elt("a",null,"plein calme"),s=elt("span",u.replace(/^https?:\/\/(www\.)?/,"").slice(0,60));s.dataset.brut="";a.href=u;a.target="_blank";a.rel="noopener noreferrer";a.append(elt("span","Ouvrir")," ",s);return a});
+    c.replaceChildren(t,b,...l,info);return}
+  c.replaceChildren(...d.fichiers.map(f=>{const x=fiche(),n=elt("h2",f.nom),a=elt("a","Enregistrer","plein");n.dataset.brut="";x.append(n,elt("p",tailleF(f.taille),"doux"));
+    if(f.image&&f.taille<4e7){const i=new Image();i.src="/f/"+f.t+"?voir=1";i.alt="";i.className="recue";x.append(i,elt("p","Appuie longtemps sur l'image pour la garder dans tes photos.","doux"))}
+    a.href="/f/"+f.t;a.download=f.nom;x.append(a);return x}),noteF("Le lien reste valable dix minutes."))});
+const tailleF=n=>n>=1e9?(n/1e9).toFixed(1).replace(".",",")+" Go":n>=1e6?Math.round(n/1e6)+" Mo":Math.max(1,Math.round(n/1e3))+" Ko";
+
+/* ---- OBS et arret : une action qui compte demande un deuxieme appui ---- */
+function deuxFois(texte,classe,faire,attr){let sur=0;const b=bouton(texte,classe,()=>{if(Date.now()<sur){sur=0;b.textContent=texte;b.classList.remove("sur");return faire()}sur=Date.now()+4000;b.textContent="Sûr ? Appuie encore";b.classList.add("sur");setTimeout(()=>{if(sur&&Date.now()>=sur-50){sur=0;b.textContent=texte;b.classList.remove("sur")}},4000)},attr);return b}
+const lisible=s=>{const h=Math.floor(s/3600);return(h?h+":"+String(Math.floor(s%3600/60)).padStart(2,"0"):Math.floor(s/60))+":"+String(Math.floor(s%60)).padStart(2,"0")};
+let obsInfo="",obsLu=0;
+async function agirObs(action,scene){obsInfo="";try{plus.obs=await api("obs",{action,scene},15000)}catch(e){if(e.code)return;obsInfo=e.recu?e.message:"Le PC ne répond pas. Réessaie."}obsLu=Date.now();afficherObs();dessinerTuiles()}
+function afficherObs(){
+  const o=plus&&plus.obs,c=$("obsCorps");if(!o)return;const v=o.vu,cle=JSON.stringify([o.relie,o.message,obsInfo,v&&[v.scenes,v.scene,v.direct!=null,v.enregistre!=null]]);if(c.dataset.cle===cle)return;c.dataset.cle=cle;
+  if(!o.relie){c.replaceChildren(elt("p","OBS n'est pas encore relié. Sur le PC, ouvre la fenêtre Panneau PC et active « Piloter OBS »."));return}
+  if(!v){c.replaceChildren(elt("p",o.message||"Connexion à OBS…"));return}
+  const s=elt("div",null,"scenes"),d=elt("div",null,"deuxB"),en=v.enregistre!=null,di=v.direct!=null;
+  s.append(...v.scenes.map(n=>{const b=bouton("","",()=>agirObs("scene",n),{"aria-pressed":n===v.scene}),x=elt("span",n);x.dataset.brut="";b.append(x);return b}));
+  d.append(en?deuxFois("Arrêter l'enregistrement","actifO",()=>agirObs("arreter")):bouton("Lancer l'enregistrement","",()=>agirObs("enregistrer")),di?deuxFois("Arrêter le direct","actifO",()=>agirObs("fin_direct")):deuxFois("Lancer le direct","",()=>agirObs("direct")));
+  const x=[s,d];if(en||di){const t=elt("p",null,"doux");t.id="obsTemps";x.push(t)}if(obsInfo){const i=elt("p",obsInfo);i.style.color="var(--rouge)";i.setAttribute("role","status");x.push(i)}c.replaceChildren(...x);tempsObs()}
+function tempsObs(){const e=$("obsTemps"),v=plus&&plus.obs.vu;if(!e||!v)return;const p=(Date.now()-obsLu)/1000,t=[];if(v.direct!=null)t.push("En direct depuis "+lisible(v.direct+p));if(v.enregistre!=null)t.push("Enregistre depuis "+lisible(v.enregistre+p));e.textContent=t.join(". ")+"."}
+let arretLu=0,arretInfo="";const NOMS_A={veille:"Mise en veille",redemarrer:"Redémarrage",eteindre:"Arrêt"};
+const resteA=()=>{const p=plus&&plus.arret.prevu;return p?Math.max(0,p.reste-(Date.now()-arretLu)/1000):0};
+async function agirArret(quoi,minutes){arretInfo="";try{plus.arret=await api("arret",{quoi,...(minutes?{minutes}:{})});if(quoi==="verrouiller")arretInfo="Le PC est verrouillé."}catch(e){if(e.code)return;arretInfo=e.recu?e.message:"Le PC ne répond pas. Réessaie."}arretLu=Date.now();afficherArret();dessinerTuiles();if(arretInfo)setTimeout(()=>{arretInfo="";afficherArret()},4000)}
+function afficherArret(){
+  const a=plus&&plus.arret,c=$("arretCorps");if(!a)return;const p=a.prevu,cle=JSON.stringify([p&&p.quoi,arretInfo]);
+  if(c.dataset.cle!==cle){c.dataset.cle=cle;const x=[];
+    if(p){const t=elt("p");t.id="arretTemps";t.setAttribute("role","status");x.push(t,bouton("Annuler","plein",()=>agirArret("annuler")))}
+    else{const d=elt("div",null,"deuxB");d.append(bouton("Verrouiller","",()=>agirArret("verrouiller")),deuxFois("Mettre en veille","",()=>agirArret("veille")),deuxFois("Redémarrer","",()=>agirArret("redemarrer")),deuxFois("Éteindre","",()=>agirArret("eteindre")));
+      x.push(d,bouton("Éteindre plus tard","plein calme",()=>ouvrirFeuille("Éteindre plus tard",f=>{const l=elt("div",null,"choixListe");l.append(...[[15,"Dans 15 minutes"],[30,"Dans 30 minutes"],[60,"Dans 1 heure"],[90,"Dans 1 heure 30"],[120,"Dans 2 heures"],[180,"Dans 3 heures"]].map(([m,n])=>bouton(n,"",()=>{fermerFeuille();agirArret("eteindre",m)})));f.append(l,noteF("Tu peux annuler jusqu'au dernier moment. Si un travail n'est pas enregistré, Windows attend ta réponse."))})))}
+    if(arretInfo)x.push(elt("p",arretInfo));c.replaceChildren(...x)}
+  const t=$("arretTemps");if(t&&p){const r=resteA();t.textContent=NOMS_A[p.quoi]+" dans "+(r>=60?Math.ceil(r/60)+" min":Math.ceil(r)+" s")}}
+setInterval(()=>{if(document.hidden||!plus)return;tempsObs();if(plus.arret.prevu){afficherArret();dessinerTuiles()}},1000);
+
+/* ---- ce qui passe en haut selon l'appli affichee sur le PC ---- */
+let devant={exe:null,jeu:null},cleHaut="";
+function enHaut(){
+  const m=x=>(x||"").toLowerCase(),d=m(devant.exe),j=m(devant.jeu),l=mesOutils.filter(w=>w.avec&&(w.avec==="jeu"?j:m(w.avec)===d||m(w.avec)===j)).map(w=>w.id);
+  return j?[...l,...choix.jeu.filter(b=>!l.includes(b))]:l}
+function suivreDevant(d){devant=d||{exe:null,jeu:null};const k=enHaut().join();if(k===cleHaut)return;cleHaut=k;appliquer()}
+function dessinerJeu(){
+  $("jeuR").hidden=!(plus&&plus.parties.possible);
+  $("jeuBlocs").replaceChildren(...choix.ordre.filter(b=>!choix.caches[b]&&dispo(b)).map(b=>bouton(BLOCS[b],"",()=>{choix.jeu=choix.jeu.includes(b)?choix.jeu.filter(x=>x!==b):[...choix.jeu,b];appliquer(true);dessinerJeu()},{"aria-pressed":choix.jeu.includes(b)})))}
+
+/* ---- commande vocale : une adresse secrete par bouton, pour l'app Raccourcis de l'iPhone ---- */
+const POMME=/iPhone|iPad/.test(navigator.userAgent)||/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;let voix=[];
+async function dessinerVoix(){
+  const w=brouillon,s=$("editVoix");s.hidden=true;if(!POMME||!w||!w.id||!perso[w.id])return;try{voix=await api("voix")}catch(e){return}if(brouillon!==w)return;s.hidden=false;
+  $("voixListe").replaceChildren(...perso[w.id].boutons.map(b=>{const la=voix.some(x=>x[0]===w.id&&x[1]===b.nom),e=bouton("","choisirW",()=>feuilleVoix(w.id,b.nom,la)),n=elt("span",b.nom);n.dataset.brut="";e.append(n,elt("span",la?"Activée ›":"Créer ›"));return e}))}
+function feuilleVoix(id,nom,la){ouvrirFeuille("Commande vocale",c=>{
+  const erreur=e=>{if(!e.code)c.append(noteF(e.recu?e.message:"Le PC ne répond pas. Réessaie."))};
+  const creer=async()=>{let r;try{r=await api("voix",{id,bouton:nom,creer:true})}catch(e){return erreur(e)}dessinerVoix();
+    const u=elt("input",null,"saisie"),o=elt("ol"),info=noteF("");u.readOnly=true;u.value=location.origin+"/v/"+r.cle;u.dataset.brut="";u.setAttribute("aria-label","Adresse secrète");o.className="etapes";
+    const b=bouton("Copier l'adresse","plein",()=>{if(!copierW(u,b,"Adresse copiée"))info.textContent="Appuie longtemps sur l'adresse, puis touche Copier."});
+    o.append(...["Copie l'adresse ci-dessus.","Ouvre l'app Raccourcis de l'iPhone et touche le +.","Cherche « Obtenir le contenu de l'URL », ajoute-la, puis colle l'adresse à la place de URL.","Touche le nom du raccourci en haut et écris ta phrase, par exemple « soirée jeu ».","Touche OK, puis dis « Dis Siri, soirée jeu ». La première fois, touche Autoriser."].map(t=>elt("li",t.replace(/« /g,"«\u00a0").replace(/ »/g,"\u00a0»"))));
+    c.replaceChildren(u,b,info,fiche(o),noteF("Cette adresse lance seulement ce bouton, et seulement sur ton Wi-Fi. Ne la partage pas. Si tu changes le nom du bouton, crée-la à nouveau."))};
+  if(!la){c.append(noteF("Création…"));creer();return}
+  c.append(noteF("Ce bouton a déjà une commande vocale. Pour ta sécurité, son adresse n'est plus affichée."),bouton("Créer une nouvelle adresse","plein",creer),
+    bouton("Supprimer la commande","plein calme",async()=>{try{await api("voix",{id,bouton:nom,creer:false})}catch(e){return erreur(e)}fermerFeuille();dessinerVoix()}))})}
+
+/* ---- bibliotheque ---- */
+const tradW=w=>{if(LANGUE!=="fr"&&window.traduire){w.nom=traduire(w.nom).slice(0,30);for(const b of w.boutons)b.nom=traduire(b.nom).slice(0,20)}return w};
+async function lireBiblio(){let l;try{l=await api("bibliotheque",null,15000)}catch(e){return}
+  const x=l.map(k=>[k,lireW(JSON.stringify(k.widget))]).filter(([,w])=>w&&(touchesOk||!JSON.stringify(w).includes('"touche"')));$("biblio").hidden=!x.length;
+  $("biblioL").replaceChildren(...x.map(([k,w])=>{const b=bouton("","modele",()=>editerW(tradW(w),"Vérifie ce que fait chaque bouton avant d'enregistrer, surtout si le widget vient de quelqu'un d'autre.")),i=elt("i"),t=elt("span");i.append(icone(w.icone,26));i.style.background=w.couleur||"#5a6275";t.append(elt("b",w.nom),elt("small",k.description));if(k.auteur&&k.auteur!=="Panneau PC"){const a=elt("small",k.auteur);a.dataset.brut="";t.append(a)}b.append(i,t);return b}));
+  try{const a=await api("aide");$("biblioD").hidden=!a.lien;if(a.lien)$("biblioD").href=a.lien}catch(e){}}
+
 /* ---- sortie audio, micro, envois, parties, souris, mise a jour ---- */
 const elt=(n,x,k)=>{const e=document.createElement(n);if(x!=null)e.textContent=x;if(k)e.className=k;return e},fiche=(...x)=>{const e=elt("div",null,"fiche");e.append(...x);return e};
 const details=l=>{const d=elt("dl");for(const[a,b]of l)if(b!=null)d.append(elt("dt",a),elt("dd",b));return d};
@@ -577,8 +678,8 @@ $("sortie").onclick=()=>ouvrirFeuille("Sortie audio",async(c,moi)=>{
 
 let plusTour=0,microJusqua=0;
 async function lirePlus(){
-  if(RECENTS.every(b=>choix.caches[b])||plus&&plusTour++%3)return;const p=await api("plus");if(Date.now()<microJusqua&&plus)p.micro=plus.micro;const neuf=!plus;plus=p;if(neuf)appliquer();else for(const b of RECENTS)$(b).hidden=!dispo(b)||!!choix.caches[b];afficherPlus();synchroniser()}
-function afficherPlus(){afficherMicro();afficherParties();afficherPointeur();$("dossierB").hidden=!plus.envois.recus.length}
+  if(RECENTS.every(b=>choix.caches[b])||plus&&plusTour++%(plus.obs.relie&&!choix.caches.obs?1:3))return;const p=await api("plus");obsLu=arretLu=Date.now();if(Date.now()<microJusqua&&plus)p.micro=plus.micro;const neuf=!plus;plus=p;if(neuf)appliquer();else for(const b of RECENTS)$(b).hidden=!dispo(b)||!!choix.caches[b];afficherPlus();synchroniser()}
+function afficherPlus(){afficherObs();afficherArret();afficherMicro();afficherParties();afficherPointeur();$("dossierB").hidden=!plus.envois.recus.length}
 function afficherMicro(){const m=plus&&plus.micro;if(!m)return;const b=$("microB"),cle=String(m.muet);if(b.dataset.cle===cle)return;b.dataset.cle=cle;b.setAttribute("aria-pressed",m.muet);b.replaceChildren(icone(m.muet?"micoupe":"micro",32),elt("span",m.muet?"Micro coupé":"Micro ouvert"))}
 async function changerMicro(){const m=plus&&plus.micro;if(!m)return;const v=!m.muet;microJusqua=Date.now()+2500;plus.micro={...m,muet:v};afficherMicro();dessinerTuiles();
   try{await api("micro",{muet:v});alerte("")}catch(e){if(e.code)return;plus.micro=m;microJusqua=0;afficherMicro();dessinerTuiles();alerte(e.recu?e.message:"Le micro n'a pas changé. Réessaie.")}}
@@ -659,7 +760,7 @@ $("versionB").onclick=async()=>{if(majE&&majE.nouvelle)return mettreAJour();$("v
 async function suivreVersion(d){if(d.version&&versionPage&&d.version!==versionPage){location.reload();return}versionPage=d.version||versionPage;if(!majE||!majE.cours&&majE.nouvelle!==d.nouvelle){majE=await api("maj");afficherMaj()}}
 
 /* ---- galerie de widgets ---- */
-const INFOS={chaleur:["Carte graphique, carte mère et processeur","temp"],son:["Volume du PC et bouton muet","son"],musique:["Titre en cours, avance et boutons du lecteur","note"],applis:["Lancer tes applis et tes jeux","applis"],monteur:["Pause, stop et démarrage","film"],taches:["Ce qui tourne sur le PC","liste"],sante:["Teste chaque composant et donne des conseils","pouls"],micro:["Couper tous les micros du PC","micro"],envoi:["Photos, fichiers, liens et textes","envoi"],parties:["Températures pendant tes jeux","manette"],pointeur:["Le téléphone devient un pavé tactile","souris"]};
+const INFOS={chaleur:["Carte graphique, carte mère et processeur","temp"],son:["Volume du PC et bouton muet","son"],musique:["Titre en cours, avance et boutons du lecteur","note"],applis:["Lancer tes applis et tes jeux","applis"],monteur:["Pause, stop et démarrage","film"],taches:["Ce qui tourne sur le PC","liste"],sante:["Teste chaque composant et donne des conseils","pouls"],micro:["Couper tous les micros du PC","micro"],envoi:["Photos, fichiers, liens et textes","envoi"],parties:["Températures pendant tes jeux","manette"],pointeur:["Le téléphone devient un pavé tactile","souris"],obs:["Scènes, enregistrement et direct","direct"],arret:["Verrouiller, veille, redémarrer, éteindre","marche"]};
 function dessinerGalerie(){
   $("galerie").replaceChildren(...Object.keys(BLOCS).filter(dispo).map(b=>{
     const s=document.createElement("section"),i=document.createElement("div"),t=document.createElement("div"),n=document.createElement("h2"),d=document.createElement("div"),la=!choix.caches[b];
@@ -704,7 +805,7 @@ function installer(c,ou,texte){if(!avant)avant=choix;if(!c.perso)c.perso=choix.p
 
 /* ---- partage ---- */
 const PREFIXE="PANNEAU1-";
-function codeDesign(){const c={...choix,ordre:choix.ordre.filter(b=>!estPerso(b))};for(const k of["caches","demi"])c[k]=Object.fromEntries(Object.entries(choix[k]).filter(([b])=>!estPerso(b)));if(c.style!=="perso")delete c.perso;const o=new TextEncoder().encode(JSON.stringify(c));return PREFIXE+btoa(String.fromCharCode(...o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function codeDesign(){const c={...choix,ordre:choix.ordre.filter(b=>!estPerso(b)),jeu:choix.jeu.filter(b=>!estPerso(b))};for(const k of["caches","demi"])c[k]=Object.fromEntries(Object.entries(choix[k]).filter(([b])=>!estPerso(b)));if(c.style!=="perso")delete c.perso;const o=new TextEncoder().encode(JSON.stringify(c));return PREFIXE+btoa(String.fromCharCode(...o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function decoder(t){const m=t.replace(/\s/g,"").match(/PANNEAU1-([\w-]+)/);if(!m)return null;
   try{const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));return c&&c.style?lireChoix(c):null}catch(e){return null}}
 let avant=null;
@@ -720,9 +821,10 @@ $("utiliser").onclick=()=>{const c=decoder($("codeAmi").value);if(!c){$("partage
 $("annuler").onclick=()=>{choix=avant;avant=null;appliquer(true);dessinerReglages();$("annuler").hidden=true;$("partageInfo").textContent=$("designInfo").textContent="";$("annuler").nextElementSibling.textContent="Ton design est revenu."};
 
 /* ---- musique ---- */
-const TRACES={chevron:"M9 5l7 7-7 7",sortie:"M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5.500A1.500 1.500 0 0 1 4 17.500zM20 13h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z",envoi:"M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v5h16v-5",souris:"M12 3a5.500 5.500 0 0 1 5.500 5.500v7a5.500 5.500 0 0 1-11 0v-7A5.500 5.500 0 0 1 12 3zM12 7v3.500",micoupe:"M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7M4 4l16 16",pouls:"M2.500 12h4.500l2.500-6.500 5 13 2.500-6.500h4.500",gpu:"M3 7h18v10H3zM3 4.500V20M7 17v2.500h6V17M9.500 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M16.500 10v4",cpu:"M6.500 6.500h11v11h-11zM10 10h4v4h-4zM9 3.500v3M15 3.500v3M9 17.500v3M15 17.500v3M3.500 9h3M3.500 15h3M17.500 9h3M17.500 15h3",ram:"M3 7.500h18V16H3zM6 16v2.500M10 16v2.500M14 16v2.500M18 16v2.500M7 10.500v2.500M12 10.500v2.500M17 10.500v2.500",disque:"M5 3.500h14v17H5zM12 14a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M8 17.500h3",mere:"M4 4h16v16H4zM7.500 7.500h5v5h-5zM16 7.500v5M7.500 16h9",batterie:"M3 8h15v8H3zM21 11v2M6 11v2M9.500 11v2",panier:"M3 4h2.500l2.500 11h10l2.500-8H6.500M9.500 20h.010M17 20h.010",etoile:"M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1.100 5.900L12 16.800l-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.800z",micro:"M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7",manette:"M7 7h10a5 5 0 0 1 5 5.500c-.300 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM7.500 10v3M6 11.500h3M16 10.500h.010M17.500 12.500h.010",camera:"M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7",bulle:"M4 5h16v11h-8l-5 4v-4H4z",maison:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",eclair:"M13 3L5 14h6l-1 7 8-11h-6z",livre:"M12 6c-2-1.500-5-2-8-1.500V18c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13.500",globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.500 12h17M12 3c3 3 3 15 0 18-3-3-3-15 0-18",chrono:"M12 21a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15zM12 10v4M9.500 3h5M18 6l1.500 1.500",crayon:"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",coeur:"M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20z",fusee:"M12 15l-3-3c1-5 4-8 10.500-8.500C19 10 16 13 12 15zM9 12H5l3-4 2.500.500M12 15v4l4-3-.500-2.500M6 16c-1.500.500-2 2.500-2 4 1.500 0 3.500-.500 4-2",plus:"M12 5v14M5 12h14",precedent:"M11.5 6v12L2.5 12zM21 6v12l-9-6z",suivant:"M12.5 6v12l9-6zM3 6v12l9-6z",aleatoire:"M3 7h3.5l9 10H21M3 17h3.5l2.5-2.8M13 9.8L15.500 7H21M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500",repeter:"M4 11V9.500A2.500 2.500 0 0 1 6.500 7H20M17 4l3 3-3 3M20 13v1.500a2.500 2.500 0 0 1-2.500 2.500H4M7 20l-3-3 3-3",muet:"M4 9v6h4l5 4V5L8 9zM17 9.500l5 5m0-5l-5 5",sonne:"M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19.300 5.700a9 9 0 0 1 0 12.600",lire:"M7 4.5v15L20 12z",pause:"M8 5v14M16 5v14",note:"M9 18V6l10-2v12",temp:"M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8",son:"M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6",applis:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",film:"M4 5h16v14H4zM10 9l5 3-5 3z",liste:"M4 6h16M4 12h16M4 18h10"};
+const TRACES={verrou:"M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3M12 14.500v2",annuler:"M6 6l12 12M18 6L6 18",reglages:"M4 7h9M18 7h2M4 17h2M11 17h9M15.500 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M8.500 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5",marche:"M12 3v9M7 6.500a7.500 7.500 0 1 0 10 0",direct:"M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4M7.500 7.500a6.400 6.400 0 0 0 0 9M16.500 7.500a6.400 6.400 0 0 1 0 9M4.700 4.700a10.300 10.300 0 0 0 0 14.600M19.300 4.700a10.300 10.300 0 0 1 0 14.600",chevron:"M9 5l7 7-7 7",sortie:"M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5.500A1.500 1.500 0 0 1 4 17.500zM20 13h-3v6h1.500a1.500 1.500 0 0 0 1.500-1.500z",envoi:"M12 15.500V4M7.500 8.500L12 4l4.500 4.500M4 15v5h16v-5",souris:"M12 3a5.500 5.500 0 0 1 5.500 5.500v7a5.500 5.500 0 0 1-11 0v-7A5.500 5.500 0 0 1 12 3zM12 7v3.500",micoupe:"M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7M4 4l16 16",pouls:"M2.500 12h4.500l2.500-6.500 5 13 2.500-6.500h4.500",gpu:"M3 7h18v10H3zM3 4.500V20M7 17v2.500h6V17M9.500 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5M16.500 10v4",cpu:"M6.500 6.500h11v11h-11zM10 10h4v4h-4zM9 3.500v3M15 3.500v3M9 17.500v3M15 17.500v3M3.500 9h3M3.500 15h3M17.500 9h3M17.500 15h3",ram:"M3 7.500h18V16H3zM6 16v2.500M10 16v2.500M14 16v2.500M18 16v2.500M7 10.500v2.500M12 10.500v2.500M17 10.500v2.500",disque:"M5 3.500h14v17H5zM12 14a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M8 17.500h3",mere:"M4 4h16v16H4zM7.500 7.500h5v5h-5zM16 7.500v5M7.500 16h9",batterie:"M3 8h15v8H3zM21 11v2M6 11v2M9.500 11v2",panier:"M3 4h2.500l2.500 11h10l2.500-8H6.500M9.500 20h.010M17 20h.010",etoile:"M12 3.500l2.600 5.400 5.900.800-4.300 4.100 1.100 5.900L12 16.800l-5.300 2.900 1.100-5.900L3.500 9.700l5.900-.800z",micro:"M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7",manette:"M7 7h10a5 5 0 0 1 5 5.500c-.300 3-1 5.500-3 5.500-1.600 0-2.200-2.500-4-2.500H9C7.200 15.500 6.600 18 5 18c-2 0-2.700-2.500-3-5.500A5 5 0 0 1 7 7zM7.500 10v3M6 11.500h3M16 10.500h.010M17.500 12.500h.010",camera:"M4 8h3l2-3h6l2 3h3v11H4zM12 16.500a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7",bulle:"M4 5h16v11h-8l-5 4v-4H4z",maison:"M4 11l8-7 8 7v9h-5v-6H9v6H4z",eclair:"M13 3L5 14h6l-1 7 8-11h-6z",livre:"M12 6c-2-1.500-5-2-8-1.500V18c3-.500 6 0 8 1.500 2-1.500 5-2 8-1.500V4.500C17 4 14 4.500 12 6zM12 6v13.500",globe:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3.500 12h17M12 3c3 3 3 15 0 18-3-3-3-15 0-18",chrono:"M12 21a7.500 7.500 0 1 0 0-15 7.500 7.500 0 0 0 0 15zM12 10v4M9.500 3h5M18 6l1.500 1.500",crayon:"M4 20l1-5L16 4l4 4L9 19zM14 6l4 4",coeur:"M12 20C5 15 3 11.500 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 11.500 19 15 12 20z",fusee:"M12 15l-3-3c1-5 4-8 10.500-8.500C19 10 16 13 12 15zM9 12H5l3-4 2.500.500M12 15v4l4-3-.500-2.500M6 16c-1.500.500-2 2.500-2 4 1.500 0 3.500-.500 4-2",plus:"M12 5v14M5 12h14",precedent:"M11.5 6v12L2.5 12zM21 6v12l-9-6z",suivant:"M12.5 6v12l9-6zM3 6v12l9-6z",aleatoire:"M3 7h3.5l9 10H21M3 17h3.5l2.5-2.8M13 9.8L15.500 7H21M18.500 4.500L21 7l-2.500 2.500M18.500 14.500L21 17l-2.500 2.500",repeter:"M4 11V9.500A2.500 2.500 0 0 1 6.500 7H20M17 4l3 3-3 3M20 13v1.500a2.500 2.500 0 0 1-2.500 2.500H4M7 20l-3-3 3-3",muet:"M4 9v6h4l5 4V5L8 9zM17 9.500l5 5m0-5l-5 5",sonne:"M4 9v6h4l5 4V5L8 9zM16.500 8.500a5 5 0 0 1 0 7M19.300 5.700a9 9 0 0 1 0 12.600",lire:"M7 4.5v15L20 12z",pause:"M8 5v14M16 5v14",note:"M9 18V6l10-2v12",temp:"M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 9v8",son:"M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6",applis:"M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",film:"M4 5h16v14H4zM10 9l5 3-5 3z",liste:"M4 6h16M4 12h16M4 18h10"};
 function icone(n,t=26){const s=document.createElementNS("http://www.w3.org/2000/svg","svg");for(const[k,v]of Object.entries({width:t,height:t,viewBox:"0 0 24 24",fill:/lire|precedent|suivant/.test(n)?"currentColor":"none",stroke:"currentColor","stroke-width":n==="pause"?5:2,"stroke-linejoin":"round","stroke-linecap":n==="pause"?"butt":"round","aria-hidden":"true"}))s.setAttribute(k,v);
   const p=document.createElementNS(s.namespaceURI,"path");p.setAttribute("d",TRACES[n]);s.append(p);return s}
+$("melange").prepend(icone("reglages",22));$("melange").append(icone("chevron",18));
 const images=new Map();
 async function pochette(cle,el){
   if(!images.has(cle)){try{const r=await fetch("/api/pochette?c="+cle,{headers:{Authorization:"Bearer "+jeton}});if(!r.ok)return;images.set(cle,URL.createObjectURL(await r.blob()))}catch(e){return}
@@ -837,15 +939,15 @@ $("finApplis").onclick=()=>{$("ecranApplis").hidden=true;$("panneau").hidden=fal
 
 /* ---- widgets crees par l'utilisateur : gardes sur le PC, donc les memes sur tous les telephones ---- */
 let perso={},mesOutils=[],touchesOk=false;const estPerso=b=>/^w[0-9a-f]{8}$/.test(b);
-const ACTIONS_W={touche:"Appuyer sur une touche",appli:"Lancer une appli",son:"Régler le volume",muet:"Muet du PC",micro:"Couper le micro",musique:"Commander la musique",site:"Ouvrir un site",attendre:"Attendre",chrono:"Chronomètre"};
+const ACTIONS_W={touche:"Appuyer sur une touche",appli:"Lancer une appli",son:"Régler le volume",muet:"Muet du PC",micro:"Couper le micro",musique:"Commander la musique",site:"Ouvrir un site",obs:"Piloter OBS",pc:"Verrouiller ou éteindre le PC",attendre:"Attendre",chrono:"Chronomètre"};
 const AFFICHES={rien:"Rien",chrono:"Chronomètre",heure:"Heure",volume:"Volume du PC",graphique:"Carte graphique",carte_mere:"Carte mère",processeur:"Processeur",memoire:"Mémoire"};
-const VALEURS={muet:{inverse:"Changer",oui:"Couper le son",non:"Remettre le son"},micro:{inverse:"Changer",oui:"Couper le micro",non:"Remettre le micro"},musique:{pause:"Mettre en pause",lecture:"Reprendre",suivant:"Titre suivant",precedent:"Titre précédent"},chrono:{demarrer:"Démarrer à zéro",arreter:"Arrêter"}};
+const VALEURS={muet:{inverse:"Changer",oui:"Couper le son",non:"Remettre le son"},micro:{inverse:"Changer",oui:"Couper le micro",non:"Remettre le micro"},musique:{pause:"Mettre en pause",lecture:"Reprendre",suivant:"Titre suivant",precedent:"Titre précédent"},chrono:{demarrer:"Démarrer à zéro",arreter:"Arrêter"},obs:{enregistrer:"Lancer l'enregistrement",arreter:"Arrêter l'enregistrement",scene:"Changer de scène",direct:"Lancer le direct",fin_direct:"Arrêter le direct"},pc:{verrouiller:"Verrouiller",veille:"Mettre en veille",eteindre:"Éteindre"}};
 const ICONES_W=["etoile","panier","micro","note","manette","camera","film","bulle","maison","eclair","livre","globe","chrono","son","crayon","coeur","fusee"],COULEURS_W=["","#c8372d","#b4540a","#8a6d00","#23803c","#0f7c80","#2563c9","#7a3fc4","#b8327a"];
 const TOUCHES_W=["espace","entree","echap","tab","retour","suppr","debut","fin","pagehaut","pagebas","haut","bas","gauche","droite",..."abcdefghijklmnopqrstuvwxyz0123456789",...Array.from({length:12},(_,i)=>"f"+(i+1)),...Array.from({length:10},(_,i)=>"pave"+i),"pave*","pave+","pave-","pave/"];
 const NOMS_T={entree:"Entrée",echap:"Échap",retour:"Retour arrière",suppr:"Suppr",debut:"Début",pagehaut:"Page haut",pagebas:"Page bas"},nomTouche=k=>NOMS_T[k]||(/^pave/.test(k)?"Pavé "+k.slice(4):k[0].toUpperCase()+k.slice(1));
 const couperTouche=k=>{const m=[];k=k||"";for(let x;x=/^(alt|ctrl|shift)\+/.exec(k);k=k.slice(x[0].length))m.push(x[1]);return[m,k]};      /* "ctrl+" : Ctrl choisi, touche pas encore */
 const ecrireTouche=k=>{const[m,t]=couperTouche(k);return[...m.map(x=>x[0].toUpperCase()+x.slice(1)),nomTouche(t)].join(" + ")};
-const phrase=a=>a.t==="touche"?ecrireTouche(a.k)+" dans "+a.nom:a.t==="appli"?"Lancer "+a.nom:a.t==="site"?"Ouvrir "+a.url:a.t==="son"?"Volume à "+a.v+" %":a.t==="attendre"?"Attendre "+String(a.s).replace(".",",")+" s":a.t==="muet"?VALEURS.muet[a.v]:a.t==="micro"?(a.v==="inverse"?"Couper ou remettre le micro":VALEURS.micro[a.v]):a.t==="chrono"?"Chronomètre : "+VALEURS.chrono[a.v].toLowerCase():VALEURS.musique[a.v];
+const phrase=a=>a.t==="touche"?ecrireTouche(a.k)+" dans "+a.nom:a.t==="appli"?"Lancer "+a.nom:a.t==="site"?"Ouvrir "+a.url:a.t==="son"?"Volume à "+a.v+" %":a.t==="attendre"?"Attendre "+String(a.s).replace(".",",")+" s":a.t==="muet"?VALEURS.muet[a.v]:a.t==="micro"?(a.v==="inverse"?"Couper ou remettre le micro":VALEURS.micro[a.v]):a.t==="obs"||a.t==="pc"?VALEURS[a.t][a.v]:a.t==="chrono"?"Chronomètre : "+VALEURS.chrono[a.v].toLowerCase():VALEURS.musique[a.v];
 const chronos={};try{Object.assign(chronos,JSON.parse(localStorage.getItem("chronos")||"{}"))}catch(e){}
 const dureeW=ms=>{const s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600);return(h?h+":"+String(Math.floor(s%3600/60)).padStart(2,"0"):Math.floor(s/60))+":"+String(s%60).padStart(2,"0")};
 function mesure(w){
@@ -884,7 +986,7 @@ function installerW(d){
   for(const w of mesOutils){$(w.id).remove();if(tuiles[w.id])tuiles[w.id].t.remove();delete tuiles[w.id];delete BLOCS[w.id];delete INFOS[w.id];delete perso[w.id]}
   mesOutils=d.widgets;
   for(const w of mesOutils){perso[w.id]=w;BLOCS[w.id]=w.nom;INFOS[w.id]=["Créé par toi",w.icone];$("droite").append(monterW(w));if(tuiles.son)creerTuile(w.id);if(!choix.ordre.includes(w.id))choix.ordre.push(w.id)}
-  choix.ordre=choix.ordre.filter(b=>!estPerso(b)||perso[b]);for(const k of["caches","demi"])for(const b in choix[k])if(estPerso(b)&&!perso[b])delete choix[k][b];
+  choix.ordre=choix.ordre.filter(b=>!estPerso(b)||perso[b]);choix.jeu=choix.jeu.filter(b=>!estPerso(b)||perso[b]);for(const k of["caches","demi"])for(const b in choix[k])if(estPerso(b)&&!perso[b])delete choix[k][b];
   appliquer(true);rafraichirW();
 }
 async function lireWidgets(){try{installerW(await api("widgets"))}catch(e){if(e.code)throw e}}
@@ -901,7 +1003,7 @@ const MODELES=[["Raccourci clavier en 1 clic","eclair","#b4540a","rien","Appuyer
 let presents=null;
 function dessinerModeles(){
   const l=MODELES.filter(m=>(!m[7]||presents&&presents.includes(m[7]))&&(touchesOk||!JSON.stringify(m[5]()).includes('"touche"')));
-  for(const[ou,pret]of[["modeles",true],["aRemplir",false]])$(ou).replaceChildren(...l.filter(m=>!!m[7]===pret).map(([n,i,c,a,d,f,note])=>{const b=bouton("","modele",()=>editerW({nom:n,icone:i,couleur:c,affiche:a,boutons:f().map(([nom,actions])=>({nom,actions}))},note)),l=document.createElement("i"),t=document.createElement("span"),g=document.createElement("b"),s=document.createElement("small");
+  for(const[ou,pret]of[["modeles",true],["aRemplir",false]])$(ou).replaceChildren(...l.filter(m=>!!m[7]===pret).map(([n,i,c,a,d,f,note])=>{const b=bouton("","modele",()=>editerW(tradW({nom:n,icone:i,couleur:c,affiche:a,...(n==="Mode jeu"?{avec:"jeu"}:{}),boutons:f().map(([nom,actions])=>({nom,actions}))}),note)),l=document.createElement("i"),t=document.createElement("span"),g=document.createElement("b"),s=document.createElement("small");
     l.append(icone(i,26));l.style.background=c;g.textContent=n;s.textContent=d;t.append(g,s);b.append(l,t);return b}));
   $("prets").hidden=!$("modeles").firstChild;
 }
@@ -910,7 +1012,7 @@ const vide=()=>({nom:"",icone:"etoile",couleur:"",affiche:"rien",boutons:[{nom:"
 function montrerW(quoi){fermerBloc();for(const e of["panneau","reglages","ecranApplis","ecranWidgets","ecranCreer","ecranEditer"])$(e).hidden=e!==quoi;scrollTo(0,0)}
 function direW(t){$("editInfo").textContent=t||""}
 function editerW(w,note){
-  brouillon=JSON.parse(JSON.stringify(w));conseil=note||"";direW("");montrerW("ecranEditer");$("editTitre").textContent=w.id?"Modifier le widget":"Nouveau widget";dessinerEdit();
+  brouillon=JSON.parse(JSON.stringify(w));conseil=note||"";direW("");montrerW("ecranEditer");$("editTitre").textContent=w.id?"Modifier le widget":"Nouveau widget";dessinerEdit();dessinerVoix();
 }
 const selectW=(o,v,f,nom)=>{const e=document.createElement("select");e.className="saisie";e.setAttribute("aria-label",nom);for(const k in o)e.append(new Option(o[k],k));if(!(v in o))e.prepend(new Option("Choisir…",""));e.value=v in o?v:"";e.onchange=()=>f(e.value);return e};
 const champW=(v,f,a)=>{const e=document.createElement("input");e.className="saisie";e.autocomplete="off";for(const k in a)e.setAttribute(k,a[k]);e.value=v==null?"":v;e.oninput=()=>f(e.value);return e};
@@ -920,7 +1022,7 @@ function fermerFeuille(){if(ficheVue){ficheVue=santeMsg="";afficherSante()}feuil
 function ouvrirFeuille(titre,remplir){feuilleRetour=document.activeElement;$("feuilleTitre").textContent=titre;$("feuilleCorps").replaceChildren();$("feuille").hidden=false;$("feuille").scrollTop=0;document.body.classList.add("fige");$("feuilleFermer").focus({preventScroll:true});remplir($("feuilleCorps"),++feuilleTour)}
 $("feuilleFermer").onclick=fermerFeuille;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("feuille").hidden)fermerFeuille()});
 const noteF=t=>{const e=document.createElement("p");e.className="doux";e.textContent=t;return e},pris=f=>()=>{f();fermerFeuille();direW("");dessinerEdit()};
-function feuilleCibles(a){ouvrirFeuille("Quelle appli reçoit la touche ?",async(c,moi)=>{
+function feuilleCibles(a,titre){ouvrirFeuille(titre||"Quelle appli reçoit la touche ?",async(c,moi)=>{
   const charger=async()=>{
     c.replaceChildren(noteF("Recherche des applis ouvertes sur le PC…"));let l=null;try{l=await api("cibles",null,15000)}catch(e){if(e.code)return}
     if(moi!==feuilleTour)return;const x=[];if(l)cibles=l;
@@ -950,6 +1052,7 @@ function reglageAction(a){
   if(a.t==="site")return[champW(a.url,v=>a.url=v,{placeholder:"youtube.com",inputmode:"url",autocapitalize:"off","aria-label":"Adresse du site"})];
   if(a.t==="son"||a.t==="attendre"){const k=a.t==="son"?"v":"s",l=document.createElement("label"),u=document.createElement("span");l.className="unite";u.textContent=k==="v"?"%":"secondes";
     l.append(champW(a[k]==null?"":String(a[k]).replace(".",","),v=>{const n=parseFloat(v.replace(",","."));a[k]=isNaN(n)?null:n},{inputmode:"decimal","aria-label":ACTIONS_W[a.t]}),u);return[l]}
+  if(a.t==="obs"){const l=[selectW(VALEURS.obs,a.v,v=>{a.v=v;dessinerEdit()},ACTIONS_W.obs)],s=plus&&plus.obs.vu&&plus.obs.vu.scenes;if(a.v==="scene")l.push(s&&(!a.scene||s.includes(a.scene))?selectW(Object.fromEntries(s.map(x=>[x,x])),a.scene||"",v=>a.scene=v,"Scène"):champW(a.scene,v=>a.scene=v,{placeholder:"Nom exact de la scène dans OBS",maxlength:100,"aria-label":"Scène"}));return l}
   return[selectW(VALEURS[a.t],a.v,v=>a.v=v,ACTIONS_W[a.t])];
 }
 function dessinerEdit(){
@@ -957,6 +1060,9 @@ function dessinerEdit(){
   $("editIcones").replaceChildren(...ICONES_W.map(i=>{const b=bouton("","",()=>{w.icone=i;dessinerEdit()},{role:"radio","aria-checked":i===w.icone,"aria-label":i});b.append(icone(i,24));return b}));
   $("editCouleurs").replaceChildren(...COULEURS_W.map((c,i)=>bouton(c?"":"Aucune",c?"":"auto",()=>{w.couleur=c;dessinerEdit()},{role:"radio","aria-checked":c===w.couleur,"aria-label":c?"Couleur "+i:"Aucune couleur",style:"--c:"+(c||"transparent")})));
   $("editAffiche").replaceChildren(selectW(AFFICHES,w.affiche,v=>w.affiche=v,"Ce que le widget montre"));
+  const quand=!w.avec?"":w.avec==="jeu"?"jeu":"appli";$("editAvec").hidden=!touchesOk;
+  $("avecL").replaceChildren(selectW({"":"Jamais",jeu:"Pendant un jeu",appli:"Quand une appli est devant"},quand,v=>{w.avec=v==="appli"?"?":v;delete w.avec_nom;dessinerEdit()},"Passer en haut tout seul"),
+    ...(quand==="appli"?[boutonChoix("Appli",w.avec==="?"?"":w.avec_nom||w.avec,"Choisir l'appli",()=>feuilleCibles({get exe(){return w.avec},set exe(v){w.avec=v},set nom(v){w.avec_nom=v}},"Pour quelle appli ?"))]:[]));
   $("editBoutons").replaceChildren(...w.boutons.map((b,n)=>{
     const s=document.createElement("section"),t=document.createElement("div"),h=document.createElement("h2");t.className="tete";h.textContent="Bouton "+(n+1);t.append(h);
     if(w.boutons.length>1)t.append(bouton("Retirer","petit",()=>{w.boutons.splice(n,1);dessinerEdit()},{"aria-label":"Retirer le bouton "+(n+1)}));
@@ -984,16 +1090,17 @@ $("editSuppr").onclick=async()=>{
 };
 /* partage : le nom des applis voyage, pas leur emplacement */
 const PREFIXE_W="PANNEAUW1-";
-function codeW(w){const c={nom:w.nom,icone:w.icone,couleur:w.couleur,affiche:w.affiche,boutons:w.boutons.map(b=>({nom:b.nom,actions:b.actions.map(a=>{const x={...a};if(x.t==="appli")delete x.id;return x})}))};
+function codeW(w){const c={nom:w.nom,icone:w.icone,couleur:w.couleur,affiche:w.affiche,...(w.avec?{avec:w.avec,avec_nom:w.avec_nom}:{}),boutons:w.boutons.map(b=>({nom:b.nom,actions:b.actions.map(a=>{const x={...a};if(x.t==="appli")delete x.id;return x})}))};
   return PREFIXE_W+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(c)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 /* accepte un code d'ami, ou la reponse de Claude meme entouree de texte ; rien n'est garde avant « Enregistrer » */
 function lireW(t){
   let c=null;const m=t.replace(/\s/g,"").match(/PANNEAUW1-([\w-]+)/);
-  try{if(m)c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));
+  try{if(m){const b=m[1].length%4===1?m[1].slice(0,-1):m[1],x=new TextDecoder().decode(Uint8Array.from(atob(b.replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0)));c=JSON.parse(x.slice(0,x.lastIndexOf("}")+1))}      /* du texte peut suivre le code */
+
     else{t=t.replace(/[\u201c\u201d]/g,'"').replace(/\u00a0/g," ");c=JSON.parse(t.slice(t.indexOf("{"),t.lastIndexOf("}")+1))}}catch(e){return null}
   if(!c||typeof c!=="object"||!Array.isArray(c.boutons)||!c.boutons.length)return null;
-  const s=(v,n)=>typeof v==="string"?v.slice(0,n):"",r={nom:s(c.nom,30),icone:ICONES_W.includes(c.icone)?c.icone:"etoile",couleur:COULEURS_W.includes(c.couleur)?c.couleur:"",affiche:Object.hasOwn(AFFICHES,c.affiche)?c.affiche:"rien",boutons:[]};
-  for(const b of c.boutons.slice(0,6))r.boutons.push({nom:s(b&&b.nom,20),actions:(b&&Array.isArray(b.actions)?b.actions:[]).slice(0,10).filter(a=>a&&Object.hasOwn(ACTIONS_W,a.t)).map(a=>{const x={t:a.t};for(const k of["k","exe","nom","url"])if(typeof a[k]==="string")x[k]=a[k].slice(0,300);for(const k of["v","s"])if(["string","number"].includes(typeof a[k]))x[k]=a[k];return x})});
+  const s=(v,n)=>typeof v==="string"?v.slice(0,n):"",r={nom:s(c.nom,30),icone:ICONES_W.includes(c.icone)?c.icone:"etoile",couleur:COULEURS_W.includes(c.couleur)?c.couleur:"",affiche:Object.hasOwn(AFFICHES,c.affiche)?c.affiche:"rien",...(s(c.avec,60)?{avec:s(c.avec,60),avec_nom:s(c.avec_nom,40)}:{}),boutons:[]};
+  for(const b of c.boutons.slice(0,6))r.boutons.push({nom:s(b&&b.nom,20),actions:(b&&Array.isArray(b.actions)?b.actions:[]).slice(0,10).filter(a=>a&&Object.hasOwn(ACTIONS_W,a.t)).map(a=>{const x={t:a.t};for(const k of["k","exe","nom","url","scene"])if(typeof a[k]==="string")x[k]=a[k].slice(0,300);for(const k of["v","s"])if(["string","number"].includes(typeof a[k]))x[k]=a[k];return x})});
   return r;
 }
 function copierW(champ,b,fait){champ.focus({preventScroll:true});champ.setSelectionRange(0,champ.value.length);let ok=false;try{ok=document.execCommand("copy")}catch(e){}const n=b.textContent;if(ok){champ.blur();b.textContent=fait;setTimeout(()=>b.textContent=n,2500)}return ok}
@@ -1020,6 +1127,8 @@ ${touchesOk?'{"t":"touche","k":"ctrl+shift+s","exe":"FL64.exe","nom":"FL Studio"
 {"t":"muet","v":"oui"} ou "non" ou "inverse"
 {"t":"micro","v":"oui"} ou "non" ou "inverse" coupe ou remet le micro
 {"t":"musique","v":"pause"} ou "lecture" ou "suivant" ou "precedent"
+{"t":"obs","v":"enregistrer"} ou "arreter" ou "direct" ou "fin_direct" pilote OBS Studio ; {"t":"obs","v":"scene","scene":"nom exact de la scène"}
+{"t":"pc","v":"verrouiller"} ou "veille" ou "eteindre"
 {"t":"attendre","s":0.5} de 0,1 à 20 secondes
 {"t":"chrono","v":"demarrer"} ou "arreter", avec "affiche":"chrono"
 ${l&&touchesOk?"\nApplis ouvertes en ce moment sur mon PC : "+l+".":""}
@@ -1027,7 +1136,7 @@ Utilise les raccourcis par défaut de l'appli. Si tu n'es pas sûr d'un raccourc
 $("versClaude").onclick=()=>{if(!$("souhait").value.trim()){$("claudeInfo").textContent="Écris d'abord ce que tu veux.";$("souhait").focus();return}
   const c=$("demande");c.value=demandeClaude();c.hidden=false;const ok=copierW(c,$("versClaude"),"Demande copiée");c.hidden=ok;$("claudeInfo").textContent=ok?"Ouvre Claude, colle la demande et envoie-la. Copie ensuite sa réponse et colle-la ci-dessous.":"Appuie longtemps sur le texte, puis touche Copier.";$("lienClaude").hidden=false};
 $("creerW").onclick=async()=>{montrerW("ecranCreer");$("importInfo").textContent=$("claudeInfo").textContent="";$("lienClaude").hidden=true;
-  dessinerModeles();api("presences",null,30000).then(l=>{presents=l;dessinerModeles()}).catch(()=>{});
+  dessinerModeles();lireBiblio();api("presences",null,30000).then(l=>{presents=l;dessinerModeles()}).catch(()=>{});
   try{cibles=await api("cibles")}catch(e){}};
 $("deZero").onclick=()=>editerW(vide());$("finCreer").onclick=()=>montrerW("panneau");
 
@@ -1125,7 +1234,7 @@ async function boucle(moi){
   while(moi===tour&&jeton){
     if(!document.hidden){
       try{
-        const d=await api("etat");if(moi!==tour)return;mesures=d;
+        const d=await api("etat");if(moi!==tour)return;mesures=d;suivreDevant(d.devant);
         if(echecs>1)alerte("");echecs=0;
         const t=d.gpu&&d.gpu.temp;
         /* sans temperature lisible (Mac, certains PC), le grand chiffre montre l'utilisation du processeur */
@@ -1136,7 +1245,7 @@ async function boucle(moi){
         const cp=(d.capteurs||[]).filter(c=>!d.gpu||c.nom!==d.gpu.titre);$("capteurs").hidden=!cp.length;
         $("capteurs").replaceChildren(...cp.map(c=>{const e=document.createElement("div"),n=document.createElement("span"),b=document.createElement("b");n.textContent=c.nom;b.textContent=c.temp+" °C";b.style.color=chaleur(c.temp,c.nom==="Processeur"?75:60);e.append(n,b);return e}));
         pct("gpu",d.gpu&&d.gpu.charge);pct("cpu",d.cpu);pct("ram",d.ram);
-        sonOk=!!d.son;$("son").hidden=!sonOk||!!choix.caches.son;if(d.son&&!glisse&&!envoi&&Date.now()>sonJusqua)afficherSon(d.son.volume,d.son.muet);afficherSortie(d.son&&d.son.sortie||"");
+        sonOk=!!d.son;$("son").hidden=!sonOk||!!choix.caches.son;if(d.son&&!glisse&&!envoi&&Date.now()>sonJusqua)afficherSon(d.son.volume,d.son.muet);afficherSortie(d.son&&d.son.sortie||"");$("melange").hidden=!(d.son&&d.son.sortie);
         if(!occupe)afficherMonteur(d.monteur);synchroniser();await lireMusique();if(!applis&&appOk)lireApplis();
         if(!choix.caches.taches&&n++%3===0){taches=await api("taches");afficherTaches();dessinerTuiles()}
         await lireSante();await lirePlus();await suivreVersion(d);

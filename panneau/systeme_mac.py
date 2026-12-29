@@ -63,6 +63,12 @@ class Son:
     def choisir_sortie(self, id_):
         return None
 
+    def volumes(self):                                       # pareil pour le volume d'une seule appli
+        return []
+
+    def regler_appli(self, id_, volume=None, muet=None):
+        return False
+
     def micro(self, muet=None):
         try:
             v = int(osa("input volume of (get volume settings)"))

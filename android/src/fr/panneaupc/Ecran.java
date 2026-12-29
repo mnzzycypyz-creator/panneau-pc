@@ -38,6 +38,16 @@ public class Ecran extends Activity {
         if (image) i.putExtra(Intent.EXTRA_MIME_TYPES, new String[] {"image/*", "video/*"});
         try { startActivityForResult(i, 7); } catch (ActivityNotFoundException x) { choix = null; return false; }
         return true; } });
+    page.setDownloadListener(new DownloadListener() { public void onDownloadStart(String u, String agent, String d, String genre, long n) {      // fichier copie sur le PC
+      if (base == null || !u.startsWith(base)) return;
+      if (Build.VERSION.SDK_INT < 29 && Build.VERSION.SDK_INT >= 23 && checkSelfPermission("android.permission.WRITE_EXTERNAL_STORAGE") != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+        requestPermissions(new String[] {"android.permission.WRITE_EXTERNAL_STORAGE"}, 8); Toast.makeText(Ecran.this, l("Accepte, puis réessaie.", "Allow, then try again."), Toast.LENGTH_LONG).show(); return; }
+      try {
+        String nom = URLUtil.guessFileName(u, d, genre); int i = d == null ? -1 : d.indexOf("filename*=UTF-8''"); if (i >= 0) nom = Uri.decode(d.substring(i + 17)).replaceAll("[\\\\/:*?\"<>|]", "_");
+        android.app.DownloadManager.Request q = new android.app.DownloadManager.Request(Uri.parse(u)); q.setTitle(nom); q.setNotificationVisibility(1); q.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, nom);
+        ((android.app.DownloadManager) getSystemService(DOWNLOAD_SERVICE)).enqueue(q);
+        Toast.makeText(Ecran.this, l("Enregistré dans Téléchargements", "Saved to Downloads"), Toast.LENGTH_LONG).show();
+      } catch (RuntimeException x) { Toast.makeText(Ecran.this, l("Le téléchargement n'a pas marché.", "The download failed."), Toast.LENGTH_LONG).show(); } } });
     fond.addView(page); fond.addView(accueil()); setContentView(fond);
     base = garde().getString("base", null); if (base != null) ouvrir(base); else chercher();
   }

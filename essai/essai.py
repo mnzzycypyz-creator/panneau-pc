@@ -8,4 +8,4 @@ open("ap2.png","wb").write(apercu.faire({"titre":w["nom"],"sous":"4 boutons","co
 print(len(C),len(s["code"]));a=s["code"]
 json.dump([C,a],open("codes.json","w"))
 for i,x in enumerate(({"style":"retro"},{"style":"neon","fond":{"image":"aurore"}},{"style":"clair","couleur":"Rose"})):
-    z=partage.lire_style(partage.ecrire("PANNEAU1-",x));open(f"/tmp/t/ap{i+3}.png","wb").write(apercu.faire({"titre":"Mon bureau du dimanche soir","sous":z["nom"],"couleurs":z["couleurs"],"fond":z["fond_id"],"style":x}))
+    z=partage.lire_style(partage.ecrire("PANNEAU1-",x));open(f"ap{i+3}.png","wb").write(apercu.faire({"titre":"Mon bureau du dimanche soir","sous":z["nom"],"couleurs":z["couleurs"],"fond":z["fond_id"],"style":x}))

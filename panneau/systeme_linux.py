@@ -96,6 +96,30 @@ class Son:
             log.info("micro : %s", e)
         return None
 
+    def volumes(self):
+        if not shutil.which("pactl"):
+            return []
+        out = {}
+        with self.verrou:
+            l = json.loads(cmd("pactl", "-f", "json", "list", "sink-inputs") or "[]")
+        for f in l:
+            p, v = f.get("properties", {}), [int(c["value_percent"].strip(" %")) for c in (f.get("volume") or {}).values()]
+            b = p.get("application.process.binary") or p.get("application.name")
+            if b and v:
+                x = out.setdefault(b.lower(), {"id": b.lower(), "nom": str(p.get("application.name") or b)[:40], "volume": 0, "muet": True, "joue": False, "n": []})
+                x["volume"], x["muet"], x["joue"] = max(x["volume"], min(100, max(v))), x["muet"] and bool(f.get("mute")), x["joue"] or not f.get("corked")
+                x["n"].append(f["index"])
+        return sorted(out.values(), key=lambda x: (not x["joue"], x["nom"].lower()))
+
+    def regler_appli(self, id_, volume=None, muet=None):
+        n = next((x["n"] for x in self.volumes() if x["id"] == id_), [])
+        for i in n:
+            if volume is not None:
+                cmd("pactl", "set-sink-input-volume", str(i), "%d%%" % round(volume))
+        if muet is not None:
+            self.couper(n, muet)
+        return bool(n)
+
     # ---- une seule appli
     @staticmethod
     def flux():

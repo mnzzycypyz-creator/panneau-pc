@@ -32,18 +32,20 @@ import urllib.error
 import urllib.request
 import webbrowser
 import zlib
-from urllib.parse import parse_qs, unquote, urlsplit
+from urllib.parse import parse_qs, quote, unquote, urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import psutil
 
+import obs
 import plus
 import sante
+import services
 import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.5.0"
+VERSION = "1.6.0"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
 DISCORD = "https://discord.gg/ZUhQXygQrT"                            # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
@@ -119,6 +121,8 @@ class Son:
 
     def __init__(self):
         self.demo = {"volume": 42, "muet": False}
+        self.nommer = lambda exe, pid: os.path.splitext(exe)[0]             # remplace par le vrai nom de l'appli
+        self.demo_applis = [{"id": a, "nom": n, "volume": v, "muet": False, "joue": j} for a, n, v, j in (("rallye.exe", "Turbo Rallye", 100, True), ("discord.exe", "Discord", 80, True), ("spotify.exe", "Spotify", 45, True), ("chrome.exe", "Google Chrome", 100, False))]
         self.demo_micro, self.demo_sortie, self.micros_muets, self.nom_sortie = False, "casque", set(), (-1e9, None)
         self.fil = concurrent.futures.ThreadPoolExecutor(1, initializer=self._init)
 
@@ -252,8 +256,8 @@ class Son:
 
     # ---- son d'une seule appli (comme le melangeur de volume de Windows)
     @staticmethod
-    def _applis():
-        """[(programme, commande du son)] sur TOUTES les sorties audio : une appli peut jouer ailleurs que sur la sortie par defaut."""
+    def _sessions():
+        """[(programme, commande du son, numero du programme, etat)] sur TOUTES les sorties audio : une appli peut jouer ailleurs que sur la sortie par defaut."""
         import comtypes
         from pycaw.api.audioclient import ISimpleAudioVolume
         from pycaw.api.audiopolicy import IAudioSessionControl2, IAudioSessionManager2
@@ -268,13 +272,48 @@ class Son:
                 for j in range(liste.GetCount()):
                     c = liste.GetSession(j)
                     try:
-                        nom = psutil.Process(c.QueryInterface(IAudioSessionControl2).GetProcessId()).name()
-                        out.append((nom, c.QueryInterface(ISimpleAudioVolume)))
+                        pid = c.QueryInterface(IAudioSessionControl2).GetProcessId()
+                        out.append((psutil.Process(pid).name(), c.QueryInterface(ISimpleAudioVolume), pid, c.GetState()))
                     except (psutil.Error, comtypes.COMError, ValueError):
                         pass
             except comtypes.COMError:
                 pass
         return out
+
+    def _applis(self):
+        return [(n, v) for n, v, _, _ in self._sessions()]
+
+    def _volumes(self):
+        if DEMO:
+            return [dict(x) for x in self.demo_applis]
+        out = {}
+        for exe, v, pid, etat in self._sessions():
+            if not pid or etat == 2:                                       # sons de Windows, ou appli fermee
+                continue
+            x = out.setdefault(exe.lower(), {"id": exe.lower(), "nom": self.nommer(exe, pid)[:40], "volume": 0, "muet": True, "joue": False})
+            x["volume"], x["muet"], x["joue"] = max(x["volume"], round(v.GetMasterVolume() * 100)), x["muet"] and bool(v.GetMute()), x["joue"] or etat == 1
+        return sorted(out.values(), key=lambda x: (not x["joue"], x["nom"].lower()))
+
+    def volumes(self):
+        """Les applis qui ont un son, celles qu'on entend d'abord."""
+        return self.fil.submit(self._volumes).result(6)
+
+    def _regler_appli(self, id_, volume, muet):
+        if DEMO:
+            l = [x for x in self.demo_applis if x["id"] == id_]
+            for x in l:
+                x.update({k: v for k, v in (("volume", volume), ("muet", muet)) if v is not None})
+            return bool(l)
+        l = [v for exe, v, pid, etat in self._sessions() if pid and etat != 2 and exe.lower() == id_]
+        for v in l:
+            if volume is not None:
+                v.SetMasterVolume(volume / 100.0, None)
+            if muet is not None:
+                v.SetMute(1 if muet else 0, None)
+        return bool(l)
+
+    def regler_appli(self, id_, volume=None, muet=None):
+        return self.fil.submit(self._regler_appli, id_, volume, muet).result(6)
 
     def _muets(self):
         r = {}
@@ -1501,6 +1540,11 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, a.page_pc(), "text/html; charset=utf-8")
         if chemin == "/pc/etat":
             return self.repondre(200, a.etat_pc()) if self.du_pc() else self.repondre(403, {"erreur": "acces refuse"})
+        if chemin.startswith("/v/"):                                       # commande vocale : l'adresse secrete tient lieu de cle, pour un seul bouton
+            code, t = a.voix.lancer(chemin[3:])
+            return self.repondre(code, t.encode(), "text/plain; charset=utf-8")
+        if chemin.startswith("/f/"):
+            return self.fichier(chemin[3:])
         if not chemin.startswith("/api/"):
             return self.repondre(404, {"erreur": "introuvable"})
         if not a.acces.valide(self.headers.get("Authorization")):
@@ -1512,7 +1556,7 @@ class Requete(BaseHTTPRequestHandler):
                 log.warning("%s", e)
                 monteur = None
             return self.repondre(200, {"son": a.son.lire(), "gpu": a.mesures.gpu(), "capteurs": a.capteurs.lire(), "cpu": round(psutil.cpu_percent(None)),
-                                       "ram": round(psutil.virtual_memory().percent), "monteur": monteur, "version": VERSION, "nouvelle": a.maj.etat()["nouvelle"]})
+                                       "ram": round(psutil.virtual_memory().percent), "monteur": monteur, "version": VERSION, "nouvelle": a.maj.etat()["nouvelle"], "devant": a.devant.etat()})
         if chemin == "/api/aide":
             return self.repondre(200, {"lien": a.annonces.discord, "infos": infos_bug()})
         if chemin == "/api/banniere":
@@ -1531,7 +1575,13 @@ class Requete(BaseHTTPRequestHandler):
         if chemin == "/api/catalogue":
             return self.repondre(200, a.applis.catalogue())
         if chemin == "/api/plus":
-            return self.repondre(200, {"micro": a.son.micro(), "envois": a.envois.etat(), "parties": a.parties.etat(), "pointeur": a.pointeur.etat()})
+            return self.repondre(200, {"micro": a.son.micro(), "envois": a.envois.etat(), "parties": a.parties.etat(), "pointeur": a.pointeur.etat(), "obs": a.obs.etat(), "arret": a.arret.etat()})
+        if chemin == "/api/volumes":
+            return self.repondre(200, a.son.volumes())
+        if chemin == "/api/voix":
+            return self.repondre(200, a.voix.liste())
+        if chemin == "/api/bibliotheque":
+            return self.repondre(200, a.biblio.liste())
         if chemin == "/api/maj":
             return self.repondre(200, a.maj.etat())
         if chemin == "/api/sorties":
@@ -1547,6 +1597,27 @@ class Requete(BaseHTTPRequestHandler):
         if chemin == "/api/cibles":
             return self.repondre(200, a.widgets.cibles())
         self.repondre(404, {"erreur": "introuvable"})
+
+    def fichier(self, ticket):
+        """Un fichier copie sur le PC. Seules les images s'affichent ; tout le reste se telecharge."""
+        d = self.app.vers.donner(ticket)
+        if not d:
+            return self.repondre(404, "Ce lien n'est plus valable. Demande à nouveau le fichier dans le panneau.".encode(), "text/plain; charset=utf-8")
+        nom, genre, taille, flux = d
+        voir = "voir=1" in self.path and genre in ("image/png", "image/jpeg", "image/gif", "image/webp")
+        with flux:
+            self.send_response(200)
+            for k, v in (("Content-Type", genre if voir else "application/octet-stream" if genre.startswith("text/html") or "svg" in genre else genre), ("Content-Length", str(taille)), ("Cache-Control", "no-store"),
+                         ("X-Content-Type-Options", "nosniff"), ("Content-Security-Policy", "default-src 'none'; sandbox"), ("Content-Disposition", ("inline" if voir else "attachment") + "; filename*=UTF-8''" + quote(nom, safe=""))):
+                self.send_header(k, v)
+            self.end_headers()
+            while taille > 0:
+                b = flux.read(min(taille, 262144))
+                if not b:
+                    self.close_connection = True
+                    break
+                self.wfile.write(b)
+                taille -= len(b)
 
     def post(self, chemin):
         a = self.app
@@ -1578,6 +1649,22 @@ class Requete(BaseHTTPRequestHandler):
         if chemin == "/api/sorties":
             l = a.son.choisir_sortie(d.get("id"))
             return self.repondre(200, l) if l else self.repondre(404, {"erreur": "Cet appareil n'est plus branché."})
+        if chemin == "/api/volumes":
+            v, m = d.get("volume"), d.get("muet")
+            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 100) or m not in (None, True, False) or not isinstance(d.get("id"), str):
+                return self.repondre(400, {"erreur": "volume invalide"})
+            return self.repondre(200, {"ok": True}) if a.son.regler_appli(d["id"], v, m) else self.repondre(404, {"erreur": "Cette appli n'a plus de son."})
+        if chemin == "/api/copie":
+            r = a.vers.prendre()
+            return self.repondre(404 if "erreur" in r else 200, r)
+        if chemin == "/api/arret":
+            return self.repondre(200, a.arret.etat()) if a.arret.demander(d.get("quoi"), d.get("minutes", 0)) else self.repondre(400, {"erreur": "action inconnue"})
+        if chemin == "/api/obs":
+            e = a.obs.agir(d.get("action"), d.get("scene"))
+            return self.repondre(400, {"erreur": e}) if e else self.repondre(200, a.obs.etat())
+        if chemin == "/api/voix":
+            r = a.voix.regler(d.get("id"), d.get("bouton"), d.get("creer") is True)
+            return self.repondre(200, r) if r else self.repondre(404, {"erreur": "Ce bouton n'existe plus."})
         if chemin == "/api/micro":
             if d.get("muet") not in (True, False):
                 return self.repondre(400, {"erreur": "action inconnue"})
@@ -1662,6 +1749,11 @@ class Panneau:
         self.envois = plus.Envois(os.path.join(tempfile.gettempdir(), "panneau-envois") if DEMO else None, DEMO)
         self.parties = plus.Parties(self, os.path.join(DONNEES, "parties.json"), ecrire_json, DEMO)
         self.pointeur = plus.Pointeur(r, lambda: ecrire_json(os.path.join(DONNEES, "reglages.json"), r), DEMO)
+        garder = lambda: ecrire_json(os.path.join(DONNEES, "reglages.json"), r)  # noqa: E731
+        self.son.nommer = self.mesures._nom
+        self.obs, self.arret, self.vers = obs.Obs(r, garder, DEMO), services.Arret(DEMO), services.VersTelephone(DEMO)
+        self.voix, self.devant = services.Voix(r, garder, self), services.Devant(DEMO)
+        self.biblio = services.Bibliotheque(DEPOT, os.path.join(ICI, "web", "bibliotheque.json"), DEMO)
         self.musique, self.applis, self.logos = (SYS or sys.modules[__name__]).Musique(self.son), Applis(), Logos()
 
     def page_pc(self):
@@ -1675,18 +1767,20 @@ class Panneau:
 
     def etat_pc(self):
         e = {"code": self.r["code"][:3] + " " + self.r["code"][3:], "url": "http://%s:%d/" % (adresse_locale(), self.r["port"]), "nouvelle": self.annonces.version,
-             "page": "https://github.com/%s/releases/latest" % DEPOT, "discord": self.annonces.discord, "infos": infos_bug(), "pointeur": self.pointeur.etat(), "maj": self.maj.etat()}
+             "page": "https://github.com/%s/releases/latest" % DEPOT, "discord": self.annonces.discord, "infos": infos_bug(), "pointeur": self.pointeur.etat(), "maj": self.maj.etat(), "obs": self.obs.etat()}
         if APPLI and WINDOWS:
             e.update(auto=demarre_avec_windows(), capteurs=self.capteurs.lire() or [], essais=self.essais and self.essais())
         return e
 
     def action_pc(self, action, valeur):
         if action == "code":                                         # deconnecte tous les telephones
-            self.r.update(code="%06d" % secrets.randbelow(10 ** 6), secret=secrets.token_hex(32))
+            self.r.update(code="%06d" % secrets.randbelow(10 ** 6), secret=secrets.token_hex(32), voix=[])
             ecrire_json(os.path.join(DONNEES, "reglages.json"), self.r)
             self.acces = Acces(self.r)
         elif action == "pointeur":
             self.pointeur.regler(valeur is True)
+        elif action == "obs":
+            self.obs.regler(valeur is True)
         elif action == "maj":
             self.maj.lancer(fenetre=True)
         elif action == "chercher_maj":

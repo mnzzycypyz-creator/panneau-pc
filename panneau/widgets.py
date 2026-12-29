@@ -132,6 +132,11 @@ def verifier(d, trouver, touches=True):
         raise Refus("Ce widget est illisible.")
     w = {"nom": texte(d.get("nom"), 30, "le nom du widget"), "icone": d.get("icone") if d.get("icone") in ICONES else "etoile",
          "couleur": d.get("couleur") if d.get("couleur") in COULEURS else "", "affiche": d.get("affiche") if d.get("affiche") in AFFICHES else "rien", "boutons": []}
+    avec = d.get("avec") if isinstance(d.get("avec"), str) else ""         # "" , "jeu", ou le programme qui fait passer ce widget en haut
+    if avec == "jeu" or re.fullmatch(r"[^\\/:*?\"<>|\x00-\x1f]{1,60}", avec):
+        w["avec"] = avec
+        if avec != "jeu":
+            w["avec_nom"] = str(d.get("avec_nom") or os.path.splitext(avec)[0])[:40]
     boutons = d.get("boutons")
     if not isinstance(boutons, list) or not boutons:
         raise Refus("Ajoute au moins un bouton.")
@@ -174,6 +179,12 @@ def verifier(d, trouver, touches=True):
                 actions.append({"t": t, "v": a["v"]})
             elif t == "chrono" and a.get("v") in ("demarrer", "arreter"):
                 actions.append({"t": t, "v": a["v"]})
+            elif t == "pc" and a.get("v") in ("verrouiller", "veille", "eteindre"):
+                actions.append({"t": t, "v": a["v"]})
+            elif t == "obs" and a.get("v") in ("enregistrer", "arreter", "direct", "fin_direct"):
+                actions.append({"t": t, "v": a["v"]})
+            elif t == "obs" and a.get("v") == "scene":
+                actions.append({"t": t, "v": "scene", "scene": texte(a.get("scene"), 100, "le nom de la scène")})
             elif t == "attendre":
                 v = a.get("s")
                 if isinstance(v, bool) or not isinstance(v, (int, float)) or not 0.1 <= v <= 20:
@@ -460,6 +471,12 @@ class Widgets:
                 os.startfile(a["url"])
             else:
                 webbrowser.open(a["url"])
+        elif t == "pc":
+            p.arret.demander(a["v"])
+        elif t == "obs":
+            e = p.obs.agir(a["v"], a.get("scene"))
+            if e:
+                raise Refus(e)
         elif t == "son":
             p.son.regler(a["v"], False)
         elif t == "muet":

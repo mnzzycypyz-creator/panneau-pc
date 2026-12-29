@@ -35,6 +35,13 @@ There's nothing to download on the phone: the panel opens in the browser. An exp
 - **My game sessions**: length, temperatures and graphics card usage while you play (Windows).
 - **Send to PC**: photos, videos, files, links and text.
 - **Mouse and keyboard**: your phone becomes a touchpad (Windows, must be turned on from the PC).
+- **Volume per app**: turn down the game without turning down Discord or your music (Windows and Linux).
+- **From PC to phone**: get the text, picture or files you copied on the PC.
+- **OBS**: change scenes, start a recording or a stream (must be turned on from the PC).
+- **Turn off the PC**: lock, sleep, restart or shut down, now or later.
+- **A panel that adapts**: during a game, or when an app you chose is in front, the right widgets move to the top (Windows).
+- **Voice command**: run a button with "Hey Siri" through the iPhone's Shortcuts app.
+- **Library**: ready-made widgets to add, and other people's on Discord.
 - **Your own widgets**: buttons that chain several actions.
 - **Designs**: four styles, or your own, to share with a code.
 - **One-tap update** (Windows, from version 1.5.0).
@@ -63,6 +70,9 @@ Join the [Panneau PC Discord](https://discord.gg/ZUhQXygQrT) (in French, but Eng
 - The phone talks directly to the PC on your network. Nothing goes through a server.
 - A 6-digit code protects access. You can change it at any time.
 - Once a day, the program reads `annonce.json` on this GitHub page to know if a new version exists. It sends nothing about you.
+- The panel reads what's copied on the PC only when you ask. Text protected by a password manager isn't sent, and a file's link expires after ten minutes.
+- Each voice command has a secret address that runs a single button. You can delete it in the widget, and changing the panel's code deletes them all.
+- The OBS password is read from OBS's own settings when connecting. The panel doesn't keep it.
 - Mouse and keyboard control is off by default. Turn it on only if you trust the connected phones: they'll be able to do anything on the PC. Don't type passwords with it, since text travels over your Wi-Fi unencrypted.
 - Only use the panel on a network you trust, like your home network.
 

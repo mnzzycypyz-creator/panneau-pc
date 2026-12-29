@@ -30,6 +30,7 @@ dialog{background:#222736;color:inherit;border:0;border-radius:20px;padding:26px
 <div class="ligne"><div>Mise à jour<p class="doux" id="majT" role="status">Version {{VERSION}}</p></div><button id="majB">Chercher</button></div>
 <div class="ligne"><div>Langue</div><div class="deux"><button id="fr">Français</button><button id="en">English</button></div></div>
 <div class="ligne"><div>Vérifier que tout marche<p class="doux" id="bilan" role="status">Essaie chaque fonction en une minute environ.</p></div><button id="essayer">Vérifier</button></div>
+</section><section class="lignes" id="ligneObs" hidden><div class="ligne"><div><label for="obs">Piloter OBS depuis le téléphone</label><p class="doux" id="obsT" role="status"></p></div><input class="bascule" type="checkbox" role="switch" id="obs"></div>
 </section><p class="doux">Panneau PC {{VERSION}}<span id="nouvelle" hidden>. La version <b></b> est sortie : <a target="_blank" rel="noopener noreferrer">la télécharger</a></span></p><p class="doux" id="bug" hidden>Un problème ? <a id="discord" target="_blank" rel="noopener noreferrer">Signaler un bug sur Discord</a><button id="infos" style="margin-left:14px">Copier les infos</button></p></main>
 <dialog id="dcode"><h2>Changer le code ?</h2><p>Tous les téléphones reliés seront déconnectés. Il faudra taper le nouveau code sur chacun.</p><div style="margin-top:22px"><button data-non>Annuler</button><button class="fort" data-oui>Changer le code</button></div></dialog>
 <dialog id="dcapteurs"><h2>Lire la carte mère</h2><p>Windows ne donne pas cette température. Le panneau installe LibreHardwareMonitor, un logiciel gratuit, avec son pilote PawnIO.</p>
@@ -43,6 +44,7 @@ function montrer(e){
   if(e.nouvelle){$("nouvelle").hidden=false;$("nouvelle").querySelector("b").textContent=e.nouvelle;$("nouvelle").querySelector("a").href=e.page}
   $("bug").hidden=!e.discord;if(e.discord)$("discord").href=e.discord;
   $("infos").onclick=async()=>{try{await navigator.clipboard.writeText(e.infos);$("infos").textContent="Infos copiées"}catch(x){$("infos").textContent=e.infos}setTimeout(()=>$("infos").textContent="Copier les infos",4000)};
+  const o=e.obs;$("ligneObs").hidden=!o.possible;$("obs").checked=o.relie;$("obsT").textContent=!o.relie?"Change de scène, lance un enregistrement ou un direct.":o.vu?"OBS est relié.":o.message||"Connexion à OBS…";
   if(!APPLI)return;
   $("auto").checked=e.auto;$("pointeur").checked=e.pointeur.ouvert;const m=e.maj;enMaj=!!m.cours;$("majB").disabled=enMaj;$("majB").textContent=m.nouvelle?"Mettre à jour":"Chercher";$("majB").dataset.a=m.nouvelle?"maj":"chercher_maj";
   $("majT").textContent=m.cours==="installe"?"Installation. Cette fenêtre va se fermer, puis se rouvrir.":m.cours?"Téléchargement : "+m.fait+" %":m.message||(m.nouvelle?"La version "+m.nouvelle+" est sortie. Tes réglages sont gardés.":"Version "+m.version);
@@ -52,6 +54,7 @@ function montrer(e){
 }
 async function agir(c){try{montrer(await demander(c))}catch(e){$("bilan").textContent="Le panneau ne répond pas. Réessaie."}}
 $("appli").hidden=!APPLI;$("retirer").onclick=()=>agir({action:"capteurs",valeur:"retirer"});$("auto").onchange=e=>agir({action:"auto",valeur:e.target.checked});$("essayer").onclick=()=>agir({action:"essayer"});for(const k of["fr","en"]){$(k).onclick=()=>changerLangue(k);if(LANGUE===k)$(k).className="fort"}$("pointeur").onchange=e=>agir({action:"pointeur",valeur:e.target.checked});$("majB").onclick=()=>agir({action:$("majB").dataset.a||"chercher_maj"});
+$("obs").onchange=e=>agir({action:"obs",valeur:e.target.checked});
 for(const[b,d,a]of[["changer","dcode","code"],["capteurs","dcapteurs","capteurs"]]){$(b).onclick=()=>$(d).showModal();$(d).querySelector("[data-non]").onclick=()=>$(d).close();$(d).querySelector("[data-oui]").onclick=()=>{$(d).close();agir({action:a})}}
 (async()=>{for(;;){if(!document.hidden)try{montrer(await demander())}catch(e){}await new Promise(r=>setTimeout(r,enMaj?700:enCours?1500:4000))}})();
 </script></html>

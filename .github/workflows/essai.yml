@@ -1,0 +1,13 @@
+name: Essai apercu
+on: {push: {branches: ["essai-*"]}}
+permissions: {contents: read}
+jobs:
+  apercu:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - run: python essai/essai.py
+        env: {PYTHONIOENCODING: utf-8, PYTHONUTF8: "1"}
+      - uses: actions/upload-artifact@v5
+        with: {name: images, path: "ap*.png"}

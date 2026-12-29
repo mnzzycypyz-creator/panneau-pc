@@ -293,7 +293,12 @@ html[data-style=retro] .actions button,html[data-effet=relief] .actions button{b
 #banniere button{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--doux)}
 body.avecBanniere{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 @media(max-width:360px){#chaleur{grid-template-columns:minmax(0,1fr) 112px;gap:8px}.charges{width:112px}.charge{font-size:12px}.charge b{white-space:nowrap}#temp{font-size:min(var(--taille,88px),68px)}#capteurs{grid-template-columns:1fr}}
+/* fond d'ecran : une seule image fixe derriere tout, un voile pour que le texte reste lisible */
+#fondE{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}#fondE i,#fondE b{position:absolute;display:block}#fondE i{inset:calc(var(--flouF,0px)*-2);background:center/cover no-repeat;filter:blur(var(--flouF,0px))}#fondE b{inset:0;background:var(--fond);opacity:var(--voileF,.35)}
+html.avecFond section:not(.ouvert):not(#feuille section){background:color-mix(in srgb,var(--carte) var(--blocsF,85%),transparent)}html.avecFond body::before{background:#0007}html.avecFond :is(#barre,#barre2,#ecranWidgets>.tete,#ecranApplis>.tete,#ecranCreer>.tete,#ecranEditer>.tete) h1{text-shadow:0 0 14px var(--fond),0 0 4px var(--fond)}
+#fonds{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}#fonds button{height:84px;border-radius:14px;background:var(--creux) center/cover;display:flex;align-items:flex-end;padding:8px 10px;font-weight:600;font-size:14px;text-align:left;overflow:hidden}#fonds button.img{color:#fff;text-shadow:0 1px 5px #000,0 0 2px #000}#fonds [aria-checked=true]{outline:3px solid var(--choisi,var(--bleu));outline-offset:2px}#fondInfo{margin:10px 0 0}
 </style></head><body>
+<div id="fondE" aria-hidden="true" hidden><i></i><b></b></div>
 <div id="alerte" role="alert" hidden></div>
 <form id="verrou" hidden><h1>Code du panneau</h1><div class="doux">Il est affiché sur la page ouverte par le panneau sur ton PC.</div>
 <input id="code" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Code à 6 chiffres"><div id="faux" role="status"></div></form>
@@ -330,6 +335,7 @@ body.avecBanniere{padding-bottom:calc(env(safe-area-inset-bottom) + 84px)}
 <input class="saisie" id="nomDesign" maxlength="24" placeholder="Nom du design" autocomplete="off" aria-label="Nom du design"><button type="button" class="plein" id="enregistrer">Enregistrer le design actuel</button><p id="designInfo" class="doux" role="status"></p></section>
 <section id="perso" hidden><h2>Mon design</h2><div id="editeur"></div><p id="lisible" role="status" hidden></p><button type="button" id="effacer">Effacer mon design</button></section>
 <section id="blocCouleur"><h2>Couleur</h2><div id="couleurs" role="radiogroup" aria-label="Couleur"></div></section>
+<section id="fondR"><h2>Fond d'écran</h2><div id="fonds" role="radiogroup" aria-label="Fond d'écran"></div><input type="file" id="fondF" accept="image/*" hidden><div id="fondEd"></div><p id="fondInfo" class="doux" role="status"></p></section>
 <section><h2>Mes widgets</h2><div id="blocs"></div><button type="button" class="plein" id="ajouter">Ajouter des widgets</button></section>
 <section id="jeuR" hidden><h2>Pendant un jeu</h2><p class="doux">Choisis ce qui passe en haut tout seul quand tu lances un jeu. Tout reprend sa place quand tu le fermes.</p><div class="choixListe" id="jeuBlocs"></div></section>
 <section id="partage"><h2>Partager</h2><p class="doux">Le code contient ton style, tes couleurs et ta disposition. Il ne contient ni ton code d'accès ni la liste de tes applis.</p>
@@ -390,8 +396,11 @@ function lirePerso(c){
 }
 const COULEURS={Bleu:["#2f6fed","#fff"],Vert:["#1f9d63","#fff"],Orange:["#ff9f1c","#231500"],Rose:["#ff5fa2","#2b0416"],Violet:["#8b5cf6","#fff"],Rouge:["#d93a34","#fff"]};
 /* meme verification pour les reglages gardes ici et pour le code d'un ami : tout ce qui n'est pas connu est ignore */
+const FONDS={aurore:["Aurore","radial-gradient(90% 60% at 15% 10%,#2dd4a7,transparent),radial-gradient(80% 60% at 90% 30%,#5b6bff,transparent),radial-gradient(90% 70% at 50% 100%,#b04bd8,transparent),#0c1430"],braise:["Braise","radial-gradient(90% 60% at 85% 5%,#ffb347,transparent),radial-gradient(100% 70% at 10% 60%,#e2413b,transparent),radial-gradient(80% 60% at 90% 100%,#7a1f5c,transparent),#2a0d1a"],
+ ocean:["Océan","radial-gradient(100% 60% at 50% 0,#7fe0ea,transparent),radial-gradient(90% 70% at 0 70%,#1f7fc4,transparent),#062a4a"],sable:["Sable","radial-gradient(100% 60% at 20% 0,#fff1d6,transparent),radial-gradient(90% 60% at 100% 60%,#eda98a,transparent),#cfa98f"]};
+function lireFond(f){f=f&&typeof f==="object"?f:{};const n=(v,a,b,d)=>v>=a&&v<=b?+v:d;return{image:f.image==="photo"||Object.hasOwn(FONDS,f.image)?f.image:"",voile:n(f.voile,0,80,35),flou:n(f.flou,0,24,0),blocs:n(f.blocs,0,45,15)}}
 function lireChoix(c){
-  c=c&&typeof c==="object"?c:{};const r={style:"sobre",couleur:"",ordre:Object.keys(BLOCS),caches:{},demi:{},perso:lirePerso(c.perso),jeu:[]};
+  c=c&&typeof c==="object"?c:{};const r={style:"sobre",couleur:"",ordre:Object.keys(BLOCS),caches:{},demi:{},perso:lirePerso(c.perso),jeu:[],fond:lireFond(c.fond)};
   if(Object.hasOwn(STYLES,c.style)||c.style==="perso"&&r.perso)r.style=c.style;if(Object.hasOwn(COULEURS,c.couleur))r.couleur=c.couleur;
   for(const k of["caches","demi"])for(const b of[...Object.keys(BLOCS),...Object.keys(c[k]||{}).filter(b=>/^w[0-9a-f]{8}$/.test(b))])if(c[k]&&c[k][b]===true)r[k][b]=true;
   if(Array.isArray(c.ordre))r.ordre=[...new Set([...c.ordre.filter(b=>typeof b==="string"&&(Object.hasOwn(BLOCS,b)||/^w[0-9a-f]{8}$/.test(b))),...r.ordre])];
@@ -411,10 +420,30 @@ function appliquer(garder){
   choix.ordre.forEach((b,i)=>{const e=$(b);if(!e)return;const h=haut.indexOf(b);e.style.order=h<0?i:h-100;e.classList.toggle("demi",!!choix.demi[b]);if(estPerso(b))e.hidden=!!choix.caches[b]});
   $("chaleur").hidden=!!choix.caches.chaleur;$("taches").hidden=!!choix.caches.taches;$("sante").hidden=!!choix.caches.sante;for(const b of RECENTS)$(b).hidden=!dispo(b)||!!choix.caches[b];$("son").hidden=!sonOk||!!choix.caches.son;$("monteur").hidden=!dernier||!!choix.caches.monteur;
   $("musique").hidden=!musOk||!!choix.caches.musique;$("applis").hidden=!appOk||!!choix.caches.applis;$("panneau").classList.toggle("seul",$("taches").hidden&&$("applis").hidden&&$("sante").hidden&&$("parties").hidden&&$("pointeur").hidden&&mesOutils.every(w=>choix.caches[w.id]));
-  synchroniser();
+  poserFond();synchroniser();
   if(garder)try{localStorage.setItem("reglages",JSON.stringify(choix))}catch(e){}
 }
 function bouton(texte,classe,clic,attr={}){const b=document.createElement("button");b.type="button";b.textContent=texte;b.className=classe;b.onclick=clic;for(const k in attr)b.setAttribute(k,attr[k]);return b}
+/* la photo reste sur ce telephone : ni le PC ni le code de partage ne la recoivent */
+let photoF="";try{photoF=localStorage.getItem("fond")||""}catch(e){}if(!/^data:image\/jpeg;base64,[\w+/=]+$/.test(photoF))photoF="";
+let fondVu="";
+function poserFond(){
+  const f=choix.fond,r=$("fondE").style,im=f.image==="photo"?photoF&&'url("'+photoF+'")':f.image?FONDS[f.image][1]:"";document.documentElement.classList.toggle("avecFond",!!im);$("fondE").hidden=!im;
+  if(fondVu!==im){fondVu=im;$("fondE").firstChild.style.background=im?(f.image==="photo"?im+" center/cover no-repeat":im):""}
+  const h=document.documentElement.style;r.setProperty("--voileF",f.voile/100);r.setProperty("--flouF",f.flou+"px");h.setProperty("--blocsF",100-f.blocs+"%")}
+/* reduite avant d'etre gardee : une photo d'iPhone pese trop lourd telle quelle */
+function reduire(f){return new Promise((ok,non)=>{const u=URL.createObjectURL(f),i=new Image();i.onerror=()=>{URL.revokeObjectURL(u);non(Error("Cette image n'est pas lisible. Choisis-en une autre."))};
+  i.onload=()=>{const e=Math.min(1,1600/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(i.naturalWidth*e));c.height=Math.max(1,Math.round(i.naturalHeight*e));const x=c.getContext("2d");x.fillStyle="#000";x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    let q=.82,d=c.toDataURL("image/jpeg",q);while(d.length>1.5e6&&q>.4)d=c.toDataURL("image/jpeg",q-=.14);ok(d)};i.src=u})}
+$("fondF").onchange=async()=>{const f=$("fondF").files[0];$("fondF").value="";if(!f)return;$("fondInfo").textContent="Préparation…";
+  try{const d=await reduire(f);try{localStorage.setItem("fond",d)}catch(e){throw Error("La photo n'a pas pu être gardée sur ce téléphone.")}photoF=d;choix.fond.image="photo";$("fondInfo").textContent="";appliquer(true);dessinerReglages()}catch(e){$("fondInfo").textContent=e.message}};
+function dessinerFond(){
+  const f=choix.fond,mettre=k=>()=>{f.image=k;$("fondInfo").textContent="";appliquer(true);dessinerReglages()},t=(n,k,im)=>bouton(n,im?"img":"",k==="photo"&&!photoF?()=>$("fondF").click():mettre(k),{role:"radio","aria-checked":f.image===k,style:im?"background:"+im:""});
+  const p=t(photoF?"Ma photo":"Choisir une photo","photo","");if(photoF){p.className="img";p.style.background='url("'+photoF+'") center/cover'}
+  $("fonds").replaceChildren(t("Aucun","",""),p,...Object.entries(FONDS).map(([k,[n,im]])=>t(n,k,im)));
+  const r=(nom,k,max)=>{const l=elt("label",null,"ligne"),e=elt("input");for(const[a,b]of Object.entries({type:"range",min:0,max,value:f[k]}))e.setAttribute(a,b);e.oninput=()=>{f[k]=+e.value;appliquer(true);$("monCode").value=codeDesign()};l.append(elt("span",nom),e);return l};
+  $("fondEd").replaceChildren(...(f.image?[r("Adoucir le fond","voile",80),r("Flou","flou",24),r("Blocs transparents","blocs",45)]:[]),...(photoF?[bouton("Changer de photo","plein calme",()=>$("fondF").click()),bouton("Supprimer la photo","plein calme",()=>{photoF="";try{localStorage.removeItem("fond")}catch(e){}if(f.image==="photo")f.image="";appliquer(true);dessinerReglages()})]:[]),
+    ...(f.image==="photo"?[elt("p","Ta photo reste sur ce téléphone. Elle n'est pas dans le code que tu partages.","doux")]:[]))}
 function tuilePerso(fait){
   const b=bouton("","style large",()=>{
     if(!choix.perso){choix.perso={...BASE,...DEPART[choix.style]};if(choix.couleur)choix.perso.accent=COULEURS[choix.couleur][0]}
@@ -454,7 +483,7 @@ function dessinerReglages(){
     const h=bouton("↑","",bouger(-1),{"aria-label":"Monter "+BLOCS[b]}),v=bouton("↓","",bouger(1),{"aria-label":"Descendre "+BLOCS[b]});h.disabled=!i;v.disabled=i===l.length-1;
     d.append(t,h,v,bouton(choix.demi[b]?"Petit":"Grand","taille",()=>{choix.demi[b]=!choix.demi[b];fait()},{"aria-label":"Format de "+BLOCS[b]+" : "+(choix.demi[b]?"petit":"grand")}),bouton("✕","retirer",()=>{choix.caches[b]=true;fait()},{"aria-label":"Retirer "+BLOCS[b]}));return d}));
   if(!l.length)$("blocs").textContent="Aucun widget pour l'instant.";
-  dessinerDesigns();dessinerJeu();
+  dessinerDesigns();dessinerJeu();dessinerFond();
 }
 const dispo=b=>!Object.hasOwn(BLOCS,b)?false:b==="monteur"?!!dernier:b==="musique"?musOk:b==="applis"?appOk:b==="micro"?!!(plus&&plus.micro):b==="envoi"?!!plus:b==="parties"?!!(plus&&plus.parties.possible):b==="pointeur"?!!(plus&&plus.pointeur.possible):b==="obs"?!!(plus&&plus.obs.possible):b==="arret"?!!plus:true;
 
@@ -801,11 +830,11 @@ $("enregistrer").onclick=()=>{
   if(garderDesigns())$("designInfo").textContent="« "+nom+" » est enregistré.";else{designs=old;$("designInfo").textContent="L'enregistrement n'a pas marché sur ce téléphone."}
   $("nomDesign").value="";$("nomDesign").blur();dessinerDesigns()};
 /* remplace le design affiche, avec retour possible au precedent */
-function installer(c,ou,texte){if(!avant)avant=choix;if(!c.perso)c.perso=choix.perso;c.ordre=c.ordre.filter(b=>!estPerso(b));for(const w of mesOutils){c.ordre.push(w.id);for(const k of["caches","demi"])if(choix[k][w.id])c[k][w.id]=true}choix=c;appliquer(true);dessinerReglages();$(ou).textContent=texte;$(ou).before($("annuler"));$("annuler").hidden=false}
+function installer(c,ou,texte){if(!avant)avant=choix;if(!c.fond.image)c.fond=choix.fond;if(!c.perso)c.perso=choix.perso;c.ordre=c.ordre.filter(b=>!estPerso(b));for(const w of mesOutils){c.ordre.push(w.id);for(const k of["caches","demi"])if(choix[k][w.id])c[k][w.id]=true}choix=c;appliquer(true);dessinerReglages();$(ou).textContent=texte;$(ou).before($("annuler"));$("annuler").hidden=false}
 
 /* ---- partage ---- */
 const PREFIXE="PANNEAU1-";
-function codeDesign(){const c={...choix,ordre:choix.ordre.filter(b=>!estPerso(b)),jeu:choix.jeu.filter(b=>!estPerso(b))};for(const k of["caches","demi"])c[k]=Object.fromEntries(Object.entries(choix[k]).filter(([b])=>!estPerso(b)));if(c.style!=="perso")delete c.perso;const o=new TextEncoder().encode(JSON.stringify(c));return PREFIXE+btoa(String.fromCharCode(...o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function codeDesign(){const c={...choix,ordre:choix.ordre.filter(b=>!estPerso(b)),jeu:choix.jeu.filter(b=>!estPerso(b))};for(const k of["caches","demi"])c[k]=Object.fromEntries(Object.entries(choix[k]).filter(([b])=>!estPerso(b)));if(c.style!=="perso")delete c.perso;if(!c.fond.image||c.fond.image==="photo")delete c.fond;const o=new TextEncoder().encode(JSON.stringify(c));return PREFIXE+btoa(String.fromCharCode(...o)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
 function decoder(t){const m=t.replace(/\s/g,"").match(/PANNEAU1-([\w-]+)/);if(!m)return null;
   try{const c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")),x=>x.charCodeAt(0))));return c&&c.style?lireChoix(c):null}catch(e){return null}}
 let avant=null;

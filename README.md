@@ -60,6 +60,7 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 - **Mes parties** : la durée, les températures et l'utilisation de la carte graphique pendant tes jeux (Windows).
 - **Envoyer au PC** : photos, vidéos, fichiers, liens et textes.
 - **Souris et clavier** : le téléphone devient un pavé tactile (Windows, à activer sur le PC).
+- **Fond d'écran** : une photo à toi ou un fond déjà prêt, derrière tes widgets. La photo reste sur le téléphone.
 - **Volume par appli** : baisse le jeu sans baisser Discord ou la musique (Windows et Linux).
 - **Du PC vers le téléphone** : récupère le texte, l'image ou les fichiers copiés sur le PC.
 - **OBS** : change de scène, lance un enregistrement ou un direct (à activer sur le PC).

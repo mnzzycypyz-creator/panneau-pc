@@ -35,6 +35,7 @@ There's nothing to download on the phone: the panel opens in the browser. An exp
 - **My game sessions**: length, temperatures and graphics card usage while you play (Windows).
 - **Send to PC**: photos, videos, files, links and text.
 - **Mouse and keyboard**: your phone becomes a touchpad (Windows, must be turned on from the PC).
+- **Wallpaper**: your own photo or a ready-made one behind your widgets. The photo stays on the phone.
 - **Volume per app**: turn down the game without turning down Discord or your music (Windows and Linux).
 - **From PC to phone**: get the text, picture or files you copied on the PC.
 - **OBS**: change scenes, start a recording or a stream (must be turned on from the PC).

@@ -786,6 +786,22 @@ Quitter¦Quit
 Caméra¦Camera
 Micro et caméra pendant une réunion Zoom¦Mic and camera during a Zoom meeting
 Micro et caméra pendant une réunion Teams¦Mic and camera during a Teams meeting
+Fond d'écran¦Wallpaper
+Choisir une photo¦Choose a photo
+Ma photo¦My photo
+Aurore¦Aurora
+Braise¦Ember
+Océan¦Ocean
+Sable¦Sand
+Adoucir le fond¦Soften the wallpaper
+Flou¦Blur
+Blocs transparents¦See-through blocks
+Changer de photo¦Change photo
+Supprimer la photo¦Delete the photo
+Ta photo reste sur ce téléphone. Elle n'est pas dans le code que tu partages.¦Your photo stays on this phone. It isn't in the code you share.
+Préparation…¦Preparing…
+Cette image n'est pas lisible. Choisis-en une autre.¦This image can't be read. Choose another one.
+La photo n'a pas pu être gardée sur ce téléphone.¦The photo couldn't be saved on this phone.
 `;
 const E=new Map(),P=[],faits=new Set(),memoire=new Map(),MOIS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const net=s=>s.replace(/[\u00a0\u202f]/g," ").replace(/’/g,"'");

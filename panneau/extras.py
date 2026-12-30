@@ -70,6 +70,16 @@ def ping(ip, attente=900):
         return None
 
 
+def toquer(ip, attente=900):
+    """Meme mesure en ouvrant une connexion vide : certains reseaux et VPN bloquent le ping alors qu'Internet marche."""
+    t = time.perf_counter()
+    try:
+        socket.create_connection((ip, 443), attente / 1000).close()
+        return round((time.perf_counter() - t) * 1000)
+    except OSError:
+        return None
+
+
 def resume(l):
     """(mediane, variation, pertes en %, nombre de pertes) des dernieres mesures."""
     bons = sorted(x for x in l if x is not None)
@@ -105,7 +115,8 @@ class Connexion:
     """Une mesure par seconde vers la box et vers Internet, seulement pendant qu'un telephone regarde."""
     CIBLE, GARDE, FENETRE = "1.1.1.1", 60, 30
 
-    def __init__(self, demo=False, ping=ping, box=adresse_box):
+    def __init__(self, demo=False, ping=ping, box=adresse_box, toquer=toquer):
+        self.toquer, self.muet = toquer, False
         self.demo, self.ping, self.trouver, self.verrou = demo, ping, box, threading.Lock()
         self.net, self.maison, self.box, self.vu, self.tourne = collections.deque(maxlen=self.GARDE), collections.deque(maxlen=self.GARDE), None, 0, False
 
@@ -128,17 +139,20 @@ class Connexion:
 
     def _fil(self):
         self.box = self.trouver()
-        tour = 0
+        tour, self.muet = 0, False
         while True:
             t, res = time.monotonic(), {}
 
             def mesurer(quoi, ip):
-                res[quoi] = self.ping(ip)
+                res[quoi] = (self.toquer if quoi == "net" and self.muet else self.ping)(ip)
             fils = [threading.Thread(target=mesurer, args=x, daemon=True) for x in [("net", self.CIBLE)] + ([("box", self.box)] if self.box else [])]
             for f in fils:
                 f.start()
             for f in fils:
                 f.join(4)
+            if not self.muet and res.get("net") is None and not any(x is not None for x in self.net):
+                res["net"] = self.toquer(self.CIBLE)                       # aucun ping n'est jamais revenu : on essaie l'autre facon, et on la garde si elle marche
+                self.muet = res["net"] is not None
             with self.verrou:
                 self.net.append(res.get("net"))
                 if self.box:

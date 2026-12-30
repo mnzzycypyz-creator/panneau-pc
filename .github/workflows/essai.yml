@@ -1,0 +1,43 @@
+name: Essai Windows
+on: {push: {branches: ["essai-*"]}}
+permissions: {contents: read}
+jobs:
+  fabriquer:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq nsis g++-mingw-w64-x86-64 python3.12 rsync unzip
+      - run: python3 -m pip install --break-system-packages -q zstandard
+      - run: bash windows/fabriquer.sh
+      - uses: actions/upload-artifact@v5
+        with: {name: essai, path: windows/travail/PanneauPC-Installation.exe}
+  modules:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: {python-version: "3.12"}
+      - run: pip install -q -r panneau/bibliotheques.txt
+      - run: python panneau/essai_windows.py
+        env: {PYTHONIOENCODING: utf-8}
+  installer:
+    needs: fabriquer
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v6
+        with: {name: essai}
+      - shell: pwsh
+        run: |
+          $d="$env:LOCALAPPDATA\Panneau PC"; $p="$env:LOCALAPPDATA\Programs\Panneau PC\Panneau PC.exe"
+          function version { try { (Invoke-WebRequest "http://localhost:8765/pc" -UseBasicParsing).Content -match 'Panneau PC (\d+\.\d+\.\d+)' | Out-Null; $Matches[1] } catch { "pas de reponse : $_" } }
+          Invoke-WebRequest https://github.com/mnzzycypyz-creator/panneau-pc/releases/download/v1.7.0/PanneauPC-Installation.exe -OutFile vieux.exe
+          Start-Process .\vieux.exe /S -Wait; Start-Process $p --silencieux; Start-Sleep 12
+          "avant : $(version)"; $code=(Get-Content "$d\reglages.json" | ConvertFrom-Json).code
+          $t=Get-Date; $q=Start-Process .\PanneauPC-Installation.exe "/S /RELANCER" -PassThru; $q.WaitForExit(90000); "installation : $([int]((Get-Date)-$t).TotalSeconds) s"; Start-Sleep 14
+          "apres : $(version)"; "code garde : $($code -eq (Get-Content "$d\reglages.json" | ConvertFrom-Json).code)"
+          Get-Process "Panneau PC" | Select-Object Id,StartTime | Format-Table
+          (Invoke-WebRequest http://localhost:8765/langue.js -UseBasicParsing).StatusCode
+          Get-Content "$d\panneau.log" | Select-Object -Last 14
+          Stop-Process -Name "Panneau PC" -Force

@@ -2,11 +2,11 @@
 
 [English version](README.en.md)
 
-Un vieux téléphone devient un panneau de contrôle pour ton PC : son, musique, applis, températures et tâches en cours. Gratuit, sans compte.
+Un vieux téléphone devient un panneau de contrôle pour ton PC : son, musique, applis, jeux, températures et connexion. Gratuit, sans compte.
 
-![Un téléphone posé à côté d'un écran d'ordinateur, avec les températures, le son, les applis et la musique](docs/bureau.jpg)
+![Un téléphone posé à côté d'un écran d'ordinateur, avec la température, la connexion, le son, un minuteur et les applis](docs/bureau.jpg)
 
-<p align="center"><img src="docs/demo.gif" width="320" alt="Démonstration : le doigt baisse le son, ouvre le widget de musique, puis le style change"></p>
+<p align="center"><img src="docs/demo.gif" width="320" alt="Démonstration : le doigt baisse le son, ouvre le widget de musique, puis le style et le fond d'écran changent"></p>
 
 ## Télécharger
 
@@ -16,6 +16,18 @@ Un vieux téléphone devient un panneau de contrôle pour ton PC : son, musique,
 | Mac ou Linux | [PanneauPC-Mac-Linux.zip](../../releases/latest/download/PanneauPC-Mac-Linux.zip) |
 
 Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le navigateur. Une [app Android](../../releases/latest/download/PanneauPC.apk) existe aussi, en essai.
+
+## Nouveau dans la 1.9.0
+
+![Quatre écrans : le minuteur et la luminosité, la connexion, les jeux offerts et l'écran d'ambiance](docs/nouveautes.jpg)
+
+- **Minuteur** : le téléphone t'avertit, et le PC sonne pour que tu l'entendes au casque.
+- **Connexion** : ton ping en direct, et si le lag vient de chez toi ou d'Internet.
+- **Jeux offerts** : les jeux PC gratuits du moment. Un appui ouvre la page sur le PC.
+- **Luminosité** : règle tes écrans sans chercher leurs boutons.
+- Aussi depuis la 1.7.0 : l'écran d'ambiance, l'alerte de chaleur, les volumes gardés pour chaque jeu et le bilan de ta semaine.
+
+Pour les ajouter : **Réglages**, puis **Ajouter des widgets**.
 
 ## Installer sur Windows
 
@@ -136,6 +148,7 @@ Les applis, la musique et les chiffres de ces images sont inventés pour l'exemp
 |---|---|
 | Windows 11, carte NVIDIA, iPhone | Testé en vrai |
 | Changement de sortie audio, micro et résumé de partie | Nouveaux, encore peu testés |
+| Minuteur, connexion, jeux offerts et luminosité | Tout nouveaux, encore peu testés |
 | Linux | Testé sur un ordinateur virtuel |
 | Mac | Jamais testé sur un vrai Mac |
 | Windows avec carte AMD ou Intel | Jamais testé sur une vraie carte |

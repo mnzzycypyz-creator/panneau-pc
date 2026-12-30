@@ -2,9 +2,9 @@
 
 [Version française](README.md)
 
-An old phone becomes a control panel for your PC: sound, music, apps, temperatures and running tasks. Free, no account.
+An old phone becomes a control panel for your PC: sound, music, apps, games, temperatures and connection. Free, no account.
 
-![A phone next to a computer screen, showing temperatures, sound, apps and music](docs/bureau.jpg)
+![A phone next to a computer screen, showing the temperature, connection, sound, a timer and apps](docs/bureau.jpg)
 
 The app follows your phone's language. The pictures on this page show the French version.
 
@@ -16,6 +16,18 @@ The app follows your phone's language. The pictures on this page show the French
 | Mac or Linux | [PanneauPC-Mac-Linux.zip](../../releases/latest/download/PanneauPC-Mac-Linux.zip) |
 
 There's nothing to download on the phone: the panel opens in the browser. An experimental [Android app](../../releases/latest/download/PanneauPC.apk) is also available.
+
+## New in 1.9.0
+
+![Four screens: timer and brightness, connection, free games and the ambient screen](docs/nouveautes.jpg)
+
+- **Timer**: your phone alerts you, and the PC makes a sound so you hear it with a headset on.
+- **Connection**: your live ping, and whether lag comes from your home or from the Internet.
+- **Free games**: PC games being given away right now. One tap opens the page on the PC.
+- **Brightness**: adjust your monitors without hunting for their buttons.
+- Also since 1.7.0: the ambient screen, the heat alert, volumes kept for each game and your weekly summary.
+
+To add them: **Settings**, then **Add widgets**.
 
 ## Install on Windows
 
@@ -64,6 +76,7 @@ There's nothing to download on the phone: the panel opens in the browser. An exp
 |---|---|
 | Windows 11, NVIDIA card, iPhone | Tested for real |
 | Switching audio output, microphone, game sessions | New, lightly tested |
+| Timer, connection, free games, brightness | Brand new, lightly tested |
 | Linux | Tested on a virtual machine |
 | Mac | Never tested on a real Mac |
 | Windows with an AMD or Intel card | Never tested on a real card |

@@ -802,6 +802,45 @@ Ta photo reste sur ce téléphone. Elle n'est pas dans le code que tu partages.�
 Préparation…¦Preparing…
 Cette image n'est pas lisible. Choisis-en une autre.¦This image can't be read. Choose another one.
 La photo n'a pas pu être gardée sur ce téléphone.¦The photo couldn't be saved on this phone.
+Revenir au panneau¦Back to the panel
+Écran d'ambiance¦Ambient screen
+L'heure en grand et la musique, quand tu ne touches pas au panneau. Un appui le fait revenir.¦A big clock and your music when you leave the panel alone. One tap brings it back.
+Après {0} min¦After {0} min
+Aussi pendant un jeu¦Also during a game
+Voir maintenant¦See it now
+Alerte de chaleur¦Heat alert
+L'écran devient rouge si le PC chauffe trop pendant quelques secondes.¦The screen turns red if the PC gets too hot for a few seconds.
+Activée¦On
+Désactivée¦Off
+Beaucoup de processeurs récents montent à 90 °C sans danger. Baisse la limite si tu veux être prévenu plus tôt.¦Many recent processors reach 90 °C safely. Lower the limit to be warned earlier.
+Le processeur est trop chaud. Ferme ce qui tourne pour rien et vérifie que l'air circule.¦The processor is too hot. Close what you don't need and check the airflow.
+C'est trop chaud. Baisse les graphismes du jeu et vérifie que l'air circule.¦That's too hot. Lower the game's graphics and check the airflow.
+J'ai vu, tais-toi 10 minutes¦Got it, quiet for 10 minutes
+Ma semaine¦My week
+{0} parties en 7 jours¦{0} sessions in 7 days
+1 partie en 7 jours¦1 session in 7 days
+Temps de jeu, 7 derniers jours¦Play time, last 7 days
+C'est la première semaine notée.¦This is the first week recorded.
+Comme les 7 jours d'avant.¦Same as the 7 days before.
+{0} de plus que les 7 jours d'avant.¦{0} more than the 7 days before.
+{0} de moins que les 7 jours d'avant.¦{0} less than the 7 days before.
+Tes jeux¦Your games
+Ton jeu¦Your game
+Le jeu qui chauffe le plus :¦The hottest game:
+Tout est resté à une bonne température.¦Everything stayed at a good temperature.
+Températures¦Temperatures
+Ces volumes reviendront tout seuls au lancement de¦These volumes will come back by themselves when you start
+Garder ces volumes pour¦Keep these volumes for
+Garder ces volumes¦Keep these volumes
+Ne plus les garder¦Stop keeping them
+Volumes gardés¦Saved volumes
+Oublier¦Forget
+Astuce : ouvre cette page pendant un jeu pour garder ses volumes. Ils reviendront à chaque lancement.¦Tip: open this page during a game to keep its volumes. They'll come back every time you start it.
+Aucun jeu n'est ouvert en ce moment.¦No game is open right now.
+Partager sur Discord¦Share on Discord
+Ton code est copié. Dans Discord, touche Nouveau post, donne un nom à ton style et colle le code.¦Your code is copied. In Discord, tap New Post, name your style and paste the code.
+Ton code est copié. Dans Discord, touche Nouveau post, donne un nom à ton widget et colle le code.¦Your code is copied. In Discord, tap New Post, name your widget and paste the code.
+Copie d'abord le code avec le bouton du dessus, puis colle-le dans Discord.¦First copy the code with the button above, then paste it in Discord.
 `;
 const E=new Map(),P=[],faits=new Set(),memoire=new Map(),MOIS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const net=s=>s.replace(/[\u00a0\u202f]/g," ").replace(/’/g,"'");

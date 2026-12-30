@@ -24,7 +24,7 @@ for w in "$T"/roues/*.whl; do unzip -qo "$w" -d "$P/Lib/site-packages"; done
 rm -rf "$P"/Lib/site-packages/{psutil/tests,comtypes/test,bin}
 
 # 3. le panneau
-cp "$S"/{panneau,commun,widgets,sante,plus,services,obs}.py "$B/app/"; cp -r "$S/web" "$S/outils" "$B/app/"
+cp "$S"/{panneau,commun,widgets,sante,plus,services,obs,jeux}.py "$B/app/"; cp -r "$S/web" "$S/outils" "$B/app/"
 python3.12 -m compileall -q -j0 --invalidation-mode unchecked-hash -s "$B" -p . "$P/Lib" "$B/app"
 { echo "Panneau PC utilise ces logiciels libres ou gratuits."; cat licence-webview2.txt
   { echo "$C/python/LICENSE_PYTHON.txt"; find "$C"/{openssl,libffi,libexpat,libsqlite,bzip2,liblzma,libzlib} "$P/Lib/site-packages" -type f -ipath '*licen[sc]e*' ! -name '*.py*' | sort; } | while read -r f; do

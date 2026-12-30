@@ -36,7 +36,10 @@ There's nothing to download on the phone: the panel opens in the browser. An exp
 - **Send to PC**: photos, videos, files, links and text.
 - **Mouse and keyboard**: your phone becomes a touchpad (Windows, must be turned on from the PC).
 - **Wallpaper**: your own photo or a ready-made one behind your widgets. The photo stays on the phone.
-- **Volume per app**: turn down the game without turning down Discord or your music (Windows and Linux).
+- **Volume per app**: turn down the game without turning down Discord or your music (Windows and Linux). On Windows, volumes can be kept for each game.
+- **Ambient screen**: a big clock, your music and your wallpaper when you leave the panel alone.
+- **Heat alert**: the screen turns red if the graphics card or processor gets too hot.
+- **My week**: your play time, games and temperatures over the last 7 days (Windows).
 - **From PC to phone**: get the text, picture or files you copied on the PC.
 - **OBS**: change scenes, start a recording or a stream (must be turned on from the PC).
 - **Turn off the PC**: lock, sleep, restart or shut down, now or later.

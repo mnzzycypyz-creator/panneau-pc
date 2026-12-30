@@ -61,7 +61,10 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 - **Envoyer au PC** : photos, vidéos, fichiers, liens et textes.
 - **Souris et clavier** : le téléphone devient un pavé tactile (Windows, à activer sur le PC).
 - **Fond d'écran** : une photo à toi ou un fond déjà prêt, derrière tes widgets. La photo reste sur le téléphone.
-- **Volume par appli** : baisse le jeu sans baisser Discord ou la musique (Windows et Linux).
+- **Volume par appli** : baisse le jeu sans baisser Discord ou la musique (Windows et Linux). Sur Windows, tes volumes peuvent être gardés pour chaque jeu.
+- **Écran d'ambiance** : l'heure en grand, la musique et ton fond d'écran quand tu ne touches pas au panneau.
+- **Alerte de chaleur** : l'écran devient rouge si la carte graphique ou le processeur chauffe trop.
+- **Ma semaine** : ton temps de jeu, tes jeux et tes températures des 7 derniers jours (Windows).
 - **Du PC vers le téléphone** : récupère le texte, l'image ou les fichiers copiés sur le PC.
 - **OBS** : change de scène, lance un enregistrement ou un direct (à activer sur le PC).
 - **Éteindre le PC** : verrouiller, mettre en veille, redémarrer ou éteindre, tout de suite ou plus tard.

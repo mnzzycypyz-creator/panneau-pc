@@ -1,6 +1,7 @@
 """plus.py - mise a jour en un clic, envois du telephone vers le PC, resume des parties, souris et clavier a distance.
 Chaque classe refuse d'elle-meme ce qui sort de son role : le telephone choisit parmi des actions connues, jamais une commande libre."""
 import ctypes
+import datetime
 import hashlib
 import json
 import logging
@@ -15,6 +16,8 @@ import urllib.request
 import webbrowser
 
 import psutil
+
+import jeux
 
 WINDOWS = os.name == "nt"
 SANS_FENETRE = 0x08000000 if WINDOWS else 0
@@ -248,7 +251,7 @@ class Envois:
 DOSSIERS_JEUX = re.compile(r"[\\/](steamapps[\\/]common|epic games|riot games|xboxgames|gog galaxy[\\/]games|gog games|ubisoft game launcher[\\/]games|ea games|origin games|battle\.net games|rockstar games|"
                            r"roblox[\\/]versions|heroic|minecraft launcher|\.minecraft|curseforge[\\/]minecraft|modrinthapp|overwatch|call of duty|diablo [iv]+|world of warcraft|hearthstone)[\\/]", re.I)
 PAS_UN_JEU = re.compile(r"^(steam|steamwebhelper|steamservice|gameoverlayui|epicgameslauncher|epicwebhelper|riotclient.*|leagueclient.*|galaxyclient.*|upc|uplay.*|ubisoftconnect|eadesktop|ealauncher|origin|battle\.net|"
-                        r"launcher|.*launcher|.*crash.*|unins.*|setup|wallpaper(32|64)|.*wallpaper.*|soundpad|obs(64|32)?|blender|fpsvr|vrserver|vrmonitor|easyanticheat.*|beservice.*|unitycrashhandler.*|explorer)$", re.I)
+                        r"launcher|start_protected_game|easy.?anti.?cheat.*|eac.?bootstrap.*|.*launcher|.*crash.*|unins.*|setup|wallpaper(32|64)|.*wallpaper.*|soundpad|obs(64|32)?|blender|fpsvr|vrserver|vrmonitor|easyanticheat.*|beservice.*|unitycrashhandler.*|explorer)$", re.I)
 
 
 class Parties:
@@ -257,23 +260,37 @@ class Parties:
 
     def __init__(self, app, chemin, ecrire, demo=False):
         self.app, self.chemin, self.ecrire, self.demo, self.verrou = app, chemin, ecrire, demo, threading.Lock()
-        self.actif, self.parties, self.cours = True, [], None
+        self.actif, self.parties, self.cours, self.histoire = True, [], None, []
         try:
             with open(chemin, encoding="utf-8") as f:
                 d = json.load(f)
             self.actif, self.parties = d.get("actif") is not False, [p for p in d["parties"] if isinstance(p, dict)][:20]
+            h = d.get("histoire") if isinstance(d.get("histoire"), list) else [self._ligne(p) for p in self.parties]      # avant la 1.8.0, seules les parties detaillees existaient
+            self.histoire = [x for x in h if isinstance(x, list) and len(x) == 5 and isinstance(x[0], str) and isinstance(x[1], str) and isinstance(x[2], int) and all(t is None or isinstance(t, (int, float)) for t in x[3:])]
         except (OSError, ValueError, KeyError, TypeError, AttributeError):
             pass
         if demo:
             self.parties = [{"id": "a1", "jeu": "Turbo Rallye", "debut": "2026-12-28 15:10", "duree": 5400, "gpu_max": 71, "gpu_moy": 64, "charge": 92, "proc_max": 68, "proc_moy": 61, "cpu": 44, "ram": 71,
                              "courbe": [41, 52, 58, 61, 64, 65, 66, 68, 69, 71, 70, 69, 70, 68, 66, 67]},
                             {"id": "a2", "jeu": "Île perdue", "debut": "2026-12-27 21:02", "duree": 2520, "gpu_max": 85, "gpu_moy": 79, "charge": 99, "proc_max": 74, "proc_moy": 66, "cpu": 51, "ram": 78, "courbe": [44, 60, 70, 77, 80, 83, 85, 84]}]
+            j = lambda n, h: (datetime.date.today() - datetime.timedelta(days=n)).isoformat() + " " + h  # noqa: E731
+            self.histoire = [[j(0, "15:10"), "Turbo Rallye", 5400, 71, 68], [j(1, "21:02"), "Île perdue", 2520, 85, 74], [j(3, "20:10"), "Turbo Rallye", 7800, 72, 69], [j(4, "18:00"), "Turbo Rallye", 3000, 70, 66],
+                             [j(6, "21:30"), "Château de sable", 4100, 64, 61], [j(8, "20:00"), "Turbo Rallye", 9000, 71, 67], [j(10, "20:00"), "Île perdue", 5000, 83, 72]]
         if WINDOWS and not demo:
             threading.Thread(target=self._fil, daemon=True).start()
 
+    @staticmethod
+    def _ligne(p):
+        return [p.get("debut"), p.get("jeu"), p.get("duree"), p.get("gpu_max"), p.get("proc_max")]
+
+    def _garder(self):
+        limite = (datetime.date.today() - datetime.timedelta(days=60)).isoformat()
+        self.histoire = [h for h in self.histoire if h[0][:10] >= limite][:1000]
+        self.ecrire(self.chemin, {"actif": self.actif, "parties": self.parties, "histoire": self.histoire})
+
     def etat(self):
         c = self.cours
-        return {"actif": self.actif, "possible": WINDOWS or self.demo, "cours": c and {"jeu": c["jeu"], "duree": round(time.time() - c["t0"])}, "parties": self.parties}
+        return {"actif": self.actif, "possible": WINDOWS or self.demo, "cours": c and {"jeu": c["jeu"], "duree": round(time.time() - c["t0"])}, "parties": self.parties, "bilan": jeux.bilan(self.histoire)}
 
     def regler(self, actif=None, effacer=False):
         with self.verrou:
@@ -282,9 +299,9 @@ class Parties:
                 if not actif:
                     self.cours = None
             if effacer:
-                self.parties = []
+                self.parties, self.histoire = [], []
             if not self.demo:
-                self.ecrire(self.chemin, {"actif": self.actif, "parties": self.parties})
+                self._garder()
         return self.etat()
 
     # ---- reperer un jeu
@@ -361,7 +378,8 @@ class Parties:
             with self.verrou:
                 if self.actif:
                     self.parties = [r] + self.parties[:19]
-                    self.ecrire(self.chemin, {"actif": True, "parties": self.parties})
+                    self.histoire = [self._ligne(r)] + self.histoire
+                    self._garder()
         log.info("fin de partie : %s, %d s", c["jeu"], r["duree"])
 
 

@@ -37,6 +37,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import psutil
 
+import jeux
 import obs
 import plus
 import sante
@@ -45,10 +46,11 @@ import widgets
 from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
 DISCORD = "https://discord.gg/ZUhQXygQrT"                            # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
+PARTAGE = "https://discord.com/channels/1586577055196381286/1587534066180423891"      # le salon styles-et-widgets
 DONNEES = os.environ.get("PANNEAU_DONNEES") or ICI                      # reglages et journal ; a cote du programme dans la version "dossier"
 WINDOWS = os.name == "nt"
 DEMO = bool(os.environ.get("PANNEAU_DEMO"))
@@ -1558,7 +1560,7 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, {"son": a.son.lire(), "gpu": a.mesures.gpu(), "capteurs": a.capteurs.lire(), "cpu": round(psutil.cpu_percent(None)),
                                        "ram": round(psutil.virtual_memory().percent), "monteur": monteur, "version": VERSION, "nouvelle": a.maj.etat()["nouvelle"], "devant": a.devant.etat()})
         if chemin == "/api/aide":
-            return self.repondre(200, {"lien": a.annonces.discord, "infos": infos_bug()})
+            return self.repondre(200, {"lien": a.annonces.discord, "partage": PARTAGE, "infos": infos_bug()})
         if chemin == "/api/banniere":
             return self.repondre(200, a.annonces.banniere or lire_banniere() or {})
         if chemin == "/api/musique":
@@ -1578,6 +1580,8 @@ class Requete(BaseHTTPRequestHandler):
             return self.repondre(200, {"micro": a.son.micro(), "envois": a.envois.etat(), "parties": a.parties.etat(), "pointeur": a.pointeur.etat(), "obs": a.obs.etat(), "arret": a.arret.etat()})
         if chemin == "/api/volumes":
             return self.repondre(200, a.son.volumes())
+        if chemin == "/api/sonjeu":
+            return self.repondre(200, a.son_jeu.etat())
         if chemin == "/api/voix":
             return self.repondre(200, a.voix.liste())
         if chemin == "/api/bibliotheque":
@@ -1653,7 +1657,16 @@ class Requete(BaseHTTPRequestHandler):
             v, m = d.get("volume"), d.get("muet")
             if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or not 0 <= v <= 100) or m not in (None, True, False) or not isinstance(d.get("id"), str):
                 return self.repondre(400, {"erreur": "volume invalide"})
-            return self.repondre(200, {"ok": True}) if a.son.regler_appli(d["id"], v, m) else self.repondre(404, {"erreur": "Cette appli n'a plus de son."})
+            if not a.son.regler_appli(d["id"], v, m):
+                return self.repondre(404, {"erreur": "Cette appli n'a plus de son."})
+            a.son_jeu.noter(d["id"], v, m)
+            return self.repondre(200, {"ok": True})
+        if chemin == "/api/sonjeu":
+            if isinstance(d.get("oublier"), str):
+                a.son_jeu.oublier(d["oublier"])
+            elif not a.son_jeu.garder(d.get("garder") is True):
+                return self.repondre(409, {"erreur": "Aucun jeu n'est ouvert en ce moment."})
+            return self.repondre(200, a.son_jeu.etat())
         if chemin == "/api/copie":
             r = a.vers.prendre()
             return self.repondre(404 if "erreur" in r else 200, r)
@@ -1753,6 +1766,7 @@ class Panneau:
         self.son.nommer = self.mesures._nom
         self.obs, self.arret, self.vers = obs.Obs(r, garder, DEMO), services.Arret(DEMO), services.VersTelephone(DEMO)
         self.voix, self.devant = services.Voix(r, garder, self), services.Devant(DEMO)
+        self.son_jeu = jeux.SonParJeu(self.son, self.devant, self.mesures._nom, os.path.join(DONNEES, "sons.json"), ecrire_json, DEMO)
         self.biblio = services.Bibliotheque(DEPOT, os.path.join(ICI, "web", "bibliotheque.json"), DEMO)
         self.musique, self.applis, self.logos = (SYS or sys.modules[__name__]).Musique(self.son), Applis(), Logos()
 

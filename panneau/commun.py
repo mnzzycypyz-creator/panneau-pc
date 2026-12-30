@@ -136,3 +136,22 @@ def valide(d):
     if a == "repeter":
         return v in ("non", "titre", "liste")
     return isinstance(v, bool) if a in ("aleatoire", "muet") else True
+
+
+def description(exe):
+    import ctypes
+    from ctypes import wintypes
+    v = ctypes.WinDLL("version")
+    taille = v.GetFileVersionInfoSizeW(exe, None)
+    if not taille:
+        return None
+    buf = ctypes.create_string_buffer(taille)
+    if not v.GetFileVersionInfoW(exe, 0, taille, buf):
+        return None
+    p, n = ctypes.c_void_p(), wintypes.UINT()
+    if not v.VerQueryValueW(buf, "\\VarFileInfo\\Translation", ctypes.byref(p), ctypes.byref(n)) or n.value < 4:
+        return None
+    langue, page = ctypes.cast(p, ctypes.POINTER(wintypes.WORD))[0:2]
+    if not v.VerQueryValueW(buf, "\\StringFileInfo\\%04x%04x\\FileDescription" % (langue, page), ctypes.byref(p), ctypes.byref(n)) or not n.value:
+        return None
+    return ctypes.wstring_at(p.value).strip()[:60] or None

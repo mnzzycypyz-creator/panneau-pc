@@ -43,10 +43,10 @@ import plus
 import sante
 import services
 import widgets
-from commun import SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
+from commun import description, SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.8.0"
+VERSION = "1.8.1"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
 DISCORD = "https://discord.gg/ZUhQXygQrT"                            # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
@@ -122,7 +122,7 @@ class Son:
     brancher un casque suffit pour que le curseur le suive."""
 
     def __init__(self):
-        self.demo = {"volume": 42, "muet": False}
+        self.demo, self.cache_appli = {"volume": 42, "muet": False}, (None, 0, [])
         self.nommer = lambda exe, pid: os.path.splitext(exe)[0]             # remplace par le vrai nom de l'appli
         self.demo_applis = [{"id": a, "nom": n, "volume": v, "muet": False, "joue": j} for a, n, v, j in (("rallye.exe", "Turbo Rallye", 100, True), ("discord.exe", "Discord", 80, True), ("spotify.exe", "Spotify", 45, True), ("chrome.exe", "Google Chrome", 100, False))]
         self.demo_micro, self.demo_sortie, self.micros_muets, self.nom_sortie = False, "casque", set(), (-1e9, None)
@@ -306,7 +306,12 @@ class Son:
             for x in l:
                 x.update({k: v for k, v in (("volume", volume), ("muet", muet)) if v is not None})
             return bool(l)
-        l = [v for exe, v, pid, etat in self._sessions() if pid and etat != 2 and exe.lower() == id_]
+        # un curseur qu'on fait glisser envoie beaucoup d'ordres : on ne cherche l'appli dans Windows qu'une fois toutes les 3 secondes
+        if self.cache_appli[0] == id_ and time.monotonic() - self.cache_appli[1] < 3:
+            l = self.cache_appli[2]
+        else:
+            l = [v for exe, v, pid, etat in self._sessions() if pid and etat != 2 and exe.lower() == id_]
+            self.cache_appli = id_, time.monotonic(), l
         for v in l:
             if volume is not None:
                 v.SetMasterVolume(volume / 100.0, None)
@@ -561,25 +566,6 @@ def gpu_windows():
     except Exception as e:
         log.warning("carte graphique illisible : %r", e)
         return None
-
-
-def description(exe):
-    import ctypes
-    from ctypes import wintypes
-    v = ctypes.WinDLL("version")
-    taille = v.GetFileVersionInfoSizeW(exe, None)
-    if not taille:
-        return None
-    buf = ctypes.create_string_buffer(taille)
-    if not v.GetFileVersionInfoW(exe, 0, taille, buf):
-        return None
-    p, n = ctypes.c_void_p(), wintypes.UINT()
-    if not v.VerQueryValueW(buf, "\\VarFileInfo\\Translation", ctypes.byref(p), ctypes.byref(n)) or n.value < 4:
-        return None
-    langue, page = ctypes.cast(p, ctypes.POINTER(wintypes.WORD))[0:2]
-    if not v.VerQueryValueW(buf, "\\StringFileInfo\\%04x%04x\\FileDescription" % (langue, page), ctypes.byref(p), ctypes.byref(n)) or not n.value:
-        return None
-    return ctypes.wstring_at(p.value).strip()[:60] or None
 
 
 def fenetres_ouvertes():
@@ -1766,7 +1752,7 @@ class Panneau:
         self.son.nommer = self.mesures._nom
         self.obs, self.arret, self.vers = obs.Obs(r, garder, DEMO), services.Arret(DEMO), services.VersTelephone(DEMO)
         self.voix, self.devant = services.Voix(r, garder, self), services.Devant(DEMO)
-        self.son_jeu = jeux.SonParJeu(self.son, self.devant, self.mesures._nom, os.path.join(DONNEES, "sons.json"), ecrire_json, DEMO)
+        self.son_jeu = jeux.SonParJeu(self.son, self.devant, self.mesures._nom, os.path.join(DONNEES, "sons.json"), ecrire_json, DEMO, services.programmes_ouverts)
         self.biblio = services.Bibliotheque(DEPOT, os.path.join(ICI, "web", "bibliotheque.json"), DEMO)
         self.musique, self.applis, self.logos = (SYS or sys.modules[__name__]).Musique(self.son), Applis(), Logos()
 

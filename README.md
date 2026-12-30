@@ -66,6 +66,10 @@ Sur le téléphone, il n'y a rien à télécharger : le panneau s'ouvre dans le 
 - **Alerte de chaleur** : l'écran devient rouge si la carte graphique ou le processeur chauffe trop.
 - **Ma semaine** : ton temps de jeu, tes jeux et tes températures des 7 derniers jours (Windows).
 - **Du PC vers le téléphone** : récupère le texte, l'image ou les fichiers copiés sur le PC.
+- **Minuteur** : un rappel sur le téléphone, et un son sur le PC pour l'entendre avec un casque.
+- **Connexion** : ton ping en direct, et si le lag vient de chez toi ou d'Internet. Le PC mesure vers 1.1.1.1 seulement quand ce widget est affiché.
+- **Jeux offerts** : les jeux PC offerts en ce moment, d'après [GamerPower.com](https://www.gamerpower.com). La liste est demandée seulement quand ce widget est affiché.
+- **Luminosité** : règle tes écrans depuis le téléphone (Windows, écrans compatibles DDC/CI).
 - **OBS** : change de scène, lance un enregistrement ou un direct (à activer sur le PC).
 - **Éteindre le PC** : verrouiller, mettre en veille, redémarrer ou éteindre, tout de suite ou plus tard.
 - **Un panneau qui s'adapte** : pendant un jeu, ou devant l'appli de ton choix, les bons widgets passent en haut (Windows).

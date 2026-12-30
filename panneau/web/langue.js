@@ -841,6 +841,90 @@ Partager sur Discord¦Share on Discord
 Ton code est copié. Dans Discord, touche Nouveau post, donne un nom à ton style et colle le code.¦Your code is copied. In Discord, tap New Post, name your style and paste the code.
 Ton code est copié. Dans Discord, touche Nouveau post, donne un nom à ton widget et colle le code.¦Your code is copied. In Discord, tap New Post, name your widget and paste the code.
 Copie d'abord le code avec le bouton du dessus, puis colle-le dans Discord.¦First copy the code with the button above, then paste it in Discord.
+Minuteur¦Timer
+Connexion¦Connection
+Jeux offerts¦Free games
+Luminosité¦Brightness
+Nouveau¦New
+Un rappel sur le téléphone et dans ton casque¦A reminder on your phone and in your headset
+Ton ping, et d'où vient le lag¦Your ping, and where lag comes from
+Les jeux PC offerts en ce moment¦PC games being given away right now
+Régler tes écrans sans leurs boutons¦Adjust your monitors without their buttons
+Appuie ici¦Tap here
+En cours¦Running
+Pour quoi ? (facultatif)¦What for? (optional)
+Nom du minuteur¦Timer name
+Autre¦Other
+Arrêter ce minuteur¦Stop this timer
+Nombre de minutes¦Number of minutes
+Heure du rappel¦Reminder time
+Dans combien de minutes ?¦In how many minutes?
+À quelle heure ?¦At what time?
+Me prévenir¦Remind me
+Écris un nombre entre 1 et 1440.¦Enter a number between 1 and 1440.
+Choisis une heure.¦Choose a time.
+Un minuteur dure entre 5 secondes et 24 heures.¦A timer lasts between 5 seconds and 24 hours.
+{0} minuteurs au maximum. Supprime-en un d'abord.¦{0} timers at most. Delete one first.
+Le temps est écoulé¦Time's up
+C'est l'heure !¦It's time!
+J'ai vu¦Got it
+Minuteur terminé¦Timer finished
+Mesure…¦Measuring…
+Vers Internet¦To the Internet
+Bonne connexion¦Good connection
+Souci chez toi¦Issue at home
+Réponses perdues¦Lost replies
+Lente¦Slow
+Irrégulière¦Unsteady
+Internet coupé¦Internet is down
+Pas de réponse¦No reply
+Ta connexion est rapide et stable. Si un jeu lague quand même, cela vient plutôt du serveur du jeu ou du PC.¦Your connection is fast and steady. If a game still lags, the cause is more likely the game server or the PC.
+Ça bloque entre le PC et ta box. Branche un câble si tu peux, ou rapproche le PC de la box.¦The problem is between the PC and your router. Plug in a cable if you can, or move the PC closer to the router.
+Ta box répond bien, mais Internet perd des réponses. Redémarre la box. Si ça dure, le souci vient sûrement de ton opérateur.¦Your router replies fine, but the Internet is losing replies. Restart the router. If it continues, the problem is probably your provider.
+Internet met du temps à répondre. Regarde si un téléchargement ou une mise à jour tourne chez toi.¦The Internet is slow to reply. Check whether a download or an update is running at home.
+Le temps de réponse change beaucoup. Souvent, quelqu'un télécharge ou regarde une vidéo sur la même connexion.¦The reply time varies a lot. Often, someone is downloading or watching a video on the same connection.
+Internet ne répond plus. Regarde les voyants de ta box, puis redémarre-la.¦The Internet no longer replies. Check the lights on your router, then restart it.
+Ni la box ni Internet ne répondent. Vérifie le câble ou le Wi-Fi du PC.¦Neither the router nor the Internet replies. Check the PC's cable or Wi-Fi.
+Internet¦Internet
+Box¦Router
+Perdues¦Lost
+Quelques secondes suffisent.¦It only takes a few seconds.
+Ta box ne répond pas aux tests, c'est fréquent.¦Your router doesn't reply to tests, which is common.
+Mesuré depuis le PC vers 1.1.1.1, seulement quand ce widget est affiché.¦Measured from the PC to 1.1.1.1, only while this widget is shown.
+Dernier jour¦Last day
+Jusqu'à demain¦Until tomorrow
+Encore {0} jours¦{0} days left
+Jusqu'au {0}¦Until {0}
+Liste fournie par GamerPower.com¦List provided by GamerPower.com
+La liste n'est pas disponible pour le moment. Le panneau réessaiera tout seul.¦The list isn't available right now. The panel will try again by itself.
+Offert¦Free
+Autre boutique¦Other store
+Aucun jeu offert en ce moment.¦No free games right now.
+Touche un jeu pour ouvrir sa page sur le PC.¦Tap a game to open its page on the PC.
+La page est ouverte sur le PC.¦The page is open on the PC.
+Ce jeu n'est plus dans la liste.¦This game is no longer in the list.
+jeux¦games
+jeu¦game
+{0} écrans¦{0} monitors
+Écran du PC¦PC monitor
+Non réglable¦Not adjustable
+Écran¦Monitor
+Écran de gauche¦Left monitor
+Écran de droite¦Right monitor
+Écran {0}¦Monitor {0}
+Nuit¦Night
+Soir¦Evening
+Jour¦Day
+Cet écran n'a pas accepté le réglage.¦This monitor didn't accept the change.
+Aucun écran ne se laisse régler par le PC. Dans le menu de ton écran, cherche « DDC/CI » et active-le. Les écrans d'ordinateur portable ne sont pas encore gérés.¦No monitor lets the PC adjust it. In your monitor's menu, look for "DDC/CI" and turn it on. Laptop screens aren't supported yet.
+Soirée film¦Movie night
+Volume, micro coupé et écran d'accueil de Netflix¦Volume, muted mic and the Netflix home page
+C'est fini¦It's over
+Direct avec OBS¦Stream with OBS
+Lancer et arrêter ton direct¦Start and stop your stream
+Couper, annuler et sauvegarder un montage¦Cut, undo and save an edit
+Lecture / Pause¦Play / Pause
+Couper¦Cut
 `;
 const E=new Map(),P=[],faits=new Set(),memoire=new Map(),MOIS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const net=s=>s.replace(/[\u00a0\u202f]/g," ").replace(/’/g,"'");

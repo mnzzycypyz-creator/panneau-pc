@@ -41,6 +41,10 @@ There's nothing to download on the phone: the panel opens in the browser. An exp
 - **Heat alert**: the screen turns red if the graphics card or processor gets too hot.
 - **My week**: your play time, games and temperatures over the last 7 days (Windows).
 - **From PC to phone**: get the text, picture or files you copied on the PC.
+- **Timer**: a reminder on your phone, plus a sound on the PC so you hear it with a headset on.
+- **Connection**: your live ping, and whether lag comes from your home or from the Internet. The PC measures to 1.1.1.1 only while this widget is shown.
+- **Free games**: PC games being given away right now, from [GamerPower.com](https://www.gamerpower.com). The list is requested only while this widget is shown.
+- **Brightness**: adjust your monitors from your phone (Windows, DDC/CI monitors).
 - **OBS**: change scenes, start a recording or a stream (must be turned on from the PC).
 - **Turn off the PC**: lock, sleep, restart or shut down, now or later.
 - **A panel that adapts**: during a game, or when an app you chose is in front, the right widgets move to the top (Windows).

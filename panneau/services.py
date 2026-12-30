@@ -24,6 +24,32 @@ log = logging.getLogger("panneau")
 
 
 # ------------------------------------------------------------------ appli au premier plan
+def programmes_ouverts():
+    """Noms des programmes qui tournent, en minuscules. Une seule photo de Windows, bien plus rapide que d'interroger chaque programme."""
+    if not WINDOWS:
+        return set()
+    from ctypes import wintypes as w
+
+    class P(ctypes.Structure):
+        _fields_ = [("taille", w.DWORD), ("usage", w.DWORD), ("pid", w.DWORD), ("tas", ctypes.c_size_t), ("module", w.DWORD), ("fils", w.DWORD), ("parent", w.DWORD), ("priorite", w.LONG), ("options", w.DWORD), ("nom", w.WCHAR * 260)]
+    k, p, out = ctypes.WinDLL("kernel32"), P(), set()
+    k.CreateToolhelp32Snapshot.restype = w.HANDLE
+    k.Process32FirstW.argtypes = k.Process32NextW.argtypes = [w.HANDLE, ctypes.POINTER(P)]
+    k.CloseHandle.argtypes = [w.HANDLE]
+    h = k.CreateToolhelp32Snapshot(2, 0)
+    if h in (None, w.HANDLE(-1).value):
+        return out
+    try:
+        p.taille = ctypes.sizeof(P)
+        ok = k.Process32FirstW(h, ctypes.byref(p))
+        while ok:
+            out.add(p.nom.lower())
+            ok = k.Process32NextW(h, ctypes.byref(p))
+        return out
+    finally:
+        k.CloseHandle(h)
+
+
 class Devant:
     """Programme affiche devant sur le PC, et jeu en cours. Le jeu reste "en cours" quand on passe sur une autre fenetre, jusqu'a sa fermeture."""
 

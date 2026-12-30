@@ -324,11 +324,13 @@ class Parties:
 
     @staticmethod
     def est_un_jeu(exe, connus=()):
-        from commun import nom_navigateur
+        from commun import description, nom_navigateur
         n = re.sub(r"\.exe$", "", re.split(r"[\\/]", exe)[-1], flags=re.I)
         if PAS_UN_JEU.match(n) or nom_navigateur(n + ".exe"):
             return False
-        return bool(DOSSIERS_JEUX.search(exe)) or os.path.normcase(exe) in connus and not re.search(r"[\\/]windows[\\/]", exe, re.I)
+        if not (DOSSIERS_JEUX.search(exe) or os.path.normcase(exe) in connus and not re.search(r"[\\/]windows[\\/]", exe, re.I)):
+            return False
+        return not (WINDOWS and re.search(r"anti.?cheat|bootstrapper|crash report", description(exe) or "", re.I))      # l'ecran anti-triche porte souvent le nom du jeu
 
     def _devant(self):
         from ctypes import wintypes as w

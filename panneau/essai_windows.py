@@ -4,7 +4,7 @@ json.dump({"actif": True, "parties": [{"id": "a", "jeu": "POLYGON", "debut": tim
 import logging; logging.basicConfig(level=20, stream=sys.stdout)
 import panneau, services, plus
 j = os.path.join(d, "steamapps", "common", "Essai"); os.makedirs(j); exe = os.path.join(j, "jeu.exe")
-import shutil; shutil.copy(r"C:\Windows\System32\charmap.exe", exe)
+print(subprocess.run(["powershell", "-NoProfile", "-Command", "Add-Type -ReferencedAssemblies System.Windows.Forms -OutputType WindowsApplication -OutputAssembly '%s' -TypeDefinition 'using System.Windows.Forms; class P { [System.STAThread] static void Main() { Application.Run(new Form()); } }'" % exe], capture_output=True, text=True).stderr[:300], os.path.exists(exe))
 import ctypes
 def lancer():
     p = subprocess.Popen([exe]); time.sleep(2); u = ctypes.windll.user32; l = []

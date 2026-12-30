@@ -82,6 +82,7 @@ Join the [Panneau PC Discord](https://discord.gg/ZUhQXygQrT) (in French, but Eng
 - Each voice command has a secret address that runs a single button. You can delete it in the widget, and changing the panel's code deletes them all.
 - The OBS password is read from OBS's own settings when connecting. The panel doesn't keep it.
 - Mouse and keyboard control is off by default. Turn it on only if you trust the connected phones: they'll be able to do anything on the PC. Don't type passwords with it, since text travels over your Wi-Fi unencrypted.
+- The Connection widget contacts 1.1.1.1 (Cloudflare) and the Free games widget contacts GamerPower.com. They're off by default and request nothing until you show them. Those sites see your Internet address, as when you visit them.
 - Only use the panel on a network you trust, like your home network.
 
 ## License

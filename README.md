@@ -161,6 +161,7 @@ Tu n'as pas Discord ? Ouvre un ticket dans [Issues](../../issues).
 - Les températures de tes parties restent sur le PC. Le panneau reconnaît un jeu à son dossier ou à la liste de la barre de jeu de Windows, et ne lit rien dans le jeu.
 - Les fichiers envoyés depuis le téléphone vont dans Téléchargements, dossier Panneau PC. Les programmes sont refusés.
 - La souris et le clavier sont éteints au départ. Active-les seulement si tu fais confiance aux téléphones reliés : ils pourront tout faire sur le PC. N'y tape pas de mot de passe, car le texte circule sur le Wi-Fi sans être chiffré.
+- Le widget Connexion contacte 1.1.1.1 (Cloudflare) et le widget Jeux offerts contacte GamerPower.com. Ils sont retirés au départ et ne demandent rien tant que tu ne les affiches pas. Ces sites voient ton adresse Internet, comme quand tu les visites.
 - La bannière du bas est un simple texte avec un lien. Elle ne suit personne. La croix la ferme pendant une minute.
 - Utilise le panneau seulement sur un réseau de confiance, comme celui de ta maison.
 

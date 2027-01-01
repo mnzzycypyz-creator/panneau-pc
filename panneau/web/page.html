@@ -905,20 +905,22 @@ function remplirPartie(c,p){
   if(m)x.push(fiche(elt("p",m)));c.append(...x)}
 
 /* souris : un seul envoi a la fois, les mouvements s'additionnent en attendant */
-let fileP=[],envoiP=false;
-async function viderP(){if(envoiP)return;envoiP=true;while(fileP.length){const d=fileP.shift();try{await api("pointeur",d,3000)}catch(e){fileP=[];if(!e.code)direP(e.recu?e.message:"Le PC ne répond pas.");break}}envoiP=false}
+let fileP=[],envoiP=false,ratesP=0,finGeste=null;      /* ratesP : un clic tenu doit etre relache meme si le Wi-Fi a coupe */
+async function viderP(){if(envoiP)return;envoiP=true;while(fileP.length){const d=fileP.shift();try{const z=await api("pointeur",d,3000);ratesP=0;if(z&&z.bloque)direP("Le curseur ne bouge pas. Un jeu, ou une fenêtre ouverte en administrateur, bloque peut-être la souris.")}catch(e){const l=d.clic==="lacher"||fileP.some(x=>x.clic==="lacher");fileP=[];if(!e.code)direP(e.recu?e.message:"Le PC ne répond pas.");if(l&&!e.code&&++ratesP<6)setTimeout(()=>agirP({clic:"lacher"}),500);break}}envoiP=false}
 function agirP(d){const z=fileP[fileP.length-1];if(z&&!z.clic&&!z.touche&&!d.clic&&!d.touche&&!d.texte&&!d.effacer&&!z.texte&&!z.effacer)for(const k of["dx","dy","molette"])z[k]=(z[k]||0)+(d[k]||0);else fileP.push(d);viderP()}
 const direP=t=>{const e=$("infoP");if(e)e.textContent=t};
 function afficherPointeur(){
   const p=plus&&plus.pointeur,c=$("pointeurCorps");if(!p||c.dataset.cle===String(p.ouvert))return;c.dataset.cle=String(p.ouvert);
   if(!p.ouvert){c.replaceChildren(elt("p","Avec la souris et le clavier, on peut tout faire sur le PC. Pour ta sécurité, il faut l'activer une fois sur le PC : ouvre la fenêtre Panneau PC, puis « Souris et clavier depuis le téléphone »."));return}
   const pave=elt("div","Glisse pour bouger, touche pour cliquer. Deux doigts : défiler, ou clic droit.");pave.id="pave";
-  const doigts=new Map();let debut=0,parcouru=0,max=0,dernierTap=0,tenu=false;
-  pave.onpointerdown=e=>{e.preventDefault();try{pave.setPointerCapture(e.pointerId)}catch(x){}if(!doigts.size){debut=Date.now();parcouru=0;max=0;if(debut-dernierTap<260){tenu=true;pave.classList.add("tenu");agirP({clic:"tenir"})}}doigts.set(e.pointerId,[e.clientX,e.clientY]);max=Math.max(max,doigts.size)};
+  const doigts=new Map();let debut=0,parcouru=0,max=0,dernierTap=0,tenu=false,signe=0;
+  const lacher=()=>{clearInterval(signe);if(!tenu)return;tenu=false;pave.classList.remove("tenu");dernierTap=0;agirP({clic:"lacher"})};
+  finGeste=()=>{doigts.clear();lacher()};      /* appel, ecran eteint, notification : le telephone ne dit pas toujours que le doigt est parti */
+  pave.onpointerdown=e=>{e.preventDefault();if(e.isPrimary&&doigts.size)finGeste();try{pave.setPointerCapture(e.pointerId)}catch(x){}if(!doigts.size){debut=Date.now();parcouru=0;max=0;if(debut-dernierTap<260){tenu=true;pave.classList.add("tenu");agirP({clic:"tenir"});clearInterval(signe);signe=setInterval(()=>agirP({encore:true}),1000)}}doigts.set(e.pointerId,[e.clientX,e.clientY]);max=Math.max(max,doigts.size)};
   pave.onpointermove=e=>{const d=doigts.get(e.pointerId);if(!d)return;const x=e.clientX-d[0],y=e.clientY-d[1];doigts.set(e.pointerId,[e.clientX,e.clientY]);parcouru+=Math.abs(x)+Math.abs(y);
     if(doigts.size>1)agirP({molette:y*3});else if(max===1){const g=1.3+Math.min(2.2,Math.hypot(x,y)/9);agirP({dx:x*g,dy:y*g})}};
   pave.onpointerup=pave.onpointercancel=e=>{if(!doigts.delete(e.pointerId)||doigts.size)return;const court=e.type==="pointerup"&&Date.now()-debut<260&&parcouru<10;
-    if(tenu){tenu=false;pave.classList.remove("tenu");agirP({clic:"lacher"});dernierTap=0}else if(court){agirP({clic:max>1?"droit":"gauche"});dernierTap=max>1?0:Date.now()}};
+    if(tenu)lacher();else if(court){agirP({clic:max>1?"droit":"gauche"});dernierTap=max>1?0:Date.now()}};
   const b=elt("div",null,"deuxB");b.append(bouton("Clic gauche","",()=>agirP({clic:"gauche"})),bouton("Clic droit","",()=>agirP({clic:"droit"})));
   const i=elt("input",null,"saisie");i.id="clavierP";i.placeholder="Écrire sur le PC";for(const[k,v]of Object.entries({autocomplete:"off",autocapitalize:"off",autocorrect:"off",spellcheck:"false",enterkeyhint:"enter","aria-label":"Écrire sur le PC"}))i.setAttribute(k,v);let avant="";
   i.oninput=()=>{const a=[...avant],n=[...i.value];let k=0;while(k<a.length&&k<n.length&&a[k]===n[k])k++;avant=i.value;const d={};if(a.length>k)d.effacer=a.length-k;if(n.length>k)d.texte=n.slice(k).join("");if(d.effacer||d.texte)agirP(d)};
@@ -927,6 +929,7 @@ function afficherPointeur(){
   const info=elt("p","N'y tape pas de mot de passe : le texte circule sur ton Wi-Fi sans être chiffré.","doux");info.id="infoP";info.setAttribute("role","status");c.replaceChildren(pave,b,i,t,info)}
 
 for(const[k,n]of[["fr","Français"],["en","English"]])$("langues").append(bouton(n,"",()=>changerLangue(k),{"aria-pressed":LANGUE===k,style:"flex:1"}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&finGeste)finGeste()});addEventListener("pagehide",()=>{if(finGeste)finGeste()});
 /* mise a jour */
 let majE=null,majFermee="",versionPage="";
 function afficherMaj(){

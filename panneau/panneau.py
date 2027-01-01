@@ -47,7 +47,7 @@ import widgets
 from commun import description, SANS_AVANCE, genre_media, identifier, meme_programme, nom_lecteur, nom_navigateur, type_image, valide  # noqa: F401
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-VERSION = "1.9.0"
+VERSION = "1.9.1"
 DEPOT = "mnzzycypyz-creator/panneau-pc"                               # "compte/projet" sur GitHub : nouvelle version et texte de la banniere ; vide = aucune demande vers Internet
 APPLI = os.environ.get("PANNEAU_APPLI")                                  # chemin de "Panneau PC.exe" quand le panneau est installe comme un vrai programme
 DISCORD = "https://discord.gg/ZUhQXygQrT"                            # invitation du serveur Discord pour signaler un bug ; annonce.json peut la remplacer
@@ -1693,7 +1693,7 @@ class Requete(BaseHTTPRequestHandler):
         if chemin == "/api/pointeur":
             if not a.pointeur.ouvert:
                 return self.repondre(403, {"erreur": "Active d'abord la souris dans la fenêtre du PC."})
-            return self.repondre(200, {"ok": True}) if a.pointeur.agir(d) else self.repondre(400, {"erreur": "demande illisible"})
+            return self.repondre(200, {"ok": True, "bloque": a.pointeur.bloque}) if a.pointeur.agir(d) else self.repondre(400, {"erreur": "demande illisible"})
         if chemin == "/api/texte":
             return self.repondre(*a.envois.texte(d.get("texte"), d.get("ouvrir") is True))
         if chemin == "/api/dossier":

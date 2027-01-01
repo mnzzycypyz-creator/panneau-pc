@@ -403,9 +403,11 @@ def resumer(c):
 class Pointeur:
     """Ferme tant que la personne ne l'a pas ouvert SUR LE PC : celui qui tient la souris et le clavier peut tout faire."""
     TOUCHES = ("entree", "echap", "tab", "retour", "suppr", "espace", "gauche", "droite", "haut", "bas", "debut", "fin", "pagehaut", "pagebas", "ctrl+c", "ctrl+v", "ctrl+x", "ctrl+z", "ctrl+a", "f11")
+    SILENCE = 4                                                            # secondes sans nouvelles avant de relacher un clic tenu
 
     def __init__(self, r, garder, demo=False):
         self.r, self.garder, self.demo, self.verrou, self.journal, self.tenu = r, garder, demo, threading.Lock(), [], False
+        self.vu, self.fixe = 0, 0
 
     @property
     def ouvert(self):
@@ -416,8 +418,36 @@ class Pointeur:
 
     def regler(self, oui):
         self.r["pointeur"] = bool(oui)
+        if not oui:
+            self.relacher()
         self.garder()
         log.info("souris et clavier depuis le telephone : %s", "ouvert" if oui else "ferme")
+
+    def relacher(self):
+        """Le clic tenu ne doit jamais rester enfonce : sinon la vraie souris du PC semble bloquee."""
+        with self.verrou:
+            if self.tenu:
+                self.tenu = False
+                log.info("souris : clic relache, le telephone ne repond plus")
+                self.journal.append({"c": "lacher"}) if self.demo else self._envoyer([(0, 0, 0, 0, 4)])
+
+    def _veiller(self):
+        while self.tenu:
+            if time.monotonic() - self.vu > self.SILENCE:
+                try:
+                    return self.relacher()
+                except OSError:
+                    pass
+            time.sleep(0.5)
+
+    @staticmethod
+    def _curseur():
+        """(x, y, au bord de l'ecran ou de la zone permise)"""
+        from ctypes import wintypes as w
+        u, p, z = ctypes.WinDLL("user32"), w.POINT(), w.RECT()
+        if not u.GetCursorPos(ctypes.byref(p)) or not u.GetClipCursor(ctypes.byref(z)):
+            return None
+        return p.x, p.y, p.x <= z.left or p.y <= z.top or p.x >= z.right - 1 or p.y >= z.bottom - 1
 
     def agir(self, d):
         """Une demande peut tout regrouper : deplacement, molette, clic, texte. Rend False si elle est mal formee."""
@@ -429,6 +459,11 @@ class Pointeur:
             return False
         t = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", t)
         with self.verrou:
+            self.vu = time.monotonic()
+            if clic in ("tenir", "lacher", "gauche", "double"):
+                neuf, self.tenu = clic == "tenir" and not self.tenu, clic == "tenir"
+                if neuf:
+                    threading.Thread(target=self._veiller, daemon=True).start()
             if self.demo:
                 self.journal.append({a: b for a, b in (("d", (x, y)), ("m", mol), ("e", eff), ("t", t), ("k", k), ("c", clic)) if b and b != (0, 0)})
                 return True
@@ -449,13 +484,22 @@ class Pointeur:
                 for i in range(0, len(b), 2):
                     u = b[i] | b[i + 1] << 8
                     e += [(1, 0, u, 4), (1, 0, u, 6)]
+            avant = self._curseur() if abs(x) + abs(y) > 4 else None
             if e:
                 self._envoyer(e)
+            if avant:
+                self.fixe = self.fixe + 1 if self._curseur() == avant and not avant[2] else 0
+                if self.fixe == 8:
+                    log.info("souris : le curseur ne bouge pas, une fenetre le bloque")
             if k:
                 import widgets
                 mods, touche = widgets.lire_touche(k)
                 widgets.taper(mods, touche)
         return True
+
+    @property
+    def bloque(self):
+        return self.fixe >= 8
 
     @staticmethod
     def _envoyer(l):

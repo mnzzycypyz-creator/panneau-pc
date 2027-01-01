@@ -925,6 +925,7 @@ Lancer et arrêter ton direct¦Start and stop your stream
 Couper, annuler et sauvegarder un montage¦Cut, undo and save an edit
 Lecture / Pause¦Play / Pause
 Couper¦Cut
+Le curseur ne bouge pas. Un jeu, ou une fenêtre ouverte en administrateur, bloque peut-être la souris.¦The cursor isn't moving. A game, or a window opened as administrator, may be blocking the mouse.
 `;
 const E=new Map(),P=[],faits=new Set(),memoire=new Map(),MOIS="Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
 const net=s=>s.replace(/[\u00a0\u202f]/g," ").replace(/’/g,"'");

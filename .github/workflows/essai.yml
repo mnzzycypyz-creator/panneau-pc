@@ -32,7 +32,7 @@ jobs:
         run: |
           $d="$env:LOCALAPPDATA\Panneau PC"; $p="$env:LOCALAPPDATA\Programs\Panneau PC\Panneau PC.exe"
           function version { try { (Invoke-WebRequest "http://localhost:8765/pc" -UseBasicParsing).Content -match 'Panneau PC (\d+\.\d+\.\d+)' | Out-Null; $Matches[1] } catch { "pas de reponse : $_" } }
-          Invoke-WebRequest https://github.com/mnzzycypyz-creator/panneau-pc/releases/download/v1.7.0/PanneauPC-Installation.exe -OutFile vieux.exe
+          Invoke-WebRequest https://github.com/mnzzycypyz-creator/panneau-pc/releases/download/v1.9.0/PanneauPC-Installation.exe -OutFile vieux.exe
           Start-Process .\vieux.exe /S -Wait; Start-Process $p --silencieux; Start-Sleep 12
           "avant : $(version)"; $code=(Get-Content "$d\reglages.json" | ConvertFrom-Json).code
           $t=Get-Date; $q=Start-Process .\PanneauPC-Installation.exe "/S /RELANCER" -PassThru; $q.WaitForExit(90000); "installation : $([int]((Get-Date)-$t).TotalSeconds) s"; Start-Sleep 14

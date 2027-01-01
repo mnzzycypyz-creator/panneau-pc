@@ -1,0 +1,15 @@
+import ctypes, os, sys, tempfile, time
+os.environ["PANNEAU_DONNEES"] = tempfile.mkdtemp()
+import logging; logging.basicConfig(level=20, stream=sys.stdout)
+import plus
+u = ctypes.WinDLL("user32"); bas = lambda: bool(u.GetAsyncKeyState(1) & 0x8000)
+p = plus.Pointeur({"pointeur": True}, lambda: None)
+u.SetCursorPos(300, 300); a = p._curseur(); p.agir({"dx": 60, "dy": 30}); print("SOURIS bouge", a, p._curseur())
+u.SetCursorPos(5, 5); p.agir({"clic": "tenir"}); time.sleep(.2); print("SOURIS tenu", bas())
+for _ in range(6): time.sleep(1); p.agir({"encore": True})
+print("SOURIS encore tenu apres 6 s", bas()); time.sleep(5.5); print("SOURIS relache tout seul", not bas(), p.tenu)
+p.agir({"clic": "tenir"}); time.sleep(.2); p.agir({"clic": "lacher"}); time.sleep(.2); print("SOURIS lacher", not bas())
+p.agir({"clic": "tenir"}); p.regler(False); time.sleep(.2); print("SOURIS ferme", not bas())
+u.SetCursorPos(300, 300)
+for i in range(12): p.agir({"dx": 9 if i % 2 else -9, "dy": 0})
+print("SOURIS bloque a tort ?", p.bloque)
